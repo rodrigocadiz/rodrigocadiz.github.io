@@ -183,7 +183,7 @@ $$M = \frac{N\, b}{8} \text{ bytes} \tag{1}$$
 <div class="section-label">§ 1 · Por qué comprimir</div>
 <h2>El caso: detectar fallas de un motor por su vibración</h2>
 <ul>
-  <li>Cada ventana de 128 ms de un acelerómetro se convierte en un espectro de 128 frecuencias y se clasifica en normal, desbalance, desalineación o falla de rodamiento.</li>
+  <li>Cada ventana de 128 ms de un acelerómetro se convierte en un espectro de 128 bandas de frecuencia y se clasifica en normal, desbalance, desalineación o falla de rodamiento.</li>
   <li>Hay 4000 ventanas simuladas para entrenar y 2000 para evaluar; la frontera entre normal y desbalance leve se traslapa a propósito.</li>
 </ul>
 </section>
@@ -1643,6 +1643,288 @@ $$\Delta \mathcal{L} \approx \frac{1}{2}\, \delta\mathbf{w}^\top \mathbf{H}\, \d
 <ul>
   <li>Destilar, podar y cuantizar con QAT exigen entrenar de nuevo: la compresión traslada costo del despliegue al desarrollo.</li>
   <li>En un sensor que clasifica ocho ventanas por segundo durante años, es un buen negocio.</li>
+</ul>
+</section>
+
+<!-- ============ § 6 ============ -->
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>En un modelo de lenguaje, cada byte de pesos es velocidad</h2>
+$$\text{símbolos por segundo} \le \frac{W}{M}$$
+<ul><li>Al generar texto de a un símbolo se leen todos los pesos una vez: $M$ son los bytes de pesos y $W$ los bytes por segundo que entrega la memoria.</li></ul>
+<p class="note">En palabras: un modelo cuatro veces más chico puede generar hasta cuatro veces más rápido en el mismo hardware.</p>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>¿Se puede guardar un peso en menos de un bit?</h2>
+<p>La cuantización llevó los pesos de 32 a 8 o 4 bits; el límite natural parece ser el signo, un bit. LittleBit (Lee, Kim, You y Kim, NeurIPS 2025) llega a 0.1 bits por peso.</p>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Un bit por peso trata cada peso como independiente</h2>
+<ul>
+  <li>Una matriz de $d_{\text{sal}} \times d_{\text{ent}}$ binarizada cuesta $d_{\text{sal}}\, d_{\text{ent}}$ bits, uno por elemento.</li>
+  <li>Pero las matrices entrenadas no son ruido: su energía se concentra en pocas direcciones.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Una factorización de rango bajo guarda muchos menos números</h2>
+<ul><li>Con rango $r$ se guardan $r(d_{\text{sal}} + d_{\text{ent}})$ números en lugar de $d_{\text{sal}}\, d_{\text{ent}}$.</li></ul>
+<div class="svg-holder"><svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <rect x="40" y="30" width="170" height="170" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+  <text x="125" y="120" text-anchor="middle" font-weight="bold" font-size="24" fill="#333">W</text>
+  <text x="125" y="225" text-anchor="middle" fill="#555" font-size="13">d_sal · d_ent números</text>
+  <text x="250" y="125" text-anchor="middle" font-size="28" fill="#333">≈</text>
+  <rect x="290" y="30" width="36" height="170" fill="#dce8f8" stroke="#1a5fa8" stroke-width="1.5"/>
+  <text x="308" y="120" text-anchor="middle" font-weight="bold" font-size="18" fill="#1a5fa8">U</text>
+  <text x="308" y="225" text-anchor="middle" fill="#555" font-size="13">d_sal · r</text>
+  <text x="350" y="125" text-anchor="middle" font-size="22" fill="#333">×</text>
+  <rect x="375" y="97" width="170" height="36" fill="#dce8f8" stroke="#1a5fa8" stroke-width="1.5"/>
+  <text x="460" y="121" text-anchor="middle" font-weight="bold" font-size="18" fill="#1a5fa8">Vᵀ</text>
+  <text x="460" y="160" text-anchor="middle" fill="#555" font-size="13">r · d_ent</text>
+  <text x="655" y="100" text-anchor="middle" fill="#333" font-size="14">rango r pequeño:</text>
+  <text x="655" y="122" text-anchor="middle" fill="#333" font-size="14">r(d_sal + d_ent)</text>
+  <text x="655" y="144" text-anchor="middle" fill="#333" font-size="14">≪ d_sal · d_ent</text>
+</svg></div>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>La idea de LittleBit: binarizar los factores, no los pesos</h2>
+<p>Si los números de $\mathbf{U}$ y $\mathbf{V}$ son solo signos, la matriz cuesta $r(d_{\text{sal}} + d_{\text{ent}})$ bits: una fracción de bit por peso cuando $r$ es pequeño frente a las dimensiones.</p>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Signos más tres vectores de escala reemplazan la matriz</h2>
+$$\tilde{\mathbf{W}} = \operatorname{diag}(\mathbf{h})\, \mathbf{U}_{\pm}\, \operatorname{diag}(\boldsymbol{\ell})\, \mathbf{V}_{\pm}^{\top} \operatorname{diag}(\mathbf{g})$$
+<ul>
+  <li>$\mathbf{U}_{\pm} = \operatorname{sign}(\mathbf{U})$ y $\mathbf{V}_{\pm} = \operatorname{sign}(\mathbf{V})$ son matrices de $\pm 1$, de un bit por elemento.</li>
+  <li>En 16 bits, $\mathbf{h}$ escala las filas, $\mathbf{g}$ las columnas y $\boldsymbol{\ell}$ cada una de las $r$ direcciones latentes.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Dos tipos de almacenamiento: signos y escalas</h2>
+<ul><li>Azul: signos de 1 bit; naranja: escalas en 16 bits; un segundo camino igual corrige el error del primero.</li></ul>
+<div class="svg-holder"><svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+
+  <!-- W original -->
+  <rect x="20" y="50" width="150" height="150" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+  <text x="95" y="122" text-anchor="middle" font-weight="bold" font-size="22" fill="#333">W</text>
+  <text x="95" y="145" text-anchor="middle" font-size="11" fill="#555">16 bits por peso</text>
+  <text x="95" y="220" text-anchor="middle" font-size="11" fill="#555">d_sal × d_ent</text>
+
+  <text x="192" y="132" text-anchor="middle" font-size="26" fill="#333">≈</text>
+
+  <!-- h: escalas de fila -->
+  <rect x="215" y="50" width="14" height="150" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/>
+  <text x="222" y="42" text-anchor="middle" font-weight="bold" fill="#e65100">h</text>
+
+  <!-- U signos -->
+  <rect x="236" y="50" width="44" height="150" fill="#dce8f8" stroke="#1a5fa8" stroke-width="1.5"/>
+  <g fill="#1a5fa8" opacity="0.55">
+    <rect x="236" y="62" width="11" height="12"/><rect x="258" y="62" width="11" height="12"/>
+    <rect x="247" y="86" width="11" height="12"/><rect x="269" y="86" width="11" height="12"/>
+    <rect x="236" y="110" width="11" height="12"/><rect x="269" y="110" width="11" height="12"/>
+    <rect x="247" y="134" width="11" height="12"/><rect x="258" y="134" width="11" height="12"/>
+    <rect x="236" y="158" width="11" height="12"/><rect x="258" y="158" width="11" height="12"/>
+    <rect x="247" y="182" width="11" height="12"/><rect x="269" y="182" width="11" height="12"/>
+  </g>
+  <text x="258" y="42" text-anchor="middle" font-weight="bold" fill="#1a5fa8">U±</text>
+  <text x="258" y="220" text-anchor="middle" font-size="11" fill="#555">d_sal × r</text>
+
+  <!-- diag(l) -->
+  <rect x="290" y="103" width="44" height="44" fill="#fff8ee" stroke="#e65100" stroke-width="1.5"/>
+  <line x1="293" y1="106" x2="331" y2="144" stroke="#e65100" stroke-width="3"/>
+  <text x="312" y="95" text-anchor="middle" font-weight="bold" fill="#e65100">ℓ</text>
+  <text x="312" y="165" text-anchor="middle" font-size="11" fill="#555">r × r</text>
+
+  <!-- g: escalas de columna -->
+  <rect x="344" y="80" width="150" height="12" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/>
+  <text x="419" y="72" text-anchor="middle" font-weight="bold" fill="#e65100">g</text>
+
+  <!-- V transpuesta signos -->
+  <rect x="344" y="103" width="150" height="44" fill="#dce8f8" stroke="#1a5fa8" stroke-width="1.5"/>
+  <g fill="#1a5fa8" opacity="0.55">
+    <rect x="344" y="103" width="15" height="11"/><rect x="389" y="103" width="15" height="11"/><rect x="434" y="103" width="15" height="11"/><rect x="464" y="103" width="15" height="11"/>
+    <rect x="359" y="114" width="15" height="11"/><rect x="404" y="114" width="15" height="11"/><rect x="449" y="114" width="15" height="11"/>
+    <rect x="344" y="125" width="15" height="11"/><rect x="374" y="125" width="15" height="11"/><rect x="419" y="125" width="15" height="11"/><rect x="479" y="125" width="15" height="11"/>
+    <rect x="389" y="136" width="15" height="11"/><rect x="434" y="136" width="15" height="11"/><rect x="464" y="136" width="15" height="11"/>
+  </g>
+  <text x="419" y="170" text-anchor="middle" font-weight="bold" fill="#1a5fa8">V±ᵀ</text>
+  <text x="419" y="186" text-anchor="middle" font-size="11" fill="#555">r × d_ent</text>
+
+  <text x="518" y="132" text-anchor="middle" font-size="26" fill="#333">+</text>
+
+  <!-- camino residual -->
+  <rect x="540" y="78" width="205" height="96" rx="8" fill="#f7f7f7" stroke="#7b1fa2" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="642" y="104" text-anchor="middle" font-weight="bold" fill="#5c1a5c" font-size="13">camino residual</text>
+  <text x="642" y="124" text-anchor="middle" fill="#555" font-size="11">misma estructura</text>
+  <text x="642" y="142" text-anchor="middle" fill="#555" font-size="11">inicializado con el error</text>
+  <text x="642" y="160" text-anchor="middle" fill="#555" font-size="11">que deja el camino principal</text>
+
+  <!-- leyenda -->
+  <rect x="190" y="240" width="16" height="12" fill="#dce8f8" stroke="#1a5fa8"/>
+  <text x="212" y="251" fill="#333" font-size="12">1 bit por elemento (signo ±1): sumas y restas</text>
+  <rect x="490" y="240" width="16" height="12" fill="#ffe0b2" stroke="#e65100"/>
+  <text x="512" y="251" fill="#333" font-size="12">16 bits (escalas)</text>
+</svg></div>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Aplicar la capa es casi solo sumar y restar</h2>
+$$\tilde{\mathbf{W}}\mathbf{x} = \mathbf{h} \odot \mathbf{U}_{\pm}\big(\boldsymbol{\ell} \odot \mathbf{V}_{\pm}^{\top}(\mathbf{g} \odot \mathbf{x})\big)$$
+<ul><li>Multiplicar por $\pm 1$ es sumar o restar; las únicas multiplicaciones reales son las $d_{\text{ent}} + r + d_{\text{sal}}$ de las escalas.</li></ul>
+<p class="note">En palabras: sumar enteros cuesta unas cien veces menos energía que multiplicar en coma flotante de 32 bits (Horowitz, 2014).</p>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Contar bits dice qué rango cabe en el presupuesto</h2>
+$$b = \frac{2r(d_{\text{sal}} + d_{\text{ent}}) + 32(d_{\text{sal}} + d_{\text{ent}}) + 32r}{d_{\text{sal}}\, d_{\text{ent}}}$$
+<ul><li>Dos caminos, el principal y el residual, cada uno con dos matrices de signos y tres vectores de escalas en 16 bits.</li></ul>
+<p class="note">En palabras: el primer término son los signos, que crecen con el rango; los otros dos, las escalas, un costo fijo.</p>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Con 0.1 bits, una capa de Llama2-7B queda con rango 133</h2>
+<ul>
+  <li>Una capa de $4096 \times 11\,008$, con 45 millones de pesos, queda descrita por dos factorizaciones de rango 133, frente a un rango completo de 4096.</li>
+  <li>Sus escalas cuestan 0.011 bits por peso, pero en una capa de $512 \times 1024$ costarían 0.094: las matrices pequeñas pagan más.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Partir con signos al azar no funciona: se parte de la SVD</h2>
+<ul>
+  <li>La descomposición en valores singulares (SVD) truncada da la mejor aproximación de rango $r$, $\mathbf{W} \approx \mathbf{U}'\mathbf{V}'^\top$.</li>
+  <li>Sus signos dan las matrices binarias: $\mathbf{U}_{\pm} = \operatorname{sign}(\mathbf{U}')$ y $\mathbf{V}_{\pm} = \operatorname{sign}(\mathbf{V}')$.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Las magnitudes de cada factor se aproximan con rango uno</h2>
+$$|\mathbf{U}'| \approx \mathbf{h}\,\boldsymbol{\ell}_u^\top, \qquad |\mathbf{V}'| \approx \mathbf{g}\,\boldsymbol{\ell}_v^\top, \qquad \boldsymbol{\ell} = \boldsymbol{\ell}_u \odot \boldsymbol{\ell}_v$$
+<ul><li>Así $\operatorname{diag}(\mathbf{h})\,\mathbf{U}_{\pm}\operatorname{diag}(\boldsymbol{\ell}_u) = \mathbf{U}_{\pm} \odot \mathbf{h}\boldsymbol{\ell}_u^\top \approx \mathbf{U}'$.</li></ul>
+<p class="note">En palabras: signo y magnitud se separan en los dos factores, de ahí el nombre Dual-SVID.</p>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Un segundo camino corrige el error y después se entrena todo</h2>
+<ul>
+  <li>El camino residual se inicializa con Dual-SVID sobre el error $\mathbf{W} - \tilde{\mathbf{W}}_{\text{pri}}$, sin gastar más bits.</li>
+  <li>Luego viene la cuantización durante el entrenamiento (QAT): el gradiente atraviesa el signo con el estimador directo (STE), que lo trata como la identidad.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>LittleBit se degrada con suavidad; STBLLM colapsa</h2>
+<ul><li>Llama2-13B en WikiText-2; perplejidad: exponencial de la entropía cruzada por símbolo, menor es mejor.</li></ul>
+<div class="svg-holder"><svg width="100%" height="100%" preserveAspectRatio="xMidYMid meet" viewBox="0 0 760 355" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <line x1="110" y1="289.9" x2="720" y2="289.9" stroke="#e6e6e6"/>
+  <text x="100" y="293.9" text-anchor="end" fill="#666" font-size="12">5</text>
+  <line x1="110" y1="258.5" x2="720" y2="258.5" stroke="#e6e6e6"/>
+  <text x="100" y="262.5" text-anchor="end" fill="#666" font-size="12">10</text>
+  <line x1="110" y1="227.1" x2="720" y2="227.1" stroke="#e6e6e6"/>
+  <text x="100" y="231.1" text-anchor="end" fill="#666" font-size="12">20</text>
+  <line x1="110" y1="185.6" x2="720" y2="185.6" stroke="#e6e6e6"/>
+  <text x="100" y="189.6" text-anchor="end" fill="#666" font-size="12">50</text>
+  <line x1="110" y1="154.3" x2="720" y2="154.3" stroke="#e6e6e6"/>
+  <text x="100" y="158.3" text-anchor="end" fill="#666" font-size="12">100</text>
+  <line x1="110" y1="122.9" x2="720" y2="122.9" stroke="#e6e6e6"/>
+  <text x="100" y="126.9" text-anchor="end" fill="#666" font-size="12">200</text>
+  <line x1="110" y1="81.4" x2="720" y2="81.4" stroke="#e6e6e6"/>
+  <text x="100" y="85.4" text-anchor="end" fill="#666" font-size="12">500</text>
+  <line x1="110" y1="50.0" x2="720" y2="50.0" stroke="#e6e6e6"/>
+  <text x="100" y="54.0" text-anchor="end" fill="#666" font-size="12">1000</text>
+  <text x="167.1" y="322" text-anchor="middle" fill="#666" font-size="12">0.1</text>
+  <text x="281.4" y="322" text-anchor="middle" fill="#666" font-size="12">0.3</text>
+  <text x="424.3" y="322" text-anchor="middle" fill="#666" font-size="12">0.55</text>
+  <text x="510.0" y="322" text-anchor="middle" fill="#666" font-size="12">0.7</text>
+  <text x="567.1" y="322" text-anchor="middle" fill="#666" font-size="12">0.8</text>
+  <text x="681.4" y="322" text-anchor="middle" fill="#666" font-size="12">1.0</text>
+  <line x1="110" y1="300" x2="720" y2="300" stroke="#555"/><line x1="110" y1="40" x2="110" y2="300" stroke="#555"/>
+  <line x1="110" y1="291.0" x2="720" y2="291.0" stroke="#555" stroke-dasharray="6,4"/>
+  <text x="120" y="285.0" fill="#555" font-size="12">original en 16 bits: 4.88</text>
+  <polyline fill="none" stroke="#c0392b" stroke-width="3" points="167.1,239.9 281.4,256.4 424.3,262.1 510.0,264.5 567.1,265.8 681.4,267.6"/>
+  <circle cx="167.1" cy="239.9" r="5" fill="#c0392b"/>
+  <circle cx="281.4" cy="256.4" r="5" fill="#c0392b"/>
+  <circle cx="424.3" cy="262.1" r="5" fill="#c0392b"/>
+  <circle cx="510.0" cy="264.5" r="5" fill="#c0392b"/>
+  <circle cx="567.1" cy="265.8" r="5" fill="#c0392b"/>
+  <circle cx="681.4" cy="267.6" r="5" fill="#c0392b"/>
+  <polyline fill="none" stroke="#7f7f7f" stroke-width="3" points="281.4,55.1 424.3,213.5 510.0,243.3 567.1,250.6"/>
+  <rect x="276.4" y="50.1" width="10" height="10" fill="#7f7f7f"/>
+  <rect x="419.3" y="208.5" width="10" height="10" fill="#7f7f7f"/>
+  <rect x="505.0" y="238.3" width="10" height="10" fill="#7f7f7f"/>
+  <rect x="562.1" y="245.6" width="10" height="10" fill="#7f7f7f"/>
+  <polygon points="681.4,265.1 688.4,277.1 674.4,277.1" fill="#1a5fa8"/>
+  <text x="691.4" y="284.1" fill="#1a5fa8" font-size="13" font-weight="bold">OneBit</text>
+  <text x="175.1" y="229.9" fill="#c0392b" font-size="13" font-weight="bold">LittleBit</text>
+  <text x="293.4" y="59.1" fill="#7f7f7f" font-size="13" font-weight="bold">STBLLM</text>
+  <text x="415" y="345" text-anchor="middle" fill="#333" font-size="13">bits por peso</text>
+  <text x="30" y="170" text-anchor="middle" fill="#333" font-size="13" transform="rotate(-90 30 170)">perplejidad (escala log)</text>
+</svg></div>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>En 0.84 GB, Llama2-13B cabe hasta en una Raspberry Pi</h2>
+<table class="ptab">
+<tr><th>Versión</th><th>Tamaño</th><th>Perplejidad</th><th>RPi 5<br>17 GB/s</th><th>Orin Nano<br>102 GB/s</th><th>DGX Spark<br>273 GB/s</th><th>M5 Max<br>614 GB/s</th></tr>
+<tr><td class="cas">16 bits</td><td>26.1 GB</td><td>4.88</td><td class="uno">no cabe</td><td class="uno">no cabe</td><td>10</td><td>24</td></tr>
+<tr><td class="cas">4 bits</td><td>6.5 GB</td><td>sin dato</td><td>3</td><td>16</td><td>42</td><td>94</td></tr>
+<tr><td class="cas">LittleBit, 0.8 bits</td><td>1.51 GB</td><td>8.52</td><td>11</td><td>68</td><td>181</td><td>407</td></tr>
+<tr><td class="cas">LittleBit, 0.1 bits</td><td>0.84 GB</td><td>15.09</td><td>20</td><td>121</td><td>325</td><td>731</td></tr>
+</table>
+<p class="note">Techo de símbolos por segundo, ancho de banda sobre tamaño: cada versión acelera en la proporción exacta en que se achica.</p>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>En 0.84 GB, lo que más pesa ya no son los pesos cuantizados</h2>
+<ul>
+  <li>0.1 bits por 13 mil millones de parámetros son apenas 0.16 GB.</li>
+  <li>El resto es lo que no se cuantiza, sobre todo la tabla de <em>embeddings</em> en 16 bits, unos 0.66 GB.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Un núcleo binario fue 11.6 veces más rápido que el de 16 bits</h2>
+<ul>
+  <li>Medido en una GPU A100, en una capa MLP de Llama2-70B de $8192 \times 28\,672$, con un solo vector de entrada y 0.1 bits por peso.</li>
+  <li>Es la latencia de un núcleo aislado, no la de la generación completa.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>Lo que la cifra de bits no dice</h2>
+<ul>
+  <li>La calidad sí se pierde: la perplejidad pasa de 4.88 a 15.09, un modelo que escribe claramente peor.</li>
+  <li>La QAT reentrena el modelo completo, mientras GPTQ o AWQ cuantizan en minutos; y los entornos de ejecución habituales aún no traen el producto binario.</li>
+</ul>
+</section>
+
+<section>
+<div class="section-label">§ 6 · Menos de un bit por peso</div>
+<h2>BitNet toma el camino opuesto: entrenar con pocos bits desde el inicio</h2>
+<ul>
+  <li>BitNet b1.58 usa pesos ternarios $\{-1, 0, +1\}$, unos 1.58 bits; su modelo abierto de 2 mil millones de parámetros (2025) corre en CPU con bitnet.cpp.</li>
+  <li>LittleBit, en cambio, comprime un modelo que ya existe.</li>
 </ul>
 </section>
 
