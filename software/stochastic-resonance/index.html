@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stochastic Resonance Sound Synthesis: a companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #eef1f4;
+  --panel: #ffffff;
+  --ink: #18202b;
+  --ink-2: #485260;
+  --ink-3: #78828f;
+  --rule: #d5dbe2;
+  --rule-2: #e7ebef;
+  --in: #2a78d6;       /* input / clean signal */
+  --out: #eb6834;      /* output */
+  --noisy: #a7b0bb;    /* signal plus one noise draw */
+  --thr: #18202b;      /* threshold */
+  --ok: #1a7f4e;
+  --warn: #a35a00;
+  --focus: #2a78d6;
+  --seq-1: #b9cff0; --seq-2: #79a6e6; --seq-3: #2a78d6; --seq-4: #183f7a;
+  --sg-0: #ffffff; --sg-1: #d2e0f5; --sg-2: #7ea6e3; --sg-3: #2d5fbf; --sg-4: #142553;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #13171c; --panel: #1b2027; --ink: #e6eaef; --ink-2: #b0b9c4; --ink-3: #7f8a97;
+    --rule: #2f3640; --rule-2: #252b33; --in: #3987e5; --out: #d95926; --noisy: #56606c; --thr: #e6eaef;
+    --ok: #3fb67a; --warn: #e0a040; --focus: #6aa6ef;
+    --seq-1: #2b4c7e; --seq-2: #3d6fb8; --seq-3: #5b95e8; --seq-4: #a9c9f5;
+    --sg-0: #10141a; --sg-1: #1d3157; --sg-2: #2f62b0; --sg-3: #7fa8ea; --sg-4: #eef4ff;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--serif); }
+a { color: var(--in); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+nav.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 22px; border-right: 1px solid var(--rule); font-family: var(--sans); font-size: 14px; }
+.side h1 { font-size: 19px; line-height: 1.25; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.01em; }
+.side .sub { color: var(--ink-3); margin: 0 0 26px; line-height: 1.45; }
+.timeline { list-style: none; margin: 0 0 28px; padding: 0; border-left: 2px solid var(--rule); }
+.timeline li { position: relative; padding: 0 0 16px 16px; }
+.timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink-3); }
+.timeline li.active::before { background: var(--in); border-color: var(--in); }
+.timeline a { color: var(--ink); text-decoration: none; display: block; font-weight: 600; }
+.timeline .yr { color: var(--ink-3); font-weight: 400; display: block; font-size: 13px; }
+.timeline a:hover { color: var(--in); }
+.mysound { border-top: 1px solid var(--rule); padding-top: 18px; }
+.mysound h2 { font-size: 14px; margin: 0 0 6px; }
+.mysound p { margin: 0 0 10px; color: var(--ink-2); line-height: 1.45; }
+.mysound .status { color: var(--ink-3); margin-top: 8px; font-size: 13px; }
+
+main { padding: 0 48px 80px; max-width: 1280px; }
+section.paper { padding-top: 56px; }
+.prose { max-width: 68ch; }
+.prose p { margin: 0 0 1em; }
+h2.ptitle { font-family: var(--sans); font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 6px; font-weight: 700; }
+.cite { font-family: var(--sans); color: var(--ink-3); font-size: 14px; margin: 0 0 22px; }
+h3 { font-family: var(--sans); font-size: 19px; margin: 40px 0 8px; letter-spacing: -0.01em; }
+.math { font-style: italic; white-space: nowrap; }
+ol.steps { padding-left: 1.3em; margin: 0 0 1em; }
+ol.steps li { margin-bottom: 4px; }
+.note { border-left: 3px solid var(--rule); padding: 2px 0 2px 14px; color: var(--ink-2); margin: 0 0 1em; }
+
+/* hero */
+.hero { padding-top: 40px; }
+.hero h2 { font-family: var(--sans); font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 14px; max-width: 18ch; font-weight: 700; }
+.hero .lede { max-width: 62ch; color: var(--ink-2); margin: 0 0 22px; font-size: 18px; }
+.herofig { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 14px; }
+.figbox { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; }
+.figbox canvas { width: 100%; display: block; }
+.herocontrols { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 12px; font-family: var(--sans); font-size: 14px; }
+.herocontrols .bigslider { flex: 1 1 260px; display: flex; align-items: center; gap: 12px; }
+.herocontrols .bigslider input { flex: 1; }
+.caption { font-family: var(--sans); font-size: 13px; color: var(--ink-3); margin: 8px 0 0; line-height: 1.45; }
+
+/* labs */
+.lab { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; margin: 18px 0 8px; overflow: hidden; }
+.lab-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--rule-2); font-family: var(--sans); font-size: 13px; }
+.lab-head .lbl { color: var(--ink-3); margin-right: 4px; }
+.preset { font: 500 13px var(--sans); background: transparent; color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.preset:hover { border-color: var(--ink-3); }
+.preset[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.lab-body { display: grid; grid-template-columns: 270px minmax(0, 1fr); }
+.controls { padding: 14px 16px 18px; border-right: 1px solid var(--rule-2); font-family: var(--sans); font-size: 13.5px; }
+.controls h4 { font-size: 13px; margin: 16px 0 6px; color: var(--ink-2); font-weight: 600; }
+.controls h4:first-child { margin-top: 2px; }
+.ctl { margin-bottom: 10px; }
+.ctl label { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); }
+.ctl label output { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.ctl input[type=range] { width: 100%; margin: 4px 0 0; accent-color: var(--ink); }
+.ctl select { width: 100%; font: 13.5px var(--sans); padding: 5px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--ink); margin-top: 3px; }
+.ctl.check label { justify-content: flex-start; align-items: center; gap: 8px; cursor: pointer; }
+.ctl.check input { accent-color: var(--ink); }
+.group { border-top: 1px solid var(--rule-2); padding-top: 4px; margin-top: 8px; }
+.group.off .ctl:not(.master) { opacity: .45; }
+.transport { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.btn { font: 600 13px var(--sans); border: 1px solid var(--ink); background: var(--ink); color: var(--panel); border-radius: 7px; padding: 7px 11px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.ghost:hover { border-color: var(--ink-3); }
+.btn[aria-pressed="true"] { background: var(--out); border-color: var(--out); color: #fff; }
+.btn.ghost.toggle[aria-pressed="true"] { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.in[aria-pressed="true"] { background: var(--in); border-color: var(--in); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.metrics { margin-top: 14px; border-top: 1px solid var(--rule-2); padding-top: 10px; display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; font-size: 13px; }
+.metrics dt { color: var(--ink-2); }
+.metrics dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.metrics .good { color: var(--ok); }
+.metrics .bad { color: var(--warn); }
+.status { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; min-height: 1.2em; }
+.views { padding: 12px 16px 16px; display: grid; gap: 14px; min-width: 0; align-content: start; }
+.view { position: relative; }
+.view-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--sans); font-size: 13px; margin-bottom: 4px; flex-wrap: wrap; }
+.view-head strong { font-weight: 600; }
+.legend { display: flex; gap: 14px; color: var(--ink-2); flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
+.legend i.dash { border-top-style: dashed; }
+.view canvas { width: 100%; display: block; border-radius: 4px; }
+.view .mini { font: 12.5px var(--sans); color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.view .mini input[type=range] { width: 120px; accent-color: var(--ink); }
+.view .mini select { font: 12.5px var(--sans); border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--ink); }
+.sgpair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sgpair .sgl { font: 12.5px var(--sans); color: var(--ink-2); margin-bottom: 3px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); font: 12px/1.35 var(--sans); padding: 5px 8px; border-radius: 5px; white-space: nowrap; transform: translate(10px, -110%); display: none; z-index: 5; font-variant-numeric: tabular-nums; }
+
+/* figure grids */
+.figgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.figcell { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 10px; }
+.figcell .fh { display: flex; justify-content: space-between; align-items: center; font: 13px var(--sans); margin-bottom: 6px; gap: 8px; }
+.figcell canvas { width: 100%; display: block; }
+.rowbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 13.5px var(--sans); margin: 10px 0; }
+.twofig { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; margin: 14px 0; }
+.inline-ctl { display: flex; flex-wrap: wrap; gap: 10px 22px; font: 13.5px var(--sans); margin-top: 10px; align-items: center; }
+.inline-ctl label { display: flex; align-items: center; gap: 8px; }
+.inline-ctl input[type=range] { width: 150px; accent-color: var(--ink); }
+.inline-ctl output { font-variant-numeric: tabular-nums; min-width: 3.5em; color: var(--ink-2); }
+
+.figgrid.bb4 { grid-template-columns: repeat(4, 1fr); }
+canvas.pix, .bb4 canvas { image-rendering: pixelated; background: #000; border-radius: 4px; }
+@media (max-width: 860px) { .figgrid.bb4 { grid-template-columns: 1fr 1fr; } }
+table.notes { border-collapse: collapse; width: 100%; font: 14px/1.5 var(--sans); margin: 10px 0 20px; }
+table.notes th, table.notes td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+table.notes th { color: var(--ink-2); font-weight: 600; }
+footer { margin-top: 60px; font: 13px var(--sans); color: var(--ink-3); }
+
+@media (max-width: 1100px) { .lab-body { grid-template-columns: 1fr; } .controls { border-right: 0; border-bottom: 1px solid var(--rule-2); } }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); }
+  main { padding: 0 16px 60px; }
+  .herofig, .twofig, .figgrid, .sgpair { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="Papers">
+  <h1>Stochastic resonance sound synthesis</h1>
+  <p class="sub">A listening and reading companion to three papers by Cádiz, de la Cuadra and Gutiérrez.</p>
+  <ol class="timeline">
+    <li data-sec="phenomenon"><a href="#phenomenon"><span class="yr">Background</span>The phenomenon</a></li>
+    <li data-sec="bigben"><a href="#bigben"><span class="yr">1997 · Simonotto et al., PRL</span>Big Ben in noise</a></li>
+    <li data-sec="icmc2008"><a href="#icmc2008"><span class="yr">2008 · ICMC Belfast</span>Threshold and suprathreshold SR</a></li>
+    <li data-sec="icmc2010"><a href="#icmc2010"><span class="yr">2010 · ICMC</span>Spectral stochastic resonance</a></li>
+    <li data-sec="smc"><a href="#smc"><span class="yr">SMC · Gutiérrez &amp; Cádiz</span>Molding sounds from noise</a></li>
+    <li data-sec="notes"><a href="#notes"><span class="yr">Reading notes</span>Ambiguities and choices</a></li>
+  </ol>
+  <div class="mysound">
+    <h2>Your sound</h2>
+    <p>Load a recording to use it as a source in every lab (the gong of Fig. 4, a street recording, a sung note).</p>
+    <input type="file" id="userfile" accept="audio/*" aria-label="Load an audio file">
+    <div class="status" id="userstatus">No file loaded. Up to 10 s is used, mixed to mono.</div>
+  </div>
+</nav>
+
+<main>
+<!-- ============ PHENOMENON ============ -->
+<section class="hero" id="phenomenon">
+  <h2>Too little noise, nothing passes. Too much, nothing else does.</h2>
+  <p class="lede">A sine wave sits below a threshold and never crosses it. Add noise and some peaks start to cross, marking the shape of the signal. Push the noise up and the crossings stop following the signal at all. Move the slider and listen for the 220 Hz tone that appears only in the middle.</p>
+  <div class="herofig">
+    <div class="figbox">
+      <canvas id="heroWave" height="300" aria-label="Subthreshold sine with added noise compared against a threshold, and the resulting pulse train"></canvas>
+    </div>
+    <div class="figbox">
+      <canvas id="heroCurve" height="300" aria-label="Correlation between input sine and output pulses as a function of noise level"></canvas>
+    </div>
+  </div>
+  <div class="herocontrols">
+    <div class="bigslider"><label for="heroSigma">Noise σ</label><input type="range" id="heroSigma" min="0" max="2" step="0.01" value="0.45"><output id="heroSigmaOut">0.45</output></div>
+    <button class="btn" id="heroListen" aria-pressed="false">Listen</button>
+    <button class="btn ghost toggle" id="heroAnim" aria-pressed="true">Pause noise</button>
+  </div>
+  <p class="caption">Sine amplitude 0.7, threshold Θ = 1. Output is 1 at every sample where signal plus noise exceeds Θ (Fig. 1 of the 2008 and 2010 papers). Right: correlation between input and output across noise levels; the peak at nonzero σ is the resonance.</p>
+</section>
+
+<!-- ============ BIG BEN ============ -->
+<section class="paper" id="bigben">
+  <h2 class="ptitle">Seeing Big Ben through noise</h2>
+  <p class="cite">E. Simonotto, M. Riani, C. Seife, M. Roberts, J. Twitty and F. Moss · Visual perception of stochastic resonance · Phys. Rev. Lett. 78, 1186 (1997) · reference [6] of the 2008 paper</p>
+  <div class="prose">
+    <p>The 2008 paper points to this experiment as the visual case of threshold SR. A gray-scale picture of Big Ben is depressed below a threshold, so on its own every pixel stays black. Gaussian noise is added to each pixel and anything above threshold turns white. With little noise only a few bright patches show, with a lot the picture dissolves into snow, and in between the tower appears. The psychophysics went further: the brain reads detail better when the noise changes over time than when it is frozen, because vision averages successive frames. That averaging is the same idea as the multi-unit MTSR of the SMC paper.</p>
+    <p class="note">The original photograph is not reproduced here. The scene below is an original drawing of a clock tower rendered as a 160 × 240 gray-scale image, scaled to a peak of 0.9 under a threshold of 1. Load any image to use it instead.</p>
+  </div>
+  <div class="figgrid bb4" id="bbStatic"></div>
+  <div class="twofig">
+    <div class="figbox">
+      <div class="view-head"><strong>Dynamic noise</strong><span class="legend">a new noise draw every frame</span></div>
+      <canvas id="bbLive" height="420" class="pix" aria-label="Thresholded clock tower image with time varying noise"></canvas>
+      <div class="inline-ctl">
+        <label>Noise σ <input type="range" id="bbSigma" min="0" max="1.5" step="0.01" value="0.35"><output id="bbSigmaO">0.35</output></label>
+        <label>Frames averaged <input type="range" id="bbAvg" min="1" max="24" step="1" value="1"><output id="bbAvgO">1</output></label>
+        <label><input type="checkbox" id="bbFreeze"> Static noise</label>
+      </div>
+      <div class="inline-ctl">
+        <label>Image gain <input type="range" id="bbGain" min="0.2" max="1.2" step="0.01" value="0.9"><output id="bbGainO">0.90</output></label>
+        <label>Image <input type="file" id="bbFile" accept="image/*"></label>
+        <button class="btn ghost" id="bbReset">Use the tower</button>
+      </div>
+    </div>
+    <div class="figbox">
+      <div class="view-head"><strong>How much of the image gets through</strong></div>
+      <canvas id="bbCurve" height="300" aria-label="Correlation between image and thresholded output versus noise"></canvas>
+      <p class="caption" id="bbCap">Correlation between the gray-scale image and one thresholded frame (line) and the average of the chosen number of frames (dots). Averaging raises the peak and widens it, which is why moving noise reads better than frozen noise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ICMC 2008 ============ -->
+<section class="paper" id="icmc2008">
+  <h2 class="ptitle">Stochastic Resonance Sound Synthesis</h2>
+  <p class="cite">R. F. Cádiz and P. de la Cuadra · ICMC 2008, Belfast · Max/MSP</p>
+  <div class="prose">
+    <p>The first paper turns the threshold paradigm into a synthesis method. A signal <span class="math">x</span> is attenuated by <span class="math">α</span> until it lies entirely below <span class="math">Θ</span>, Gaussian noise <span class="math">η ~ N(0, σ²)</span> is added, everything under the threshold is set to zero, and an optional low pass filter smooths the result. The authors hear the output as close to granular synthesis: <span class="math">σ</span> and <span class="math">Θ</span> set the rugosity, or grain density, of the texture.</p>
+  </div>
+  <h3>Threshold SR synthesis</h3>
+  <div class="prose">
+    <ol class="steps">
+      <li>Attenuate: <span class="math">x<sub>Θ</sub> = αx</span>, chosen so that <span class="math">max|αx| &lt; Θ</span>.</li>
+      <li>Add noise: <span class="math">x<sub>Θ</sub> + η</span>.</li>
+      <li>Keep samples above <span class="math">Θ</span>, zero the rest (or mark them with a unit pulse, as in Fig. 1b).</li>
+      <li>Low pass filter to smooth transitions.</li>
+    </ol>
+  </div>
+  <div class="lab" id="lab-tsr2008"></div>
+
+  <h3>Suprathreshold SR: an array of noisy devices</h3>
+  <div class="prose">
+    <p>The second method needs no attenuation. The same signal feeds <span class="math">N</span> threshold devices (16 in the Max patch), each with its own independent noise, all with the same threshold; their outputs are summed. With every threshold at the signal mean, information transfer peaks at a nonzero noise level, and the output is almost identical to the input. The authors found the musically interesting results come from moving <span class="math">Θ</span> and <span class="math">σ</span> away from that optimum, and judged this method perceptually more satisfying than the single threshold.</p>
+  </div>
+  <div class="twofig">
+    <div class="figbox">
+      <div class="view-head"><strong>Suprathreshold resonance: input/output correlation vs noise</strong><span class="legend" id="ssrLegend"></span></div>
+      <canvas id="ssrCurve" height="260" aria-label="Correlation versus noise for arrays of 1, 4, 16 and 64 devices"></canvas>
+      <p class="caption">Gaussian input (σ<sub>x</sub> = 1), thresholds at the mean, summed binary outputs. One device is best with no noise; with more devices the optimum moves to σ &gt; 0 and grows.</p>
+    </div>
+    <div class="figbox prose" style="font-size:15.5px">
+      <p style="margin-top:0"><strong style="font-family:var(--sans)">Why the array works.</strong> With <span class="math">σ = 0</span> all devices switch together and the array is a 1-bit quantiser. Independent noise staggers their switching points, so the count of devices that fire becomes a smooth, graded copy of the input: in expectation, <span class="math">N·Φ((x − Θ)/σ)</span>.</p>
+      <p style="margin-bottom:0">Too much noise and each device fires almost at random again. The lab below lets you hear both extremes, plus the resynthesis zone in between.</p>
+    </div>
+  </div>
+  <div class="lab" id="lab-ssr2008"></div>
+</section>
+
+<!-- ============ ICMC 2010 ============ -->
+<section class="paper" id="icmc2010">
+  <h2 class="ptitle">Spectral Stochastic Resonance Sound Synthesis</h2>
+  <p class="cite">R. F. Cádiz and P. de la Cuadra · ICMC 2010, pp. 353–356 · Matlab</p>
+  <div class="prose">
+    <p>The 2008 method uses one fixed threshold, so once a sound decays below it the method stops acting. The 2010 paper moves the whole process into the spectrum, frame by frame, so it follows non-stationary sounds. Frames of <span class="math">N</span> samples are Hamming windowed with hop <span class="math">N/4</span>. For every bin magnitude <span class="math">b</span>:</p>
+    <ol class="steps">
+      <li>Threshold proportional to the bin: <span class="math">Θ(b) = (1 + α) b</span>.</li>
+      <li>Noise proportional to the bin: <span class="math">η(b) ~ N(0, (βb)²)</span>.</li>
+      <li>If <span class="math">b + η(b) &gt; Θ(b)</span> the bin becomes <span class="math">b + η(b)</span>; otherwise it is zeroed.</li>
+      <li>Resynthesise with the original phase and overlap-add.</li>
+    </ol>
+    <p class="note">Because both threshold and noise scale with <span class="math">b</span>, the test reduces to <span class="math">Z &gt; α/β</span> with <span class="math">Z</span> standard normal. Every bin survives with the same probability <span class="math">1 − Φ(α/β)</span>, whatever its level, and survivors are always boosted by at least <span class="math">1 + α</span>. The paper says exactly this in its conclusions; the figure below makes it visible.</p>
+  </div>
+  <div class="twofig">
+    <div class="figbox">
+      <div class="view-head"><strong>One frame, bin by bin (Fig. 2)</strong><span class="legend"><span><i style="border-color:var(--in)"></i>|X| = b</span><span><i class="dash" style="border-color:var(--thr)"></i>Θ(b)</span><span><i style="border-color:var(--out)"></i>kept bins</span></span></div>
+      <canvas id="frameFig" height="280" aria-label="One spectral frame of a sawtooth with threshold and the bins that survive"></canvas>
+      <div class="inline-ctl">
+        <label>α <input type="range" id="ffA" min="0" max="2" step="0.05" value="0.5"><output id="ffAo">0.50</output></label>
+        <label>β <input type="range" id="ffB" min="0.05" max="3" step="0.05" value="0.6"><output id="ffBo">0.60</output></label>
+        <button class="btn ghost" id="ffDraw">Draw new noise</button>
+      </div>
+    </div>
+    <div class="figbox">
+      <div class="view-head"><strong>Probability a bin survives</strong></div>
+      <canvas id="keepFig" height="280" aria-label="Survival probability versus beta for the current alpha"></canvas>
+      <p class="caption" id="keepCap"></p>
+    </div>
+  </div>
+  <h3>Lab</h3>
+  <div class="lab" id="lab-spec2010"></div>
+
+  <h3>Reproducing Figures 3 and 4</h3>
+  <div class="prose"><p>Figure 3 is a 2 s, 440 Hz sawtooth at 22 050 Hz; Figure 4 a 6 s recorded gong at 44 100 Hz; both with <span class="math">N = 1024</span> and <span class="math">α = 0.5</span>. The gong recording is not available, so a synthetic inharmonic gong stands in; load your own in the sidebar to use it instead. Click any panel to hear it.</p></div>
+  <div class="rowbtns">
+    <button class="btn" id="fig3btn">Render Figure 3</button>
+    <button class="btn" id="fig4btn">Render Figure 4</button>
+    <label><input type="checkbox" id="fig4user" disabled> Use my sound for Figure 4</label>
+    <span class="status" id="figstatus" style="margin:0"></span>
+  </div>
+  <div class="figgrid" id="figgrid"></div>
+</section>
+
+<!-- ============ SMC ============ -->
+<section class="paper" id="smc">
+  <h2 class="ptitle">Stochastic Resonance: Molding Sounds from Noise</h2>
+  <p class="cite">E. Gutiérrez and R. F. Cádiz · SMC · Max/MSP package <em>Stochastic Resonance</em> (Min dev-kit, C++)</p>
+  <div class="prose">
+    <p>The third paper consolidates the two earlier ones into a real-time Max package with two externals, and reformulates the algorithms:</p>
+    <p><strong style="font-family:var(--sans)">sr.timedom~</strong> runs TSR (Algorithm 1): <span class="math">y = 1<sub>|x<sub>η</sub>| &gt; Θ</sub> x<sub>η</sub></span> with <span class="math">x<sub>η</sub> = αx + η</span>. The threshold is now two-sided. Running it <span class="math">N</span> times and averaging gives MTSR (Algorithm 2), inspired by N-unit models in sensory biology; averaging smooths the expected output where the 2008 array summed binary decisions.</p>
+    <p><strong style="font-family:var(--sans)">sr.freqdom~</strong> runs Spectral TSR and its multi-unit average (Algorithms 3 and 4) on the magnitude spectrum inside <em>pfft~</em>. Two changes from 2010 matter: the noise is shaped by the C-weighting curve so it adds roughly equal loudness across frequency, and the threshold is no longer proportional to each bin but a user function, a straight line in dB over log-frequency from 100 Hz to Nyquist, constant below 100 Hz. Bins are now kept or dropped according to the sound's actual level, not at random.</p>
+  </div>
+  <h3>Signal chain: sr.timedom~ → sr.freqdom~ → filters</h3>
+  <div class="prose"><p>Presets recreate the paper's examples (Section 5). The originals are videos in the authors' repository; here the sources are synthesised stand-ins unless you load a recording.</p></div>
+  <div class="lab" id="lab-smc"></div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section class="paper" id="notes">
+  <h2 class="ptitle">Reading notes</h2>
+  <div class="prose">
+    <p>Where the papers leave a choice open, this companion makes one and exposes it as a control where possible. Details marked “code” come from the authors' public C++ sources for <em>sr.timedom~</em> and <em>sr.freqdom~</em>.</p>
+  </div>
+  <table class="notes">
+    <thead><tr><th style="width:22%">Point</th><th>What the text says</th><th style="width:34%">What this app does</th></tr></thead>
+    <tbody>
+      <tr><td>2008 TSR output</td><td>Section 2.1 text and Fig. 1b mark crossings with a unit pulse; method step 3 keeps the sample values above Θ.</td><td>Both, as the “Output” selector. Default keeps values; pulses produce a DC offset, removed by a 15 Hz DC blocker.</td></tr>
+      <tr><td>2008 threshold sides</td><td>One-sided (“higher in amplitude than Θ”). The SMC formulation and the code use |x<sub>η</sub>| &gt; Θ.</td><td>One-sided by default in the 2008 lab, with a two-sided switch. SMC lab is two-sided, as in the code.</td></tr>
+      <tr><td>2008 SSR output level</td><td>Device outputs are summed.</td><td>Sum divided by N, which only rescales. Output peak normalisation is on by default in every lab and can be switched off.</td></tr>
+      <tr><td>2010 overlap-add</td><td>Hamming window, hop N/4, overlap-add (Smith).</td><td>Analysis window only, overlap-add normalised by the summed window, which is constant for Hamming at N/4. Identity error 1e‑15 with no processing.</td></tr>
+      <tr><td>2010 random selection</td><td>Rejection probability depends only on α and β.</td><td>Shown analytically (1 − Φ(α/β)) and measured; they agree within sampling error (0.20, 0.37, 0.42 for β = 0.6, 1.5, 2.5).</td></tr>
+      <tr><td>2010 variants</td><td>Attenuate sub-threshold bins instead of zeroing; threshold region with upper and lower bounds.</td><td>Attenuation variant included. Threshold region not implemented, since the paper describes it only in passing.</td></tr>
+      <tr><td>SMC spectral normalisation</td><td>Not stated.</td><td>As in code: magnitudes × 2/N before attenuation, noise and threshold, so thresholds in dB refer to roughly half the sine amplitude with a Hamming window.</td></tr>
+      <tr><td>SMC threshold line</td><td>Line in dB over log-frequency from 100 Hz to Nyquist, constant below.</td><td>Code anchors the right end at 22 050 Hz whatever the sample rate; this app uses fs/2.</td></tr>
+      <tr><td>SMC Spectral MTSR</td><td>Algorithm 4 averages N runs.</td><td>Averages. In the released code the averaged value is overwritten by the raw sum (last line of the loop), so the Max object scales the output by N; with peak normalisation the two sound the same.</td></tr>
+      <tr><td>SMC bin frequencies</td><td>f<sub>j</sub> = jS/m.</td><td>Uses the FFT size for m. Inside pfft~ the vector size is half the FFT size, so the code probably evaluates C-weighting and the threshold at twice the true bin frequency; worth checking in Max.</td></tr>
+      <tr><td>SMC 5.2.1 weak signal</td><td>220 Hz sawtooth at −12 dB plus 0 dB white noise; TSR lowers the noise floor.</td><td>noise~ in Max is uniform, used here too. Best measured gain is about +2.8 dB harmonic-to-noise ratio below 4 kHz with Θ just under the noise bound; most of it comes from the dead zone itself (σ = 0 already gives +2.4 dB).</td></tr>
+      <tr><td>SMC 5.3.1 ghost fundamental</td><td>Eight partials 2f…9f; the fundamental emerges.</td><td>Partial amplitudes and f = 320.29 Hz taken from the demo patch. The two-sided dead zone is an odd nonlinearity, so third-order products such as 2f + 3f − 4f land on f: about −30 dB from nothing.</td></tr>
+      <tr><td>Big Ben (Simonotto 1997)</td><td>A photograph of Big Ben, gray scale, depressed below threshold; three noise levels; time-varying noise perceived better than static.</td><td>An original procedural clock-tower drawing stands in for the photograph. Static panels use σ = 0, 0.08, the measured optimum and 1.2. Frame averaging models the temporal integration the authors describe.</td></tr>
+      <tr><td>Sources</td><td>Recorded gong, Rhodes sample, street recordings, sung notes by Jessica Torrey.</td><td>Synthetic stand-ins (inharmonic gong, FM electric piano with tremolo, sawtooth bass line). Load real recordings in the sidebar.</td></tr>
+    </tbody>
+  </table>
+  <footer>Built as a single offline-capable HTML file. All processing runs in your browser; noise draws are seeded, so a setting always renders the same until you press “New noise”.</footer>
+</section>
+</main>
+</div>
+<script>
+/* Stochastic resonance sound synthesis: DSP engine
+   Algorithms from Cádiz & de la Cuadra (ICMC 2008, ICMC 2010) and
+   Gutiérrez & Cádiz (SMC 2025, sr.timedom~ / sr.freqdom~). */
+const SR = (function () {
+  'use strict';
+
+  // ---------- random numbers (seedable) ----------
+  function makeRng(seed) {
+    let s = (seed >>> 0) || 0x9e3779b9;
+    let spare = null;
+    function u() { // xorshift32 -> (0,1)
+      s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+      return (s + 0.5) / 4294967296;
+    }
+    function g() { // standard normal, Marsaglia polar
+      if (spare !== null) { const v = spare; spare = null; return v; }
+      let a, b, r;
+      do { a = 2 * u() - 1; b = 2 * u() - 1; r = a * a + b * b; } while (r >= 1 || r === 0);
+      const m = Math.sqrt(-2 * Math.log(r) / r);
+      spare = b * m; return a * m;
+    }
+    return { u, g };
+  }
+
+  // ---------- FFT (radix-2, in place) ----------
+  const fftCache = {};
+  function fftTables(n) {
+    if (fftCache[n]) return fftCache[n];
+    const rev = new Uint32Array(n);
+    const bits = Math.log2(n) | 0;
+    for (let i = 0; i < n; i++) {
+      let r = 0, x = i;
+      for (let b = 0; b < bits; b++) { r = (r << 1) | (x & 1); x >>= 1; }
+      rev[i] = r;
+    }
+    const cos = new Float64Array(n / 2), sin = new Float64Array(n / 2);
+    for (let i = 0; i < n / 2; i++) { cos[i] = Math.cos(2 * Math.PI * i / n); sin[i] = Math.sin(2 * Math.PI * i / n); }
+    return (fftCache[n] = { rev, cos, sin });
+  }
+  function fft(re, im, inverse) {
+    const n = re.length, t = fftTables(n);
+    for (let i = 0; i < n; i++) {
+      const j = t.rev[i];
+      if (j > i) { let a = re[i]; re[i] = re[j]; re[j] = a; a = im[i]; im[i] = im[j]; im[j] = a; }
+    }
+    const sgn = inverse ? 1 : -1;
+    for (let size = 2; size <= n; size <<= 1) {
+      const half = size >> 1, step = n / size;
+      for (let i = 0; i < n; i += size) {
+        for (let j = 0, k = 0; j < half; j++, k += step) {
+          const wr = t.cos[k], wi = sgn * t.sin[k];
+          const a = i + j, b = a + half;
+          const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
+          re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+        }
+      }
+    }
+    if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+
+  function windowFn(type, n) {
+    const w = new Float64Array(n);
+    for (let i = 0; i < n; i++) {
+      const p = 2 * Math.PI * i / n; // periodic
+      w[i] = type === 'hann' ? 0.5 - 0.5 * Math.cos(p) : 0.54 - 0.46 * Math.cos(p);
+    }
+    return w;
+  }
+
+  // Generic STFT processor. magFn(mag, phase, frameIndex, nBins) modifies mag in place.
+  // Analysis window only, overlap-add normalised by the summed window (constant for Hamming at hop N/4).
+  function stftProcess(x, N, hop, magFn, winType) {
+    const w = windowFn(winType || 'hamming', N);
+    const L = x.length;
+    const nFrames = Math.ceil((L + N) / hop) + 1;
+    const pad = N; // zero padding at start so the first samples are covered
+    const y = new Float64Array(L + 2 * N + hop * 2);
+    const wsum = new Float64Array(y.length);
+    const re = new Float64Array(N), im = new Float64Array(N);
+    const nb = N / 2 + 1;
+    const mag = new Float64Array(nb), ph = new Float64Array(nb);
+    for (let f = 0; f < nFrames; f++) {
+      const start = f * hop - pad;
+      for (let i = 0; i < N; i++) {
+        const idx = start + i;
+        re[i] = (idx >= 0 && idx < L ? x[idx] : 0) * w[i]; im[i] = 0;
+      }
+      fft(re, im, false);
+      for (let k = 0; k < nb; k++) { mag[k] = Math.hypot(re[k], im[k]); ph[k] = Math.atan2(im[k], re[k]); }
+      magFn(mag, ph, f, nb);
+      for (let k = 0; k < nb; k++) { re[k] = mag[k] * Math.cos(ph[k]); im[k] = mag[k] * Math.sin(ph[k]); }
+      for (let k = 1; k < N / 2; k++) { re[N - k] = re[k]; im[N - k] = -im[k]; }
+      im[0] = 0; im[N / 2] = 0;
+      fft(re, im, true);
+      for (let i = 0; i < N; i++) {
+        const o = start + i + pad;
+        if (o >= 0 && o < y.length) { y[o] += re[i]; wsum[o] += w[i]; }
+      }
+    }
+    const out = new Float32Array(L);
+    for (let i = 0; i < L; i++) { const ws = wsum[i + pad]; out[i] = ws > 1e-9 ? y[i + pad] / ws : 0; }
+    return out;
+  }
+
+  // ---------- filters ----------
+  function biquadCoefs(type, fc, Q, fs) {
+    const w0 = 2 * Math.PI * Math.min(fc, fs * 0.49) / fs, c = Math.cos(w0), s = Math.sin(w0), a = s / (2 * Q);
+    let b0, b1, b2;
+    if (type === 'lp') { b0 = (1 - c) / 2; b1 = 1 - c; b2 = (1 - c) / 2; }
+    else { b0 = (1 + c) / 2; b1 = -(1 + c); b2 = (1 + c) / 2; }
+    const a0 = 1 + a;
+    return [b0 / a0, b1 / a0, b2 / a0, (-2 * c) / a0, (1 - a) / a0];
+  }
+  // Butterworth of even order via cascaded biquads
+  function butter(x, type, fc, fs, order) {
+    order = order || 4;
+    const K = order / 2;
+    let y = Float32Array.from(x);
+    for (let k = 1; k <= K; k++) {
+      const Q = 1 / (2 * Math.cos((2 * k - 1) * Math.PI / (4 * K)));
+      const [b0, b1, b2, a1, a2] = biquadCoefs(type, fc, Q, fs);
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      for (let i = 0; i < y.length; i++) {
+        const xi = y[i];
+        const yi = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2;
+        x2 = x1; x1 = xi; y2 = y1; y1 = yi; y[i] = yi;
+      }
+    }
+    return y;
+  }
+  function dcBlock(x, fs) {
+    const R = Math.exp(-2 * Math.PI * 15 / fs);
+    const y = new Float32Array(x.length);
+    let xm = 0, ym = 0;
+    for (let i = 0; i < x.length; i++) { const v = x[i] - xm + R * ym; xm = x[i]; ym = v; y[i] = v; }
+    return y;
+  }
+  function peak(x) { let m = 0; for (let i = 0; i < x.length; i++) { const a = Math.abs(x[i]); if (a > m) m = a; } return m; }
+  function rms(x) { let s = 0; for (let i = 0; i < x.length; i++) s += x[i] * x[i]; return Math.sqrt(s / Math.max(1, x.length)); }
+  function normalize(x, target) {
+    const p = peak(x); if (p < 1e-12) return Float32Array.from(x);
+    const g = (target || 0.89) / p; const y = new Float32Array(x.length);
+    for (let i = 0; i < x.length; i++) y[i] = x[i] * g; return y;
+  }
+  function fadeEdges(x, fs, ms) {
+    const n = Math.min(x.length >> 1, Math.round(fs * (ms || 8) / 1000));
+    for (let i = 0; i < n; i++) { const g = i / n; x[i] *= g; x[x.length - 1 - i] *= g; }
+    return x;
+  }
+
+  // ---------- algorithms ----------
+
+  // ICMC 2008, section 2.1: threshold stochastic resonance.
+  // output: 'value' keeps x_theta + eta where it exceeds the threshold (method, step 3)
+  //         'pulse' marks each crossing with 1 (Fig. 1b, section 2.1 text)
+  function tsr2008(x, p, fs, rng) {
+    const { alpha, theta, sigma } = p;
+    const y = new Float32Array(x.length);
+    for (let i = 0; i < x.length; i++) {
+      const v = alpha * x[i] + sigma * rng.g();
+      const over = p.twoSided ? (v > theta || v < -theta) : v > theta;
+      y[i] = over ? (p.output === 'pulse' ? (p.twoSided ? Math.sign(v) : 1) : v) : 0;
+    }
+    return y;
+  }
+
+  // ICMC 2008, section 3.1: suprathreshold SR. N noisy threshold devices, same threshold, outputs summed.
+  function ssr2008(x, p, fs, rng) {
+    const { N, theta, sigma } = p; const alpha = p.alpha == null ? 1 : p.alpha;
+    const y = new Float32Array(x.length);
+    for (let i = 0; i < x.length; i++) {
+      const xi = alpha * x[i]; let acc = 0;
+      for (let k = 0; k < N; k++) {
+        const v = xi + sigma * rng.g();
+        if (v > theta) acc += p.output === 'pulse' ? 1 : v;
+      }
+      y[i] = acc / N; // the paper sums; dividing by N only rescales
+    }
+    return y;
+  }
+
+  // ICMC 2010: spectral SR. Theta(b) = (1+alpha) b, sigma(b) = beta b.
+  // variant 'zero' (paper) or 'attenuate' (bins below threshold scaled by p.floor)
+  function spectral2010(x, p, fs, rng) {
+    const { alpha, beta } = p; const N = p.N || 1024;
+    let kept = 0, total = 0;
+    const y = stftProcess(x, N, N / 4, (mag, ph, f, nb) => {
+      for (let k = 0; k < nb; k++) {
+        const b = mag[k]; if (b <= 0) continue;
+        const v = b + beta * b * rng.g();
+        total++;
+        if (v > (1 + alpha) * b) { mag[k] = v; kept++; }
+        else mag[k] = p.variant === 'attenuate' ? b * p.floor : 0;
+      }
+    }, 'hamming');
+    y.stats = { keptFraction: total ? kept / total : 0 };
+    return y;
+  }
+
+  // SMC 2025, Algorithms 1 and 2, as in sr.timedom~ (two-sided threshold, average of M units)
+  function timedom(x, p, fs, rng) {
+    const { alpha, theta, sigma } = p; const M = Math.max(1, p.M | 0);
+    const y = new Float32Array(x.length);
+    for (let i = 0; i < x.length; i++) {
+      const xa = alpha * x[i]; let acc = 0;
+      for (let j = 0; j < M; j++) {
+        const v = xa + sigma * rng.g();
+        if (v > theta || v < -theta) acc += v;
+      }
+      y[i] = acc / M;
+    }
+    return y;
+  }
+
+  // IEC 61672 C-weighting as linear gain, exactly as C_curve() in sr.freqdom~.cpp
+  const cConst = (function () {
+    const fr = 1000, fL = Math.pow(10, 1.5), fH = Math.pow(10, 3.9), D = Math.sqrt(0.5);
+    const b = (1 / (1 - D)) * (fr * fr + (fL * fH) * (fL * fH) / (fr * fr) - D * (fL * fL + fH * fH));
+    const c = fL * fL * fH * fH;
+    return { f1: Math.sqrt((-b - Math.sqrt(b * b - 4 * c)) / 2), f4: Math.sqrt((-b + Math.sqrt(b * b - 4 * c)) / 2) };
+  })();
+  function cWeight(f) { const { f1, f4 } = cConst; return (f4 * f4 * f * f) / ((f * f + f1 * f1) * (f * f + f4 * f4)); }
+
+  // Threshold line: theta1 dB at 100 Hz, theta2 dB at the top frequency, linear in log2(f); constant below 100 Hz.
+  function thresholdLine(f, th1, th2, ftop) {
+    const ff = Math.max(f, 100);
+    const db = (th2 - th1) * (Math.log2(ff) - Math.log2(100)) / (Math.log2(ftop) - Math.log2(100)) + th1;
+    return Math.pow(10, db / 20);
+  }
+
+  // SMC 2025, Algorithms 3 and 4, as in sr.freqdom~ (magnitudes normalised by 2/N, C-weighted noise)
+  function freqdom(x, p, fs, rng) {
+    const N = p.N || 1024; const M = Math.max(1, p.M | 0);
+    const ftop = p.codeTop ? 22050 : fs / 2;
+    const thr = new Float64Array(N / 2 + 1), cw = new Float64Array(N / 2 + 1);
+    for (let k = 0; k <= N / 2; k++) { const f = k * fs / N; thr[k] = thresholdLine(f, p.th1, p.th2, ftop); cw[k] = p.cweight === false ? 1 : cWeight(f); }
+    const norm = 2 / N;
+    let kept = 0, total = 0;
+    const y = stftProcess(x, N, N / 4, (mag, ph, f, nb) => {
+      for (let k = 0; k < nb; k++) {
+        const m = mag[k] * norm * p.alpha; let acc = 0;
+        for (let j = 0; j < M; j++) {
+          const v = m + p.sigma * cw[k] * rng.g();
+          total++;
+          if (v > thr[k]) { acc += v; kept++; }
+        }
+        mag[k] = (acc / M) / norm;
+      }
+    }, 'hamming');
+    y.stats = { keptFraction: total ? kept / total : 0 };
+    return y;
+  }
+
+  // ---------- spectra and analysis ----------
+  // Average amplitude spectrum, Hamming, normalised by 2/N (same convention as sr.freqdom~), returned in dB.
+  function avgSpectrum(x, N) {
+    N = N || 4096; const hop = N / 2; const w = windowFn('hamming', N);
+    const nb = N / 2 + 1; const acc = new Float64Array(nb);
+    const re = new Float64Array(N), im = new Float64Array(N);
+    let frames = 0;
+    for (let s = 0; s + N <= x.length || frames === 0; s += hop) {
+      for (let i = 0; i < N; i++) { const v = s + i < x.length ? x[s + i] : 0; re[i] = v * w[i]; im[i] = 0; }
+      fft(re, im, false);
+      for (let k = 0; k < nb; k++) { const m = Math.hypot(re[k], im[k]) * 2 / N; acc[k] += m * m; }
+      frames++;
+      if (s + N > x.length) break;
+    }
+    const db = new Float32Array(nb);
+    for (let k = 0; k < nb; k++) db[k] = 10 * Math.log10(acc[k] / frames + 1e-14);
+    return db;
+  }
+
+  // One spectral frame (for the frame-level figures)
+  function frameSpectrum(x, start, N) {
+    const w = windowFn('hamming', N); const re = new Float64Array(N), im = new Float64Array(N);
+    for (let i = 0; i < N; i++) { const v = x[start + i] || 0; re[i] = v * w[i]; }
+    fft(re, im, false);
+    const nb = N / 2 + 1, mag = new Float64Array(nb);
+    for (let k = 0; k < nb; k++) mag[k] = Math.hypot(re[k], im[k]) * 2 / N;
+    return mag;
+  }
+
+  // Spectrogram magnitudes in dB: returns {frames, bins, data(Float32Array frames*bins)}
+  function spectrogram(x, N, hop, maxFrames) {
+    N = N || 1024; hop = hop || N / 4;
+    let frames = Math.max(1, Math.floor((x.length - N) / hop) + 1);
+    let stride = 1;
+    if (maxFrames && frames > maxFrames) { stride = Math.ceil(frames / maxFrames); }
+    const outFrames = Math.ceil(frames / stride);
+    const nb = N / 2 + 1; const data = new Float32Array(outFrames * nb);
+    const w = windowFn('hamming', N); const re = new Float64Array(N), im = new Float64Array(N);
+    for (let f = 0, o = 0; f < frames; f += stride, o++) {
+      const s = f * hop;
+      for (let i = 0; i < N; i++) { re[i] = (x[s + i] || 0) * w[i]; im[i] = 0; }
+      fft(re, im, false);
+      for (let k = 0; k < nb; k++) data[o * nb + k] = 20 * Math.log10(Math.hypot(re[k], im[k]) * 2 / N + 1e-9);
+    }
+    return { frames: outFrames, bins: nb, data, hop: hop * stride, N };
+  }
+
+  // Harmonic-to-residual ratio below fmax for a known fundamental (used for the SNR example)
+  function harmonicRatio(x, fs, f0, fmax) {
+    const N = 16384; const db = avgSpectrum(x, N);
+    let ph = 0, pr = 0; const df = fs / N; const tol = 3;
+    for (let k = 1; k < db.length; k++) {
+      const f = k * df; if (f > fmax || f < 30) continue;
+      const p = Math.pow(10, db[k] / 10);
+      const h = Math.round(f / f0); const near = h >= 1 && Math.abs(f - h * f0) <= tol * df;
+      if (near) ph += p; else pr += p;
+    }
+    return 10 * Math.log10(ph / Math.max(pr, 1e-20));
+  }
+  // level (dB, 2/N amplitude) of the strongest bin near frequency f
+  function levelAt(x, fs, f) {
+    const N = 16384; const db = avgSpectrum(x, N); const k0 = Math.round(f * N / fs);
+    let m = -300; for (let k = k0 - 3; k <= k0 + 3; k++) if (db[k] > m) m = db[k];
+    return m;
+  }
+
+  // ---------- SR curves ----------
+  function corr(a, b) {
+    let ma = 0, mb = 0; const n = a.length;
+    for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; }
+    ma /= n; mb /= n; let sab = 0, saa = 0, sbb = 0;
+    for (let i = 0; i < n; i++) { const da = a[i] - ma, db = b[i] - mb; sab += da * db; saa += da * da; sbb += db * db; }
+    return saa > 0 && sbb > 0 ? sab / Math.sqrt(saa * sbb) : 0;
+  }
+  // correlation between a sine of amplitude A and the pulse output of a threshold theta, vs sigma
+  function tsrCurve(A, theta, sigmas, n, seed) {
+    const rng = makeRng(seed || 7); n = n || 4000;
+    const s = new Float64Array(n); for (let i = 0; i < n; i++) s[i] = A * Math.sin(2 * Math.PI * i * 7 / n);
+    const out = new Float64Array(n);
+    return sigmas.map(sg => {
+      for (let i = 0; i < n; i++) out[i] = (s[i] + sg * rng.g()) > theta ? 1 : 0;
+      return corr(s, out);
+    });
+  }
+  // SSR array: N devices with threshold at the signal mean (0), summed pulse output
+  function ssrCurve(A, Ndev, sigmas, n, seed) {
+    const rng = makeRng(seed || 11); n = n || 3000;
+    const s = new Float64Array(n); for (let i = 0; i < n; i++) s[i] = A * rng.g(); // Gaussian signal, as in the SSR literature
+    const out = new Float64Array(n);
+    return sigmas.map(sg => {
+      for (let i = 0; i < n; i++) { let c = 0; for (let k = 0; k < Ndev; k++) if (s[i] + sg * rng.g() > 0) c++; out[i] = c; }
+      return corr(s, out);
+    });
+  }
+
+  // standard normal helpers for the 2010 analytics
+  function phi(z) { return Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI); }
+  function Phi(z) { // Abramowitz-Stegun 7.1.26 via erf
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2);
+    return z >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+  }
+  function keepProb2010(alpha, beta) { return beta > 0 ? 1 - Phi(alpha / beta) : 0; }
+  function keptGain2010(alpha, beta) { const z = alpha / beta; const q = 1 - Phi(z); return q > 1e-12 ? 1 + beta * phi(z) / q : 1 + alpha; }
+
+  // ---------- sources ----------
+  function polyBlep(t, dt) {
+    if (t < dt) { t /= dt; return t + t - t * t - 1; }
+    if (t > 1 - dt) { t = (t - 1) / dt; return t * t + t + t + 1; }
+    return 0;
+  }
+  function osc(type, f, fs, n, amp) {
+    const y = new Float32Array(n); const dt = f / fs; let ph = 0; amp = amp == null ? 1 : amp;
+    let tri = 0;
+    for (let i = 0; i < n; i++) {
+      let v;
+      if (type === 'sine') v = Math.sin(2 * Math.PI * ph);
+      else if (type === 'saw') v = 2 * ph - 1 - polyBlep(ph, dt);
+      else if (type === 'square' || type === 'triangle') {
+        v = ph < 0.5 ? 1 : -1; v += polyBlep(ph, dt); v -= polyBlep((ph + 0.5) % 1, dt);
+        if (type === 'triangle') { tri = dt * v * 4 + (1 - dt * 0.5) * tri; v = tri; }
+      }
+      y[i] = amp * v; ph += dt; if (ph >= 1) ph -= 1;
+    }
+    return y;
+  }
+  function whiteNoise(n, amp, rng) { const y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = amp * (2 * rng.u() - 1); return y; }
+
+  // Inharmonic struck-metal stand-in for the recorded gong of the 2010 paper (Fig. 4)
+  function gong(fs, dur, rng) {
+    const n = Math.round(fs * dur); const y = new Float32Array(n);
+    const f0 = 96;
+    const ratios = [1, 1.52, 1.97, 2.44, 2.83, 3.31, 3.86, 4.37, 4.95, 5.62, 6.28, 7.11, 8.05, 9.2, 10.6, 12.3, 14.1, 16.4, 19.2, 22.5, 26.3, 31.0];
+    ratios.forEach((r, j) => {
+      const f = f0 * r * (1 + 0.003 * (rng.u() - 0.5));
+      const a = 0.5 / Math.pow(1 + j, 0.55) * (0.6 + 0.8 * rng.u());
+      const tau = 5.5 / Math.pow(1 + j * 0.35, 1.1);
+      const ph = rng.u() * 2 * Math.PI; const beat = 0.15 + rng.u() * 0.9;
+      for (let i = 0; i < n; i++) {
+        const t = i / fs;
+        const env = Math.exp(-t / tau) * (1 - Math.exp(-t / 0.012)) * (1 + 0.25 * Math.sin(2 * Math.PI * beat * t));
+        y[i] += a * env * Math.sin(2 * Math.PI * f * t * (1 - 0.004 * Math.exp(-t / 0.4)) + ph);
+      }
+    });
+    // mallet noise burst
+    for (let i = 0; i < Math.min(n, fs * 0.06); i++) y[i] += 0.3 * (2 * rng.u() - 1) * Math.exp(-i / (fs * 0.012));
+    return normalize(y, 0.9);
+  }
+
+  // FM electric piano with tremolo (stand-in for the Rhodes sample of SMC example 5.1.2)
+  function epiano(fs, dur, rng) {
+    const n = Math.round(fs * dur); const y = new Float32Array(n);
+    const midi = m => 440 * Math.pow(2, (m - 69) / 12);
+    const events = [
+      { t: 0.0, notes: [48, 55, 59, 64] }, { t: 1.0, notes: [45, 52, 55, 60, 64] },
+      { t: 2.0, notes: [41, 53, 57, 60, 64] }, { t: 3.0, notes: [43, 50, 55, 59, 62] }];
+    events.forEach(ev => ev.notes.forEach((m, j) => {
+      const f = midi(m); const s0 = Math.round((ev.t + j * 0.012) * fs); const vel = 0.7 + 0.3 * rng.u();
+      const len = Math.min(n - s0, Math.round(fs * 1.6));
+      for (let i = 0; i < len; i++) {
+        const t = i / fs; const rel = t > 0.95 ? Math.exp(-(t - 0.95) / 0.08) : 1;
+        const env = Math.exp(-t / 1.4) * rel * vel;
+        const I = 1.8 * Math.exp(-t / 0.35) * vel;
+        const tine = 0.25 * Math.exp(-t / 0.05) * Math.sin(2 * Math.PI * f * 14 * t);
+        const mod = Math.sin(2 * Math.PI * f * t);
+        y[s0 + i] += env * (Math.sin(2 * Math.PI * f * t + I * mod) + tine) * 0.22;
+      }
+    }));
+    for (let i = 0; i < n; i++) { const t = i / fs; y[i] *= 0.6 + 0.4 * Math.sin(2 * Math.PI * 5.2 * t); }
+    return normalize(y, 0.9);
+  }
+
+  // Simple bass line (sawtooth) for SMC example 5.1.1
+  function bassLine(fs, dur) {
+    const n = Math.round(fs * dur); const y = new Float32Array(n);
+    const notes = [36, 36, 43, 36, 39, 36, 41, 43]; const step = 0.25;
+    for (let s = 0, idx = 0; s < dur; s += step, idx++) {
+      const f = 440 * Math.pow(2, (notes[idx % notes.length] - 69) / 12);
+      const s0 = Math.round(s * fs), len = Math.min(n - s0, Math.round(step * fs));
+      const v = osc('saw', f, fs, len, 1);
+      for (let i = 0; i < len; i++) {
+        const t = i / fs; const env = (1 - Math.exp(-t / 0.004)) * Math.exp(-t / 0.35) * (i > len - 200 ? (len - i) / 200 : 1);
+        y[s0 + i] += v[i] * env;
+      }
+    }
+    return normalize(y, 0.9);
+  }
+
+  // Harmonic complex with missing fundamental (SMC example 5.3.1). Defaults match the demo patch.
+  const GSR_AMPS = [0.413134, 0.19025, 0.091922, 0.053694, 0.036737, 0.013353, 0.008051, 0.006873];
+  function missingFundamental(fs, dur, f0, amps, rng) {
+    const n = Math.round(fs * dur); const y = new Float32Array(n); amps = amps || GSR_AMPS;
+    amps.forEach((a, j) => {
+      const f = f0 * (j + 2); const ph = rng ? rng.u() * 2 * Math.PI : 0;
+      for (let i = 0; i < n; i++) y[i] += a * Math.sin(2 * Math.PI * f * i / fs + ph);
+    });
+    return y;
+  }
+
+  // Resample (linear interpolation) for the "complex of voices" example
+  function resample(x, rate, n) {
+    const y = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const p = i * rate; const k = Math.floor(p); if (k + 1 >= x.length) break;
+      const fr = p - k; y[i] = x[k] * (1 - fr) + x[k + 1] * fr;
+    }
+    return y;
+  }
+  function harmonicStack(x, n, base) {
+    const y = new Float32Array(n);
+    for (let k = 2; k <= 9; k++) {
+      const r = resample(x, k / base, n); const a = 1 / k;
+      for (let i = 0; i < n; i++) y[i] += a * r[i];
+    }
+    return normalize(y, 0.9);
+  }
+
+  // ---------- WAV export ----------
+  function wavBlob(x, fs) {
+    const n = x.length; const buf = new ArrayBuffer(44 + n * 2); const v = new DataView(buf);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, fs, true);
+    v.setUint32(28, fs * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) { const s = Math.max(-1, Math.min(1, x[i])); v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true); }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+
+  return {
+    makeRng, fft, windowFn, stftProcess, butter, dcBlock, peak, rms, normalize, fadeEdges,
+    tsr2008, ssr2008, spectral2010, timedom, freqdom, cWeight, thresholdLine,
+    avgSpectrum, frameSpectrum, spectrogram, harmonicRatio, levelAt,
+    tsrCurve, ssrCurve, Phi, phi, keepProb2010, keptGain2010,
+    osc, whiteNoise, gong, epiano, bassLine, missingFundamental, GSR_AMPS, resample, harmonicStack, wavBlob
+  };
+})();
+if (typeof module !== 'undefined') module.exports = SR;
+
+</script>
+<script>
+(function () {
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const el = (tag, attrs, kids) => {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k === 'text') e.textContent = attrs[k];
+    else if (k === 'html') e.innerHTML = attrs[k];
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]);
+    else e.setAttribute(k, attrs[k]);
+  }
+  (kids || []).forEach(c => c && e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return e;
+};
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtHz = f => f >= 1000 ? (f / 1000).toFixed(f >= 10000 ? 1 : 2) + ' kHz' : Math.round(f) + ' Hz';
+const db = v => 20 * Math.log10(Math.max(v, 1e-12));
+
+// ---------- canvas helpers ----------
+function fit(canvas) {
+  const dpr = window.devicePixelRatio || 1;
+  if (!canvas.dataset.h) canvas.dataset.h = canvas.getAttribute('height');
+  const w = Math.max(50, canvas.clientWidth), h = +canvas.dataset.h;
+  canvas.style.height = h + 'px';
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+  const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+  return { ctx, w, h };
+}
+function hexRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+let LUT = null;
+function lut() {
+  if (LUT) return LUT;
+  const stops = ['--sg-0', '--sg-1', '--sg-2', '--sg-3', '--sg-4'].map(v => hexRgb(cssv(v)));
+  LUT = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255 * (stops.length - 1), k = Math.min(stops.length - 2, Math.floor(t)), f = t - k;
+    for (let c = 0; c < 3; c++) LUT[i * 3 + c] = stops[k][c] * (1 - f) + stops[k + 1][c] * f;
+  }
+  return LUT;
+}
+function axisText(ctx) { ctx.font = '11px ' + cssv('--sans'); ctx.fillStyle = cssv('--ink-3'); }
+function hline(ctx, x0, x1, y, color, dash, width) { ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width || 1; if (dash) ctx.setLineDash(dash); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.restore(); }
+
+// ---------- audio ----------
+let AC = null;
+function audio() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; }
+const Player = {
+  src: null, gain: null, owner: null, onStop: null,
+  play(data, fs, loop, owner, onStop) {
+    const ac = audio();
+    const buf = ac.createBuffer(1, data.length, fs); buf.copyToChannel(data instanceof Float32Array ? data : Float32Array.from(data), 0);
+    const g = ac.createGain(); g.gain.value = 0; g.connect(ac.destination);
+    const s = ac.createBufferSource(); s.buffer = buf; s.loop = !!loop; s.connect(g);
+    const now = ac.currentTime; g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(1, now + 0.03);
+    const sameOwner = this.owner && owner && this.owner.id === owner.id;
+    this.stop(sameOwner);
+    s.start();
+    this.src = s; this.gain = g; this.owner = owner; this.onStop = onStop;
+    s.onended = () => { if (this.src === s) { this.src = null; const cb = this.onStop; this.owner = null; this.onStop = null; cb && cb(); } };
+  },
+  stop(silentHandover) {
+    if (this.src) {
+      const s = this.src, g = this.gain, ac = audio(), now = ac.currentTime;
+      g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value, now); g.gain.linearRampToValueAtTime(0, now + 0.03);
+      s.onended = null; try { s.stop(now + 0.04); } catch (e) {}
+      this.src = null;
+      const cb = this.onStop; this.onStop = null; this.owner = null;
+      if (!silentHandover && cb) cb();
+      else if (silentHandover && cb) cb(true);
+    }
+  },
+  isOwner(id) { return this.owner && this.owner.id === id; }
+};
+
+// ---------- user sound ----------
+let USER = null;
+$('#userfile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const st = $('#userstatus'); st.textContent = 'Decoding…';
+  try {
+    const ab = await f.arrayBuffer();
+    const dec = await audio().decodeAudioData(ab);
+    const fs = 44100, len = Math.min(Math.round(dec.duration * fs), fs * 10);
+    const off = new OfflineAudioContext(1, len, fs);
+    const s = off.createBufferSource(); s.buffer = dec; s.connect(off.destination); s.start();
+    const r = await off.startRendering();
+    USER = { data: SR.normalize(r.getChannelData(0), 0.9), fs, name: f.name };
+    st.textContent = `${f.name}: ${(len / fs).toFixed(1)} s, normalised to −1 dBFS peak.`;
+    $('#fig4user').disabled = false;
+    document.dispatchEvent(new CustomEvent('usersound'));
+  } catch (err) { st.textContent = 'Could not decode this file. Try WAV, MP3 or AIFF.'; }
+});
+
+// ---------- sources ----------
+const SOURCES = {
+  saw220: { label: 'Sawtooth 220 Hz', fs: 44100, dur: 2, gen: (fs, d) => SR.osc('saw', 220, fs, fs * d, 0.9) },
+  saw440_22k: { label: 'Sawtooth 440 Hz at 22 050 Hz (Fig. 3)', fs: 22050, dur: 2, gen: (fs, d) => SR.osc('saw', 440, fs, fs * d, 0.9) },
+  sine440: { label: 'Sine 440 Hz', fs: 44100, dur: 2, gen: (fs, d) => SR.osc('sine', 440, fs, fs * d, 0.9) },
+  square220: { label: 'Square 220 Hz', fs: 44100, dur: 2, gen: (fs, d) => SR.osc('square', 220, fs, fs * d, 0.9) },
+  tri220: { label: 'Triangle 220 Hz', fs: 44100, dur: 2, gen: (fs, d) => SR.normalize(SR.osc('triangle', 220, fs, fs * d, 1), 0.9) },
+  noise: { label: 'White noise', fs: 44100, dur: 2, gen: (fs, d, r) => SR.whiteNoise(fs * d, 0.9, r) },
+  gong: { label: 'Synthetic gong, 6 s (Fig. 4 stand-in)', fs: 44100, dur: 6, gen: (fs, d, r) => SR.gong(fs, d, r) },
+  epiano: { label: 'Electric piano with tremolo', fs: 44100, dur: 4, gen: (fs, d, r) => SR.epiano(fs, d, r) },
+  bass: { label: 'Sawtooth bass line', fs: 44100, dur: 4, gen: (fs, d) => SR.bassLine(fs, d) },
+  sawnoise: { label: 'Saw 220 Hz −12 dB + noise 0 dB (5.2.1)', fs: 44100, dur: 3, f0: 220, metric: 'hnr',
+    gen: (fs, d, r) => { const n = fs * d, s = SR.osc('saw', 220, fs, n, Math.pow(10, -12 / 20)), z = SR.whiteNoise(n, 1, r); for (let i = 0; i < n; i++) s[i] += z[i]; return s; } },
+  mf: { label: 'Partials 2f…9f, missing f = 320 Hz (5.3.1)', fs: 44100, dur: 3, f0: 320.290299, metric: 'ghost',
+    gen: (fs, d, r) => SR.missingFundamental(fs, d, 320.290299, null, r) },
+  user: { label: 'Your sound', fs: 44100, user: true, gen: () => USER.data },
+  userStack: { label: 'Your sound, stacked at rates k/4, k = 2…9 (5.3.2)', fs: 44100, user: true,
+    gen: () => SR.harmonicStack(USER.data, Math.floor(USER.data.length / 2.25), 4) }
+};
+function sourceSignal(id, seed) {
+  const s = SOURCES[id];
+  if (s.user && !USER) return null;
+  const rng = SR.makeRng(1000 + seed);
+  let x = s.gen(s.fs, s.dur, rng);
+  x = Float32Array.from(x);
+  return { x, fs: s.fs, src: s };
+}
+
+// ---------- tooltip helper ----------
+function attachTip(canvas, wrap, fn) {
+  const tip = el('div', { class: 'tip' }); wrap.appendChild(tip);
+  canvas.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+    const txt = fn(x, y, r.width, r.height);
+    if (!txt) { tip.style.display = 'none'; return; }
+    tip.innerHTML = txt; tip.style.display = 'block';
+    tip.style.left = (canvas.offsetLeft + x) + 'px'; tip.style.top = (canvas.offsetTop + y) + 'px';
+    if (x > r.width - 170) tip.style.transform = 'translate(calc(-100% - 10px), -110%)'; else tip.style.transform = '';
+  });
+  canvas.addEventListener('mouseleave', () => { tip.style.display = 'none'; canvas._hover = null; canvas._redraw && canvas._redraw(); });
+}
+
+// ---------- plots ----------
+function drawWave(canvas, d) {
+  const { ctx, w, h } = fit(canvas);
+  const L = 34, R = 8, T = 16, gap = 22, laneH = (h - T - gap - 18) / 2;
+  const { fs, start, len } = d;
+  const xs = i => L + (i / (len - 1)) * (w - L - R);
+  const lanes = [
+    { y0: T, title: d.clean ? 'compared signal: αx (blue), αx + η (grey), threshold (dashed)' : 'input', series: d.clean ? [[d.noisy, cssv('--noisy'), 1], [d.clean, cssv('--in'), 2]] : [[d.input, cssv('--in'), 1.5]], thr: d.thr },
+    { y0: T + laneH + gap, title: 'output', series: [[d.out, cssv('--out'), 1.5]] }
+  ];
+  lanes.forEach((ln, li) => {
+    let m = 1e-6;
+    ln.series.forEach(([arr]) => { for (let i = 0; i < len; i++) { const v = Math.abs(arr[start + i] || 0); if (v > m) m = v; } });
+    if (ln.thr) ln.thr.forEach(t => { m = Math.max(m, Math.abs(t)); });
+    if (li === 0 && d.clean) { let mc = 0; for (let i = 0; i < len; i++) mc = Math.max(mc, Math.abs(d.clean[start + i])); m = Math.min(m, Math.max(mc, ...(ln.thr || [0]).map(Math.abs)) * 2.2 + 1e-6); }
+    m *= 1.08;
+    const yc = ln.y0 + laneH / 2, ys = v => yc - (v / m) * (laneH / 2);
+    hline(ctx, L, w - R, yc, cssv('--rule'), null, 1);
+    axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText((+m.toPrecision(2)).toString(), L - 5, ln.y0 + 4); ctx.fillText('0', L - 5, yc); ctx.fillText((-(+m.toPrecision(2))).toString(), L - 5, ln.y0 + laneH - 4);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = cssv('--ink-2'); ctx.fillText(ln.title, L, ln.y0 - 4);
+    ctx.save(); ctx.beginPath(); ctx.rect(L, ln.y0, w - L - R, laneH); ctx.clip();
+    ln.series.forEach(([arr, col, lw]) => {
+      ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.beginPath();
+      const step = Math.max(1, Math.floor(len / ((w - L - R) * 2)));
+      for (let i = 0; i < len; i += step) { const X = xs(i), Y = ys(arr[start + i] || 0); i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+      ctx.stroke();
+    });
+    if (ln.thr) ln.thr.forEach(t => hline(ctx, L, w - R, ys(t), cssv('--thr'), [5, 4], 1.5));
+    ctx.restore();
+  });
+  axisText(ctx); ctx.textAlign = 'right';
+  ctx.fillText(`${(start / fs * 1000).toFixed(1)} to ${((start + len) / fs * 1000).toFixed(1)} ms`, w - R, h - 3);
+}
+
+function specX(f, w, L, R, fmin, fmax) { return L + (Math.log(f / fmin) / Math.log(fmax / fmin)) * (w - L - R); }
+function drawSpectrum(canvas, d) {
+  const { ctx, w, h } = fit(canvas);
+  const L = 48, R = 10, T = 8, B = 22;
+  const fmin = 20, fmax = d.fs / 2, nb = d.inDb.length, df = d.fs / ((nb - 1) * 2);
+  let top = -200; [d.inDb, d.outDb].forEach(a => { for (let k = 1; k < nb; k++) if (a[k] > top) top = a[k]; });
+  top = Math.ceil((top + 3) / 10) * 10; const bot = top - (d.range || 100);
+  const ys = v => T + (top - v) / (top - bot) * (h - T - B);
+  // grid
+  ctx.lineWidth = 1;
+  for (let v = top; v >= bot; v -= 20) { hline(ctx, L, w - R, ys(v), cssv('--rule-2')); axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(v + ' dB', L - 4, ys(v)); }
+  [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].filter(f => f <= fmax).forEach(f => {
+    const X = specX(f, w, L, R, fmin, fmax); ctx.strokeStyle = cssv('--rule-2'); ctx.beginPath(); ctx.moveTo(X, T); ctx.lineTo(X, h - B); ctx.stroke();
+    axisText(ctx); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(f >= 1000 ? f / 1000 + 'k' : f, X, h - B + 5);
+  });
+  const plot = (arr, col, lw) => {
+    ctx.save(); ctx.beginPath(); ctx.rect(L, T, w - L - R, h - T - B); ctx.clip();
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.beginPath();
+    let lastX = -1, colMax = -Infinity, started = false;
+    for (let k = 1; k < nb; k++) {
+      const f = k * df; if (f < fmin) continue;
+      const X = Math.round(specX(f, w, L, R, fmin, fmax) * 2) / 2;
+      if (X !== lastX && lastX >= 0) { const Y = ys(Math.max(colMax, bot - 5)); started ? ctx.lineTo(lastX, Y) : (ctx.moveTo(lastX, Y), started = true); colMax = -Infinity; }
+      colMax = Math.max(colMax, arr[k]); lastX = X;
+    }
+    ctx.stroke(); ctx.restore();
+  };
+  plot(d.inDb, cssv('--in'), 1.5); plot(d.outDb, cssv('--out'), 1.5);
+  if (d.thr) {
+    ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = cssv('--thr'); ctx.lineWidth = 1.5; ctx.beginPath();
+    for (let X = L; X <= w - R; X += 2) { const f = fmin * Math.pow(fmax / fmin, (X - L) / (w - L - R)); const Y = ys(d.thr(f)); X === L ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y); }
+    ctx.stroke(); ctx.restore();
+  }
+  (d.markers || []).forEach(m => {
+    const X = specX(m.f, w, L, R, fmin, fmax); ctx.save(); ctx.strokeStyle = cssv('--ink-3'); ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(X, T); ctx.lineTo(X, h - B); ctx.stroke(); ctx.restore();
+    axisText(ctx); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(m.label, X + 4, T + 2);
+  });
+  if (canvas._hover != null) { const X = canvas._hover; ctx.strokeStyle = cssv('--ink-3'); ctx.beginPath(); ctx.moveTo(X, T); ctx.lineTo(X, h - B); ctx.stroke(); }
+  canvas._geom = { L, R, fmin, fmax, df, w };
+}
+
+function drawSpecgram(canvas, sg, fs, fmax, top) {
+  const { ctx, w, h } = fit(canvas);
+  const L = 36, B = 18;
+  const pw = Math.max(1, Math.round(w - L)), ph = h - B;
+  const dpr = window.devicePixelRatio || 1;
+  const img = ctx.createImageData(Math.round(pw * dpr), Math.round(ph * dpr));
+  const W = img.width, H = img.height, lt = lut();
+  const kmax = Math.min(sg.bins - 1, Math.round(fmax / (fs / 2) * (sg.bins - 1)));
+  const RANGE = 66; const lo = top - RANGE;
+  for (let X = 0; X < W; X++) {
+    const fr = Math.min(sg.frames - 1, Math.floor(X / W * sg.frames));
+    for (let Y = 0; Y < H; Y++) {
+      const kf = (1 - Y / H) * kmax; const k0 = Math.floor(kf);
+      const k1 = Math.min(kmax, Math.floor((1 - (Y + 1) / H) * kmax) ); // pixel may span several bins: take max
+      let v = -300; for (let k = Math.max(0, Math.min(k0, k1)); k <= Math.max(k0, k1); k++) v = Math.max(v, sg.data[fr * sg.bins + k]);
+      let t = (v - lo) / RANGE; t = t < 0 ? 0 : t; t = Math.pow(t, 1.25); t = t < 0 ? 0 : t > 1 ? 1 : t; const c = Math.round(t * 255) * 3; const o = (Y * W + X) * 4;
+      img.data[o] = lt[c]; img.data[o + 1] = lt[c + 1]; img.data[o + 2] = lt[c + 2]; img.data[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, Math.round(L * dpr), 0);
+  axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  const ticks = fmax > 12000 ? [0, 5000, 10000, 15000, 20000] : fmax > 6000 ? [0, 2000, 4000, 6000, 8000, 10000] : [0, 1000, 2000, 3000, 4000];
+  ticks.filter(f => f <= fmax).forEach(f => { const Y = ph - f / fmax * ph; ctx.fillText(f >= 1000 ? f / 1000 + 'k' : '0', L - 4, Math.min(ph - 5, Math.max(6, Y))); });
+  const dur = (sg.frames * sg.hop + sg.N) / fs; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('0 s', L, ph + 4); ctx.textAlign = 'right'; ctx.fillText(dur.toFixed(1) + ' s', w - 2, ph + 4);
+  canvas._sg = { sg, fs, fmax, L, ph, w, dur };
+}
+function sgTip(canvas) {
+  return (x, y) => {
+    const g = canvas._sg; if (!g || x < g.L || y > g.ph) return null;
+    const t = (x - g.L) / (g.w - g.L) * g.dur, f = (1 - y / g.ph) * g.fmax;
+    const fr = Math.min(g.sg.frames - 1, Math.floor((x - g.L) / (g.w - g.L) * g.sg.frames));
+    const k = Math.round(f / (g.fs / 2) * (g.sg.bins - 1));
+    return `${t.toFixed(2)} s · ${fmtHz(f)}<br>${g.sg.data[fr * g.sg.bins + k].toFixed(1)} dB`;
+  };
+}
+
+// ---------- Lab ----------
+const ALL_LABS = [];
+class Lab {
+  constructor(root, cfg) {
+    this.root = root; this.cfg = cfg; this.id = cfg.id;
+    this.p = {}; cfg.groups.forEach(g => g.params.forEach(q => { this.p[q.key] = q.value; }));
+    this.p.normalize = true; this.p.loop = true;
+    this.source = cfg.defaultSource; this.seed = 1; this.win = { ms: 20, pos: 0.5 };
+    this.ctl = {}; this.fmaxSel = 'nyq';
+    this.build(); ALL_LABS.push(this);
+    document.addEventListener('usersound', () => this.refreshSources());
+    this.schedule(0);
+  }
+  build() {
+    const c = this.cfg, r = this.root;
+    // presets
+    const head = el('div', { class: 'lab-head' }, [el('span', { class: 'lbl', text: 'Presets' })]);
+    this.presetBtns = c.presets.map(pr => {
+      const b = el('button', { class: 'preset', 'aria-pressed': 'false', title: pr.title || '', text: pr.label, onclick: () => this.applyPreset(pr, b) });
+      head.appendChild(b); return b;
+    });
+    r.appendChild(head);
+    const body = el('div', { class: 'lab-body' }); r.appendChild(body);
+    const ctr = el('div', { class: 'controls' }); body.appendChild(ctr);
+    // source
+    ctr.appendChild(el('h4', { text: 'Source' }));
+    this.srcSel = el('select', { 'aria-label': 'Source', onchange: e => { this.source = e.target.value; this.clearPreset(); this.schedule(); } });
+    ctr.appendChild(el('div', { class: 'ctl' }, [this.srcSel])); this.refreshSources();
+    // groups
+    c.groups.forEach(g => {
+      const box = el('div', { class: 'group' }); ctr.appendChild(box);
+      if (g.title) box.appendChild(el('h4', { text: g.title }));
+      g.params.forEach(q => box.appendChild(this.makeCtl(q, g, box)));
+      if (g.toggle) { this.groupBoxes = this.groupBoxes || {}; this.groupBoxes[g.toggle] = box; }
+    });
+    const outBox = el('div', { class: 'group' }); ctr.appendChild(outBox);
+    outBox.appendChild(el('h4', { text: 'Listening' }));
+    outBox.appendChild(this.makeCtl({ key: 'normalize', type: 'check', label: 'Normalise output peak', value: true }));
+    outBox.appendChild(this.makeCtl({ key: 'loop', type: 'check', label: 'Loop playback', value: true, noRender: true }));
+    const tr = el('div', { class: 'transport' });
+    this.bIn = el('button', { class: 'btn ghost in', 'aria-pressed': 'false', text: 'Play input', onclick: () => this.toggle('in') });
+    this.bOut = el('button', { class: 'btn', 'aria-pressed': 'false', text: 'Play output', onclick: () => this.toggle('out') });
+    const bNoise = el('button', { class: 'btn ghost', text: 'New noise', title: 'Draw a new noise realisation', onclick: () => { this.seed++; this.schedule(0); } });
+    const bWav = el('button', { class: 'btn ghost', text: 'Save WAV', onclick: () => this.saveWav() });
+    [this.bIn, this.bOut, bNoise, bWav].forEach(b => tr.appendChild(b)); ctr.appendChild(tr);
+    this.metricsEl = el('dl', { class: 'metrics' }); ctr.appendChild(this.metricsEl);
+    this.statusEl = el('div', { class: 'status', role: 'status' }); ctr.appendChild(this.statusEl);
+
+    // views
+    const views = el('div', { class: 'views' }); body.appendChild(views);
+    // waveform
+    const vw = el('div', { class: 'view' });
+    const winOut = el('output', { text: '20 ms' });
+    const winR = el('input', { type: 'range', min: '0', max: '1', step: '0.001', value: String(Math.log(20 / 2) / Math.log(200 / 2)), 'aria-label': 'Window length' });
+    winR.addEventListener('input', () => { this.win.ms = 2 * Math.pow(100, +winR.value); winOut.textContent = (this.win.ms < 10 ? this.win.ms.toFixed(1) : Math.round(this.win.ms)) + ' ms'; this.drawWaveView(); });
+    const posR = el('input', { type: 'range', min: '0', max: '1', step: '0.001', value: '0.5', 'aria-label': 'Window position' });
+    posR.addEventListener('input', () => { this.win.pos = +posR.value; this.drawWaveView(); });
+    vw.appendChild(el('div', { class: 'view-head' }, [el('strong', { text: 'Waveform' }), el('span', { class: 'mini' }, ['Window', winR, winOut, 'Position', posR])]));
+    this.cWave = el('canvas', { height: '230', 'aria-label': 'Waveform detail of input and output' }); vw.appendChild(this.cWave); views.appendChild(vw);
+    // spectrum
+    const vs = el('div', { class: 'view' });
+    const leg = el('span', { class: 'legend' }, [el('span', {}, [el('i', { style: 'border-color:var(--in)' }), 'input']), el('span', {}, [el('i', { style: 'border-color:var(--out)' }), 'output'])]);
+    this.thrLegend = el('span', { style: 'display:none' }, [el('i', { class: 'dash', style: 'border-color:var(--thr)' }), 'Θ(f)']); leg.appendChild(this.thrLegend);
+    vs.appendChild(el('div', { class: 'view-head' }, [el('strong', { text: 'Average spectrum' }), leg]));
+    this.cSpec = el('canvas', { height: '220', 'aria-label': 'Average magnitude spectrum of input and output' }); vs.appendChild(this.cSpec); views.appendChild(vs);
+    attachTip(this.cSpec, vs, (x) => {
+      const g = this.cSpec._geom, d = this.specData; if (!g || !d || x < g.L || x > g.w - g.R) return null;
+      const f = g.fmin * Math.pow(g.fmax / g.fmin, (x - g.L) / (g.w - g.L - g.R)); const k = Math.round(f / g.df);
+      this.cSpec._hover = x; this.drawSpecView();
+      return `${fmtHz(f)}<br>input ${d.inDb[k].toFixed(1)} dB<br>output ${d.outDb[k].toFixed(1)} dB` + (d.thr ? `<br>Θ ${d.thr(f).toFixed(1)} dB` : '');
+    });
+    this.cSpec._redraw = () => this.drawSpecView();
+    // spectrograms
+    const vg = el('div', { class: 'view' });
+    this.fmaxS = el('select', { 'aria-label': 'Spectrogram top frequency', onchange: e => { this.fmaxSel = e.target.value; this.drawSgView(); } }, [['nyq', 'to Nyquist'], ['8000', 'to 8 kHz'], ['4000', 'to 4 kHz'], ['2000', 'to 2 kHz']].map(([v, t]) => el('option', { value: v, text: t })));
+    vg.appendChild(el('div', { class: 'view-head' }, [el('strong', { text: 'Spectrograms (Hamming 1024, hop 256)' }), el('span', { class: 'mini' }, [this.fmaxS])]));
+    const pair = el('div', { class: 'sgpair' });
+    const a = el('div', { style: 'position:relative' }), b = el('div', { style: 'position:relative' });
+    this.cSgIn = el('canvas', { height: '190', 'aria-label': 'Input spectrogram' }); this.cSgOut = el('canvas', { height: '190', 'aria-label': 'Output spectrogram' });
+    a.appendChild(el('div', { class: 'sgl', text: 'Input' })); a.appendChild(this.cSgIn); b.appendChild(el('div', { class: 'sgl', text: 'Output' })); b.appendChild(this.cSgOut);
+    attachTip(this.cSgIn, a, sgTip(this.cSgIn)); attachTip(this.cSgOut, b, sgTip(this.cSgOut));
+    pair.appendChild(a); pair.appendChild(b); vg.appendChild(pair); views.appendChild(vg);
+    this.updateGroupStates();
+  }
+  makeCtl(q, g) {
+    let wrap;
+    if (q.type === 'check') {
+      const inp = el('input', { type: 'checkbox' }); inp.checked = !!this.p[q.key];
+      inp.addEventListener('change', () => { this.p[q.key] = inp.checked; this.updateGroupStates(); if (!q.noRender) { this.clearPreset(); this.schedule(); } });
+      wrap = el('div', { class: 'ctl check' + (g && g.toggle === q.key ? ' master' : '') }, [el('label', {}, [inp, q.label])]);
+      this.ctl[q.key] = { set: v => { inp.checked = !!v; } };
+    } else if (q.type === 'select') {
+      const s = el('select', {}, q.options.map(([v, t]) => el('option', { value: String(v), text: t })));
+      s.value = String(this.p[q.key]);
+      s.addEventListener('change', () => { this.p[q.key] = isNaN(+s.value) ? s.value : +s.value; this.updateGroupStates(); this.clearPreset(); this.schedule(); });
+      wrap = el('div', { class: 'ctl' }, [el('label', {}, [q.label]), s]);
+      this.ctl[q.key] = { set: v => { s.value = String(v); } };
+    } else {
+      const log = q.scale === 'log';
+      const toS = v => log ? (Math.log(Math.max(v, q.min)) - Math.log(q.min)) / (Math.log(q.max) - Math.log(q.min)) : v;
+      const fromS = s => log ? Math.exp(Math.log(q.min) + s * (Math.log(q.max) - Math.log(q.min))) : s;
+      const out = el('output');
+      const fmt = v => { const t = q.fmt ? q.fmt(v) : (+v.toFixed(q.dec != null ? q.dec : 2)).toString(); return t === 'off' ? t : t + (q.unit || ''); };
+      const inp = el('input', { type: 'range', min: log ? '0' : String(q.min), max: log ? '1' : String(q.max), step: log ? '0.001' : String(q.step || 0.01) });
+      inp.value = String(toS(this.p[q.key])); out.textContent = fmt(this.p[q.key]);
+      inp.addEventListener('input', () => { let v = fromS(+inp.value); if (q.int) v = Math.round(v); this.p[q.key] = v; out.textContent = fmt(v); this.clearPreset(); this.schedule(); });
+      const id = 'c' + Math.random().toString(36).slice(2); inp.id = id;
+      wrap = el('div', { class: 'ctl' }, [el('label', { for: id }, [q.label, out]), inp]);
+      this.ctl[q.key] = { set: v => { inp.value = String(toS(v)); out.textContent = fmt(v); } };
+    }
+    if (q.showIf) { wrap.dataset.showif = q.key; this.showIfs = this.showIfs || []; this.showIfs.push([wrap, q.showIf]); }
+    return wrap;
+  }
+  updateGroupStates() {
+    if (this.groupBoxes) for (const k in this.groupBoxes) this.groupBoxes[k].classList.toggle('off', !this.p[k]);
+    (this.showIfs || []).forEach(([w, fn]) => { w.style.display = fn(this.p) ? '' : 'none'; });
+  }
+  refreshSources() {
+    const cur = this.source; this.srcSel.innerHTML = '';
+    this.cfg.sources.forEach(id => {
+      const s = SOURCES[id]; const o = el('option', { value: id, text: s.label + (s.user && !USER ? ' (load a file first)' : '') });
+      if (s.user && !USER) o.disabled = true; this.srcSel.appendChild(o);
+    });
+    this.srcSel.value = cur;
+    if (SOURCES[cur].user && USER) this.schedule();
+  }
+  applyPreset(pr, btn) {
+    Object.assign(this.p, pr.params);
+    for (const k in pr.params) if (this.ctl[k]) this.ctl[k].set(pr.params[k]);
+    if (pr.source) {
+      if (SOURCES[pr.source].user && !USER) { this.statusEl.textContent = 'This preset needs a recording: load one under “Your sound” in the sidebar.'; }
+      else { this.source = pr.source; this.srcSel.value = pr.source; }
+    }
+    if (pr.fmax) { this.fmaxSel = pr.fmax; this.fmaxS.value = pr.fmax; }
+    this.updateGroupStates();
+    this.presetBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    this.schedule(0);
+  }
+  clearPreset() { this.presetBtns.forEach(b => b.setAttribute('aria-pressed', 'false')); }
+  schedule(delay) {
+    clearTimeout(this.t); this.statusEl.textContent = 'Rendering…';
+    this.t = setTimeout(() => this.render(), delay == null ? 140 : delay);
+  }
+  render() {
+    const t0 = performance.now();
+    const s = sourceSignal(this.source, this.seed);
+    if (!s) { this.statusEl.textContent = 'Load a recording under “Your sound” to use this source.'; return; }
+    const { x, fs, src } = s; const p = this.p;
+    let y = this.cfg.algo(x, p, fs, SR.makeRng(this.seed * 7919 + 13));
+    const stats = y.stats || {};
+    y = this.cfg.post ? this.cfg.post(y, p, fs) : y;
+    let xin = this.cfg.postIn ? this.cfg.postIn(x, p, fs) : x;
+    for (let i = 0; i < y.length; i++) if (!isFinite(y[i])) y[i] = 0;
+    this.rawPeak = SR.peak(y);
+    this.play = { x: SR.fadeEdges(Float32Array.from(xin), fs), y: SR.fadeEdges(p.normalize ? SR.normalize(y, 0.89) : (this.rawPeak > 1 ? SR.normalize(y, 0.99) : Float32Array.from(y)), fs), fs };
+    this.res = { x, xin, y, fs, src, stats };
+    this.specData = { fs, inDb: SR.avgSpectrum(xin, 4096), outDb: SR.avgSpectrum(y, 4096), thr: this.cfg.threshold ? this.cfg.threshold(p, fs) : null, markers: src.metric === 'ghost' ? [{ f: src.f0, label: 'missing f' }] : [] };
+    this.sgIn = SR.spectrogram(xin, 1024, 256, 900); this.sgOut = SR.spectrogram(y, 1024, 256, 900);
+    this.drawAll();
+    this.writeMetrics();
+    this.statusEl.textContent = `Rendered ${(x.length / fs).toFixed(1)} s at ${fs} Hz in ${Math.round(performance.now() - t0)} ms.`;
+    // live swap if this lab is playing
+    if (Player.isOwner(this.id)) this.start(Player.owner.which);
+  }
+  drawAll() { this.drawWaveView(); this.drawSpecView(); this.drawSgView(); }
+  drawWaveView() {
+    if (!this.res) return;
+    const { x, xin, y, fs } = this.res; const len = Math.max(16, Math.round(this.win.ms / 1000 * fs));
+    const start = Math.max(0, Math.min(x.length - len, Math.round(this.win.pos * (x.length - len))));
+    const wi = this.cfg.waveInfo ? this.cfg.waveInfo(this.p) : null;
+    const d = { fs, start, len, out: y };
+    if (wi) {
+      const clean = new Float32Array(x.length), noisy = new Float32Array(x.length), r = SR.makeRng(this.seed + 99);
+      for (let i = start; i < start + len; i++) { clean[i] = wi.gain * x[i]; noisy[i] = clean[i] + wi.sigma * r.g(); }
+      Object.assign(d, { clean, noisy, thr: wi.thr });
+    } else d.input = xin;
+    drawWave(this.cWave, d);
+  }
+  drawSpecView() { if (this.specData) drawSpectrum(this.cSpec, this.specData); if (this.thrLegend) this.thrLegend.style.display = this.specData && this.specData.thr ? '' : 'none'; }
+  drawSgView() {
+    if (!this.sgIn) return; const fs = this.res.fs; const fmax = this.fmaxSel === 'nyq' ? fs / 2 : Math.min(fs / 2, +this.fmaxSel);
+    let top = -200; for (let i = 0; i < this.sgIn.data.length; i++) if (this.sgIn.data[i] > top) top = this.sgIn.data[i];
+    let topO = -200; for (let i = 0; i < this.sgOut.data.length; i++) if (this.sgOut.data[i] > topO) topO = this.sgOut.data[i];
+    drawSpecgram(this.cSgIn, this.sgIn, fs, fmax, top); drawSpecgram(this.cSgOut, this.sgOut, fs, fmax, this.p.normalize ? topO : top);
+  }
+  writeMetrics() {
+    const m = this.cfg.metrics ? this.cfg.metrics(this.res, this.p) : [];
+    m.push(['Output peak (raw)', (this.rawPeak > 0 ? db(this.rawPeak).toFixed(1) : '−∞') + ' dBFS']);
+    this.metricsEl.innerHTML = '';
+    m.forEach(([k, v, cls]) => { this.metricsEl.appendChild(el('dt', { text: k })); this.metricsEl.appendChild(el('dd', { text: v, class: cls || '' })); });
+  }
+  start(which) {
+    const d = which === 'in' ? this.play.x : this.play.y;
+    Player.play(d, this.play.fs, this.p.loop, { id: this.id, which }, (handover) => { if (!handover || !Player.isOwner(this.id)) this.setBtns(Player.isOwner(this.id) ? Player.owner.which : null); });
+    this.setBtns(which);
+  }
+  toggle(which) {
+    if (!this.play) return;
+    if (Player.isOwner(this.id) && Player.owner.which === which) { Player.stop(); this.setBtns(null); return; }
+    this.start(which);
+  }
+  setBtns(which) { this.bIn.setAttribute('aria-pressed', which === 'in'); this.bOut.setAttribute('aria-pressed', which === 'out'); this.bIn.textContent = which === 'in' ? 'Stop' : 'Play input'; this.bOut.textContent = which === 'out' ? 'Stop' : 'Play output'; }
+  saveWav() {
+    if (!this.play) return;
+    const a = el('a', { href: URL.createObjectURL(SR.wavBlob(this.play.y, this.play.fs)), download: `${this.id}_${this.source}.wav` });
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+
+// ---------- lab configurations ----------
+const lpfParam = (v) => ({ key: 'lpf', label: 'Low pass', min: 150, max: 20000, scale: 'log', value: v, unit: ' Hz', fmt: v => v >= 19900 ? 'off' : Math.round(v).toString(), dec: 0 });
+const applyLpf = (y, p, fs) => p.lpf < 19900 ? SR.butter(y, 'lp', p.lpf, fs, 4) : y;
+const corrM = (r) => ['Correlation input/output', corr(r.x, r.y).toFixed(3)];
+function corr(a, b) { let ma = 0, mb = 0, n = Math.min(a.length, b.length); for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { const da = a[i] - ma, dbb = b[i] - mb; s += da * dbb; sa += da * da; sb += dbb * dbb; } return sa && sb ? s / Math.sqrt(sa * sb) : 0; }
+
+function initLabs() {
+  new Lab($('#lab-tsr2008'), {
+    id: 'tsr2008', defaultSource: 'saw220',
+    sources: ['saw220', 'sine440', 'square220', 'tri220', 'gong', 'epiano', 'bass', 'user'],
+    groups: [{ title: 'Threshold SR (Fig. 2)', params: [
+      { key: 'alpha', label: 'Attenuation α', min: 0, max: 1, step: 0.01, value: 0.5 },
+      { key: 'theta', label: 'Threshold Θ', min: 0.02, max: 1.5, step: 0.01, value: 0.6 },
+      { key: 'sigma', label: 'Noise σ', min: 0.001, max: 1.5, scale: 'log', value: 0.12, dec: 3 },
+      { key: 'output', label: 'Output', type: 'select', value: 'value', options: [['value', 'Keep values above Θ (method, step 3)'], ['pulse', 'Unit pulse at each crossing (Fig. 1b)']] },
+      { key: 'twoSided', label: 'Two-sided threshold |x| > Θ', type: 'check', value: false },
+      lpfParam(4000)] }],
+    presets: [
+      { label: 'Sparse grains', title: 'Low noise: few crossings', params: { alpha: 0.5, theta: 0.6, sigma: 0.05, output: 'value', lpf: 4000 } },
+      { label: 'Resonant', title: 'Moderate noise: crossings follow the signal', params: { alpha: 0.5, theta: 0.6, sigma: 0.15, output: 'value', lpf: 4000 } },
+      { label: 'Noise dominated', title: 'Large noise: output dominated by noise', params: { alpha: 0.5, theta: 0.6, sigma: 0.7, output: 'value', lpf: 4000 } },
+      { label: 'Pulse train (Fig. 1b)', params: { alpha: 0.5, theta: 0.6, sigma: 0.15, output: 'pulse', lpf: 19999 } },
+      { label: 'Gong, granular', source: 'gong', params: { alpha: 0.6, theta: 0.3, sigma: 0.08, output: 'value', lpf: 6000 } }],
+    algo: (x, p, fs, r) => SR.tsr2008(x, p, fs, r),
+    post: (y, p, fs) => applyLpf(p.output === 'pulse' || !p.twoSided ? SR.dcBlock(y, fs) : y, p, fs),
+    waveInfo: p => ({ gain: p.alpha, sigma: p.sigma, thr: p.twoSided ? [p.theta, -p.theta] : [p.theta] }),
+    metrics: (r, p) => {
+      const mx = p.alpha * SR.peak(r.x); const sub = mx < p.theta;
+      let c = 0; for (let i = 0; i < r.y.length; i++) if (r.y[i] !== 0) c++;
+      return [['max |αx|', mx.toFixed(3) + (sub ? ' < Θ' : ' ≥ Θ'), sub ? 'good' : 'bad'], ['Subthreshold?', sub ? 'yes, as required' : 'no: lower α', sub ? 'good' : 'bad'], corrM(r)];
+    }
+  });
+
+  new Lab($('#lab-ssr2008'), {
+    id: 'ssr2008', defaultSource: 'saw220',
+    sources: ['saw220', 'sine440', 'square220', 'tri220', 'gong', 'epiano', 'bass', 'user'],
+    groups: [{ title: 'Suprathreshold SR (Fig. 5)', params: [
+      { key: 'N', label: 'Devices N', min: 1, max: 64, step: 1, value: 16, int: true, dec: 0 },
+      { key: 'theta', label: 'Threshold Θ (signal mean = 0)', min: -0.9, max: 0.9, step: 0.01, value: 0 },
+      { key: 'sigma', label: 'Noise σ', min: 0.001, max: 2, scale: 'log', value: 0.3, dec: 3 },
+      { key: 'alpha', label: 'Optional attenuation α', min: 0, max: 1.5, step: 0.01, value: 1 },
+      { key: 'output', label: 'Device output', type: 'select', value: 'pulse', options: [['pulse', 'Unity above Θ (Fig. 5 text)'], ['value', 'Sample value above Θ (method, step 3)']] },
+      lpfParam(19999)] }],
+    presets: [
+      { label: 'Θ at mean, optimal', title: 'Little resynthesis: output close to input', params: { N: 16, theta: 0, sigma: 0.3, alpha: 1, output: 'pulse', lpf: 19999 } },
+      { label: '1-bit (σ → 0)', params: { N: 16, theta: 0, sigma: 0.002, alpha: 1, output: 'pulse', lpf: 19999 } },
+      { label: 'Θ off the mean', params: { N: 16, theta: 0.45, sigma: 0.25, alpha: 1, output: 'pulse', lpf: 19999 } },
+      { label: 'Few devices, high noise', params: { N: 3, theta: 0, sigma: 1.2, alpha: 1, output: 'pulse', lpf: 8000 } },
+      { label: 'Values, Θ off mean', params: { N: 16, theta: 0.3, sigma: 0.15, alpha: 1, output: 'value', lpf: 19999 } }],
+    algo: (x, p, fs, r) => SR.ssr2008(x, p, fs, r),
+    post: (y, p, fs) => applyLpf(SR.dcBlock(y, fs), p, fs),
+    waveInfo: p => ({ gain: p.alpha, sigma: p.sigma, thr: [p.theta] }),
+    metrics: (r, p) => [corrM(r), ['Operations per sample', String(p.N)]]
+  });
+
+  new Lab($('#lab-spec2010'), {
+    id: 'spec2010', defaultSource: 'saw440_22k',
+    sources: ['saw440_22k', 'saw220', 'sine440', 'gong', 'epiano', 'bass', 'noise', 'user'],
+    groups: [{ title: 'Spectral SR', params: [
+      { key: 'alpha', label: 'Threshold factor α', min: 0, max: 2, step: 0.01, value: 0.5 },
+      { key: 'beta', label: 'Noise factor β', min: 0.05, max: 3, step: 0.01, value: 0.6 },
+      { key: 'N', label: 'Frame size N (hop N/4)', type: 'select', value: 1024, options: [[256, '256'], [512, '512'], [1024, '1024'], [2048, '2048'], [4096, '4096']] },
+      { key: 'variant', label: 'Bins below threshold', type: 'select', value: 'zero', options: [['zero', 'Set to zero (paper)'], ['attenuate', 'Attenuate (variant in §3)']] },
+      { key: 'floor', label: 'Attenuation of rejected bins', min: 0, max: 1, step: 0.01, value: 0.1, showIf: p => p.variant === 'attenuate' }] }],
+    presets: [
+      { label: 'Fig. 3b · β 0.6', source: 'saw440_22k', params: { alpha: 0.5, beta: 0.6, N: 1024, variant: 'zero' } },
+      { label: 'Fig. 3c · β 1.5', source: 'saw440_22k', params: { alpha: 0.5, beta: 1.5, N: 1024, variant: 'zero' } },
+      { label: 'Fig. 3d · β 2.5', source: 'saw440_22k', params: { alpha: 0.5, beta: 2.5, N: 1024, variant: 'zero' } },
+      { label: 'Fig. 4b · gong β 0.6', source: 'gong', params: { alpha: 0.5, beta: 0.6, N: 1024, variant: 'zero' } },
+      { label: 'Fig. 4c · gong β 1.0', source: 'gong', params: { alpha: 0.5, beta: 1.0, N: 1024, variant: 'zero' } },
+      { label: 'Fig. 4d · gong β 1.5', source: 'gong', params: { alpha: 0.5, beta: 1.5, N: 1024, variant: 'zero' } }],
+    algo: (x, p, fs, r) => SR.spectral2010(x, p, fs, r),
+    metrics: (r, p) => {
+      const P = SR.keepProb2010(p.alpha, p.beta), g = SR.keptGain2010(p.alpha, p.beta);
+      return [['P(bin kept), 1 − Φ(α/β)', P.toFixed(3)], ['Measured', (r.stats.keptFraction || 0).toFixed(3)], ['Mean gain of kept bins', '×' + g.toFixed(2) + ' (+' + db(g).toFixed(1) + ' dB)'], corrM(r)];
+    }
+  });
+
+  new Lab($('#lab-smc'), {
+    id: 'smc', defaultSource: 'mf',
+    sources: ['mf', 'sawnoise', 'bass', 'epiano', 'saw220', 'sine440', 'gong', 'noise', 'user', 'userStack'],
+    groups: [
+      { title: 'sr.timedom~  (TSR / MTSR)', toggle: 'tdOn', params: [
+        { key: 'tdOn', label: 'Enabled', type: 'check', value: true },
+        { key: 'tdA', label: 'Attenuation α', min: 0, max: 2, step: 0.01, value: 1 },
+        { key: 'tdT', label: 'Threshold Θ (two-sided)', min: 0, max: 1.5, step: 0.005, value: 0.3, dec: 3 },
+        { key: 'tdS', label: 'Noise σ', min: 0.001, max: 1.5, scale: 'log', value: 0.1, dec: 3 },
+        { key: 'tdM', label: 'Units N (1 = TSR)', min: 1, max: 32, step: 1, value: 8, int: true, dec: 0 }] },
+      { title: 'sr.freqdom~  (Spectral TSR / MTSR)', toggle: 'fdOn', params: [
+        { key: 'fdOn', label: 'Enabled', type: 'check', value: false },
+        { key: 'fdA', label: 'Attenuation α', min: 0, max: 2, step: 0.01, value: 1 },
+        { key: 'fdS', label: 'Noise σ (×2/N magnitude)', min: 0.0001, max: 0.3, scale: 'log', value: 0.004, dec: 4 },
+        { key: 'fdM', label: 'Units N', min: 1, max: 32, step: 1, value: 4, int: true, dec: 0 },
+        { key: 'th1', label: 'Θ at 100 Hz', min: -110, max: 0, step: 1, value: -40, unit: ' dB', dec: 0 },
+        { key: 'th2', label: 'Θ at Nyquist', min: -110, max: 0, step: 1, value: -70, unit: ' dB', dec: 0 },
+        { key: 'cw', label: 'C-weighted noise', type: 'check', value: true }] },
+      { title: 'Filters (as in the help patches)', params: [
+        { key: 'hpf', label: 'High pass', min: 10, max: 2000, scale: 'log', value: 10, unit: ' Hz', fmt: v => v <= 10.5 ? 'off' : Math.round(v).toString() },
+        lpfParam(19999),
+        { key: 'filtIn', label: 'Filter the input too (fair comparison)', type: 'check', value: false }] }],
+    presets: [
+      { label: '5.1.1 Bass', title: 'Sawtooth bass through sr.timedom~, then sr.freqdom~ for distortion', source: 'bass', params: { tdOn: true, tdA: 1, tdT: 0.35, tdS: 0.25, tdM: 2, fdOn: true, fdA: 1, fdS: 0.006, fdM: 2, th1: -50, th2: -80, cw: true, hpf: 10, lpf: 6000, filtIn: false } },
+      { label: '5.1.2 Electric piano', title: 'Decaying threshold gates the tremolo; spectral noise adds resonances in upper partials', source: 'epiano', params: { tdOn: false, fdOn: true, fdA: 1, fdS: 0.003, fdM: 4, th1: -30, th2: -75, cw: true, hpf: 10, lpf: 19999, filtIn: false } },
+      { label: '5.2.1 Weak saw in noise', title: 'Raise the harmonic-to-noise ratio; 4 kHz low pass on both', source: 'sawnoise', params: { tdOn: true, tdA: 1, tdT: 0.9, tdS: 0.1, tdM: 8, fdOn: false, hpf: 10, lpf: 4000, filtIn: true } },
+      { label: '5.2.2 Street recording', title: 'Needs your recording', source: 'user', params: { tdOn: true, tdA: 1, tdT: 0.03, tdS: 0.01, tdM: 8, fdOn: false, hpf: 10, lpf: 8000, filtIn: true } },
+      { label: '5.3.1 Ghost fundamental', source: 'mf', params: { tdOn: true, tdA: 1, tdT: 0.3, tdS: 0.1, tdM: 8, fdOn: false, hpf: 10, lpf: 19999, filtIn: false }, fmax: '4000' },
+      { label: '5.3.2 Complex of voices', title: 'Needs your recording (a sung note)', source: 'userStack', params: { tdOn: true, tdA: 1, tdT: 0.3, tdS: 0.1, tdM: 8, fdOn: false, hpf: 10, lpf: 2000, filtIn: false }, fmax: '4000' }],
+    algo: (x, p, fs, r) => {
+      let y = x, stats = {};
+      if (p.tdOn) y = SR.timedom(y, { alpha: p.tdA, theta: p.tdT, sigma: p.tdS, M: p.tdM }, fs, r);
+      if (p.fdOn) { y = SR.freqdom(y, { alpha: p.fdA, sigma: p.fdS, M: p.fdM, th1: p.th1, th2: p.th2, cweight: p.cw }, fs, r); stats = y.stats; }
+      y = Float32Array.from(y); y.stats = stats; return y;
+    },
+    post: (y, p, fs) => { if (p.hpf > 10.5) y = SR.butter(y, 'hp', p.hpf, fs, 8); return p.lpf < 19900 ? SR.butter(y, 'lp', p.lpf, fs, 8) : y; },
+    postIn: (x, p, fs) => { if (!p.filtIn) return x; if (p.hpf > 10.5) x = SR.butter(x, 'hp', p.hpf, fs, 8); return p.lpf < 19900 ? SR.butter(x, 'lp', p.lpf, fs, 8) : x; },
+    waveInfo: p => p.tdOn ? { gain: p.tdA, sigma: p.tdS, thr: [p.tdT, -p.tdT] } : null,
+    threshold: (p, fs) => p.fdOn ? (f => db(SR.thresholdLine(f, p.th1, p.th2, fs / 2))) : null,
+    metrics: (r, p) => {
+      const m = [];
+      if (r.src.metric === 'hnr') {
+        const fmax = Math.min(p.lpf < 19900 ? p.lpf : 8000, r.fs / 2);
+        const a = SR.harmonicRatio(r.xin, r.fs, r.src.f0, fmax), b = SR.harmonicRatio(r.y, r.fs, r.src.f0, fmax);
+        m.push([`Harmonic/noise in (< ${fmtHz(fmax)})`, a.toFixed(1) + ' dB'], ['Harmonic/noise out', b.toFixed(1) + ' dB'], ['Change', (b - a >= 0 ? '+' : '') + (b - a).toFixed(1) + ' dB', b > a ? 'good' : 'bad']);
+      }
+      if (r.src.metric === 'ghost') {
+        const f = r.src.f0; const a = SR.levelAt(r.xin, r.fs, f), b = SR.levelAt(r.y, r.fs, f), b2 = SR.levelAt(r.y, r.fs, 2 * f);
+        m.push(['Level at f, input', a.toFixed(1) + ' dB'], ['Level at f, output', b.toFixed(1) + ' dB', b - a > 20 ? 'good' : ''], ['f relative to 2f, output', (b - b2).toFixed(1) + ' dB']);
+      }
+      if (p.fdOn) m.push(['Bins kept by sr.freqdom~', ((r.stats.keptFraction || 0) * 100).toFixed(1) + ' %']);
+      if (p.tdOn) m.push(['max |αx| / Θ', (p.tdA * SR.peak(r.x) / Math.max(p.tdT, 1e-9)).toFixed(2)]);
+      return m;
+    }
+  });
+}
+
+// ---------- hero ----------
+function initHero() {
+  const A = 0.7, TH = 1, n = 700;
+  const sigmas = []; for (let s = 0; s <= 2.0001; s += 0.02) sigmas.push(+s.toFixed(2));
+  const curve = SR.tsrCurve(A, TH, sigmas, 8000, 3);
+  const sl = $('#heroSigma'), so = $('#heroSigmaOut'), cw = $('#heroWave'), cc = $('#heroCurve');
+  let rng = SR.makeRng(42), noise = new Float32Array(n), anim = !reduceMotion, listening = false;
+  const sig = i => A * Math.sin(2 * Math.PI * 2.5 * i / n);
+  const draw = (fresh) => {
+    const sg = +sl.value; if (fresh) for (let i = 0; i < n; i++) noise[i] = rng.g();
+    const { ctx, w, h } = fit(cw); const L = 30, R = 6, top = 10, lane1 = h * 0.62, lane2t = lane1 + 26, lane2b = h - 8;
+    const ymax = 2.4, ys = v => top + (ymax - v) / (2 * ymax) * (lane1 - top), xs = i => L + i / (n - 1) * (w - L - R);
+    hline(ctx, L, w - R, ys(0), cssv('--rule'));
+    axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText('Θ', L - 6, ys(TH)); ctx.fillText('0', L - 6, ys(0));
+    ctx.save(); ctx.beginPath(); ctx.rect(L, top, w - L - R, lane1 - top); ctx.clip();
+    ctx.strokeStyle = cssv('--noisy'); ctx.lineWidth = 1; ctx.beginPath();
+    for (let i = 0; i < n; i++) { const v = sig(i) + sg * noise[i]; i ? ctx.lineTo(xs(i), ys(v)) : ctx.moveTo(xs(i), ys(v)); } ctx.stroke();
+    ctx.strokeStyle = cssv('--in'); ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let i = 0; i < n; i++) { i ? ctx.lineTo(xs(i), ys(sig(i))) : ctx.moveTo(xs(i), ys(sig(i))); } ctx.stroke();
+    ctx.restore();
+    hline(ctx, L, w - R, ys(TH), cssv('--thr'), [6, 4], 1.5);
+    axisText(ctx); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = cssv('--ink-2');
+    ctx.fillText('output: 1 where x + η > Θ', L, lane2t - 6);
+    hline(ctx, L, w - R, lane2b, cssv('--rule'));
+    ctx.strokeStyle = cssv('--out'); ctx.lineWidth = 1.5; ctx.beginPath(); let cnt = 0;
+    for (let i = 0; i < n; i++) if (sig(i) + sg * noise[i] > TH) { const X = xs(i); ctx.moveTo(X, lane2b); ctx.lineTo(X, lane2t + 4); cnt++; }
+    ctx.stroke();
+    // curve
+    const g = fit(cc), c2 = g.ctx, W = g.w, H = g.h, l = 40, r = 10, t = 22, b = 30;
+    const xS = s => l + s / 2 * (W - l - r), yS = v => t + (0.4 - v) / 0.4 * (H - t - b);
+    [0, 0.1, 0.2, 0.3, 0.4].forEach(v => { hline(c2, l, W - r, yS(v), cssv('--rule-2')); axisText(c2); c2.textAlign = 'right'; c2.textBaseline = 'middle'; c2.fillText(v.toFixed(1), l - 5, yS(v)); });
+    [0, 0.5, 1, 1.5, 2].forEach(s => { axisText(c2); c2.textAlign = 'center'; c2.textBaseline = 'top'; c2.fillText(s, xS(s), H - b + 5); });
+    axisText(c2); c2.textAlign = 'left'; c2.textBaseline = 'alphabetic'; c2.fillStyle = cssv('--ink-2'); c2.fillText('corr(x, output)', l, 13); c2.textAlign = 'right'; c2.fillText('σ', W - r, H - 4);
+    c2.strokeStyle = cssv('--in'); c2.lineWidth = 2; c2.beginPath(); sigmas.forEach((s, i) => { i ? c2.lineTo(xS(s), yS(curve[i])) : c2.moveTo(xS(s), yS(curve[i])); }); c2.stroke();
+    const k = Math.min(curve.length - 1, Math.round(sg / 0.02)); const cv = curve[k];
+    c2.fillStyle = cssv('--out'); c2.strokeStyle = cssv('--panel'); c2.lineWidth = 2; c2.beginPath(); c2.arc(xS(sg), yS(cv), 6, 0, 2 * Math.PI); c2.fill(); c2.stroke();
+    c2.fillStyle = cssv('--ink'); c2.font = '600 12px ' + cssv('--sans'); c2.textAlign = sg > 1.4 ? 'right' : 'left'; c2.fillText(cv.toFixed(2), xS(sg) + (sg > 1.4 ? -10 : 10), yS(cv) + 18);
+  };
+  const audioLoop = () => {
+    const fs = 44100, len = fs * 2, r = SR.makeRng(5), sg = +sl.value; let y = new Float32Array(len);
+    for (let i = 0; i < len; i++) y[i] = (A * Math.sin(2 * Math.PI * 220 * i / fs) + sg * r.g()) > TH ? 1 : 0;
+    y = SR.butter(SR.dcBlock(y, fs), 'lp', 5000, fs, 4); for (let i = 0; i < len; i++) y[i] *= 0.45;
+    // make the loop seamless: 220 Hz fits 2 s exactly; crossfade noise edges lightly
+    return y;
+  };
+  const setListen = on => { listening = on; $('#heroListen').setAttribute('aria-pressed', on); $('#heroListen').textContent = on ? 'Stop' : 'Listen'; };
+  $('#heroListen').addEventListener('click', () => {
+    if (listening && Player.isOwner('hero')) { Player.stop(); setListen(false); return; }
+    Player.play(audioLoop(), 44100, true, { id: 'hero', which: 'out' }, (h) => { if (!h) setListen(false); }); setListen(true);
+  });
+  let pend = null;
+  sl.addEventListener('input', () => {
+    so.textContent = (+sl.value).toFixed(2); draw(false);
+    if (listening && Player.isOwner('hero')) { clearTimeout(pend); pend = setTimeout(() => Player.play(audioLoop(), 44100, true, { id: 'hero', which: 'out' }, (h) => { if (!h) setListen(false); }), 60); }
+  });
+  const ab = $('#heroAnim');
+  const setAnim = on => { anim = on; ab.setAttribute('aria-pressed', on); ab.textContent = on ? 'Pause noise' : 'Animate noise'; };
+  setAnim(anim);
+  ab.addEventListener('click', () => setAnim(!anim));
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cw);
+  setInterval(() => { if (anim && visible && !document.hidden) draw(true); }, 110);
+  draw(true);
+  window.addEventListener('resize', () => draw(false));
+  HERO_REDRAW = () => draw(false);
+}
+let HERO_REDRAW = null;
+
+// ---------- SSR curves figure ----------
+function initSSR() {
+  const sig = []; for (let s = 0; s <= 3.0001; s += 0.075) sig.push(+s.toFixed(3));
+  const Ns = [1, 4, 16, 64], cols = ['--seq-1', '--seq-2', '--seq-3', '--seq-4'];
+  const data = Ns.map((N, i) => SR.ssrCurve(1, N, sig, 2500, 11 + i));
+  const leg = $('#ssrLegend'); Ns.forEach((N, i) => leg.appendChild(el('span', {}, [el('i', { style: `border-color:var(${cols[i]})` }), 'N = ' + N])));
+  const c = $('#ssrCurve');
+  const draw = (hx) => {
+    const { ctx, w, h } = fit(c); const L = 40, R = 52, T = 10, B = 28;
+    const xS = s => L + s / 3 * (w - L - R), yS = v => T + (1 - v) / 0.5 * (h - T - B);
+    [0.5, 0.6, 0.7, 0.8, 0.9, 1].forEach(v => { hline(ctx, L, w - R, yS(v), cssv('--rule-2')); axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(v.toFixed(1), L - 5, yS(v)); });
+    [0, 0.5, 1, 1.5, 2, 2.5, 3].forEach(s => { axisText(ctx); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(s, xS(s), h - B + 5); });
+    axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillText('noise σ / signal σ', w - R, h - 2);
+    data.forEach((d, i) => {
+      ctx.strokeStyle = cssv(cols[i]); ctx.lineWidth = 2; ctx.beginPath();
+      d.forEach((v, k) => { const Y = yS(Math.max(0.5, v)); k ? ctx.lineTo(xS(sig[k]), Y) : ctx.moveTo(xS(sig[k]), Y); }); ctx.stroke();
+      let km = 0; d.forEach((v, k) => { if (v > d[km]) km = k; });
+      ctx.fillStyle = cssv(cols[i]); ctx.strokeStyle = cssv('--panel'); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(xS(sig[km]), yS(d[km]), 4.5, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = cssv('--ink-2'); ctx.font = '12px ' + cssv('--sans'); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('N = ' + Ns[i], w - R + 6, yS(Math.max(0.5, d[d.length - 1])) + (i === 0 ? 4 : 0));
+    });
+    if (hx != null) {
+      const k = Math.max(0, Math.min(sig.length - 1, Math.round((hx - L) / (w - L - R) * (sig.length - 1)))); const X = xS(sig[k]);
+      ctx.strokeStyle = cssv('--ink-3'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X, T); ctx.lineTo(X, h - B); ctx.stroke();
+      return `σ = ${sig[k].toFixed(2)}<br>` + Ns.map((N, i) => `N = ${N}: ${data[i][k].toFixed(3)}`).join('<br>');
+    }
+  };
+  draw(); c._redraw = () => draw();
+  attachTip(c, c.parentElement, (x, y, w) => (x < 40 || x > w - 52) ? (draw(), null) : draw(x));
+  return draw;
+}
+
+// ---------- 2010 frame figure ----------
+function initFrameFig() {
+  const fs = 22050, N = 1024; const x = SR.osc('saw', 440, fs, 8192, 0.9);
+  const b = SR.frameSpectrum(x, 3000, N); const nb = b.length;
+  const kmax = Math.round(5000 / (fs / N));
+  let rng = SR.makeRng(17), z = new Float64Array(nb);
+  const redraw = () => { for (let k = 0; k < nb; k++) z[k] = rng.g(); draw(); };
+  const A = $('#ffA'), B = $('#ffB');
+  const c = $('#frameFig'), ck = $('#keepFig');
+  function draw() {
+    const a = +A.value, be = +B.value; $('#ffAo').textContent = a.toFixed(2); $('#ffBo').textContent = be.toFixed(2);
+    const { ctx, w, h } = fit(c); const L = 42, R = 8, T = 10, Bm = 26; const top = 0, bot = -90;
+    const xS = k => L + k / kmax * (w - L - R), yS = v => T + (top - Math.max(bot, Math.min(top + 8, v))) / (top - bot) * (h - T - Bm);
+    for (let v = top; v >= bot; v -= 15) { hline(ctx, L, w - R, yS(v), cssv('--rule-2')); axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(v + ' dB', L - 4, yS(v)); }
+    [0, 1000, 2000, 3000, 4000, 5000].forEach(f => { axisText(ctx); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(f ? f / 1000 + ' kHz' : '0', xS(f / (fs / N)), h - Bm + 6); });
+    const line = (fn, col, lw, dash) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath(); for (let k = 0; k <= kmax; k++) { const Y = yS(fn(k)); k ? ctx.lineTo(xS(k), Y) : ctx.moveTo(xS(k), Y); } ctx.stroke(); ctx.restore(); };
+    line(k => db(b[k]), cssv('--in'), 1.5); line(k => db((1 + a) * b[k]), cssv('--thr'), 1.2, [4, 3]);
+    let kept = 0, keptAll = 0;
+    for (let k = 0; k < nb; k++) { const v = b[k] + be * b[k] * z[k]; if (v > (1 + a) * b[k]) keptAll++; }
+    for (let k = 0; k <= kmax; k++) {
+      const v = b[k] + be * b[k] * z[k]; const keep = v > (1 + a) * b[k];
+      const X = xS(k);
+      if (keep) { kept++; ctx.strokeStyle = cssv('--out'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X, yS(db(b[k]))); ctx.lineTo(X, yS(db(v))); ctx.stroke(); ctx.fillStyle = cssv('--out'); ctx.beginPath(); ctx.arc(X, yS(db(v)), 2.6, 0, 7); ctx.fill(); }
+      else { ctx.fillStyle = cssv('--noisy'); ctx.beginPath(); ctx.arc(X, yS(db(Math.max(v, 1e-9))), 1.6, 0, 7); ctx.fill(); }
+    }
+    // keep-probability figure
+    const g = fit(ck), c2 = g.ctx, W = g.w, H = g.h, l = 38, r = 10, t = 12, bm = 30;
+    const xb = v => l + v / 3 * (W - l - r), yb = v => t + (0.5 - v) / 0.5 * (H - t - bm);
+    [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(v => { hline(c2, l, W - r, yb(v), cssv('--rule-2')); axisText(c2); c2.textAlign = 'right'; c2.textBaseline = 'middle'; c2.fillText(v.toFixed(1), l - 4, yb(v)); });
+    [0, 0.5, 1, 1.5, 2, 2.5, 3].forEach(v => { axisText(c2); c2.textAlign = 'center'; c2.textBaseline = 'top'; c2.fillText(v, xb(v), H - bm + 5); });
+    axisText(c2); c2.textAlign = 'right'; c2.textBaseline = 'alphabetic'; c2.fillText('β', W - r, H - 3);
+    c2.strokeStyle = cssv('--in'); c2.lineWidth = 2; c2.beginPath();
+    for (let i = 0; i <= 120; i++) { const v = 0.025 + i / 120 * 2.975; const Y = yb(SR.keepProb2010(a, v)); i ? c2.lineTo(xb(v), Y) : c2.moveTo(xb(v), Y); } c2.stroke();
+    [0.6, 1.5, 2.5].forEach(v => { const X = xb(v), Y = yb(SR.keepProb2010(a, v)); c2.fillStyle = cssv('--ink-3'); c2.beginPath(); c2.arc(X, Y, 3, 0, 7); c2.fill(); axisText(c2); c2.textAlign = 'center'; c2.textBaseline = 'bottom'; c2.fillText(v, X, Y - 6); });
+    const P = SR.keepProb2010(a, be), obs = keptAll / nb;
+    c2.fillStyle = cssv('--out'); c2.strokeStyle = cssv('--panel'); c2.lineWidth = 2; c2.beginPath(); c2.arc(xb(be), yb(P), 6, 0, 7); c2.fill(); c2.stroke();
+    c2.strokeStyle = cssv('--out'); c2.lineWidth = 1.5; c2.beginPath(); c2.arc(xb(be), yb(obs), 4, 0, 7); c2.stroke();
+    const gain = SR.keptGain2010(a, be);
+    $('#keepCap').textContent = `Line: 1 − Φ(α/β) at α = ${a.toFixed(2)}; grey dots mark the β values of Fig. 3. Filled dot: β = ${be.toFixed(2)}, P = ${P.toFixed(3)}; ring: this frame, ${keptAll} of ${nb} bins (${obs.toFixed(3)}). Kept bins grow on average ×${gain.toFixed(2)} (+${db(gain).toFixed(1)} dB).`;
+  }
+  A.addEventListener('input', draw); B.addEventListener('input', draw); $('#ffDraw').addEventListener('click', redraw);
+  redraw(); c._redraw = draw;
+  return draw;
+}
+
+// ---------- Figures 3 and 4 ----------
+function renderFig(which) {
+  const grid = $('#figgrid'), st = $('#figstatus'); st.textContent = 'Rendering…';
+  setTimeout(() => {
+    grid.innerHTML = '';
+    let x, fs, betas, title;
+    if (which === 3) { fs = 22050; x = SR.osc('saw', 440, fs, fs * 2, 0.9); betas = [0.6, 1.5, 2.5]; title = 'sawtooth'; }
+    else {
+      fs = 44100; betas = [0.6, 1.0, 1.5];
+      if ($('#fig4user').checked && USER) { x = USER.data; title = USER.name; } else { x = SR.gong(fs, 6, SR.makeRng(1001)); title = 'synthetic gong'; }
+    }
+    const items = [{ label: `(a) Original ${title}`, y: x }].concat(betas.map((b, i) => ({ label: `(${'bcd'[i]}) α = 0.5, β = ${b}`, y: SR.spectral2010(x, { alpha: 0.5, beta: b, N: 1024 }, fs, SR.makeRng(300 + i)) })));
+    const sg0 = SR.spectrogram(x, 1024, 256, 800); let top = -200; for (const v of sg0.data) if (v > top) top = v;
+    items.forEach((it, i) => {
+      const cell = el('div', { class: 'figcell', style: 'position:relative' });
+      const playB = el('button', { class: 'btn ghost', text: 'Play', 'aria-pressed': 'false' });
+      const id = 'fig' + which + i;
+      const data = SR.fadeEdges(SR.normalize(it.y, 0.89), fs);
+      playB.addEventListener('click', () => {
+        if (Player.isOwner(id)) { Player.stop(); return; }
+        grid.querySelectorAll('.figcell .btn').forEach(b => { b.textContent = 'Play'; b.setAttribute('aria-pressed', 'false'); });
+        Player.play(data, fs, false, { id, which: 'out' }, () => { playB.textContent = 'Play'; playB.setAttribute('aria-pressed', 'false'); });
+        playB.textContent = 'Stop'; playB.setAttribute('aria-pressed', 'true');
+      });
+      cell.appendChild(el('div', { class: 'fh' }, [el('span', { text: it.label }), playB]));
+      const cv = el('canvas', { height: '200', 'aria-label': 'Spectrogram ' + it.label }); cell.appendChild(cv); grid.appendChild(cell);
+      const sg = i === 0 ? sg0 : SR.spectrogram(it.y, 1024, 256, 800);
+      const fmax = which === 3 ? fs / 2 : 8000;
+      drawSpecgram(cv, sg, fs, fmax, top); attachTip(cv, cell, sgTip(cv));
+      cv._redraw = () => drawSpecgram(cv, sg, fs, fmax, top);
+    });
+    st.textContent = which === 3 ? 'Shared colour scale (66 dB below the original peak), up to Nyquist as in the paper.' : 'Shared colour scale; shown up to 8 kHz.';
+    FIG_CANVASES = Array.from(grid.querySelectorAll('canvas'));
+  }, 20);
+}
+let FIG_CANVASES = [];
+
+// ---------- Simonotto et al. 1997: Big Ben ----------
+function drawTowerScene(W, H) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const g = v => { const k = Math.round(Math.max(0, Math.min(1, v)) * 255); return `rgb(${k},${k},${k})`; };
+  const sky = c.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, g(0.04)); sky.addColorStop(1, g(0.24));
+  c.fillStyle = sky; c.fillRect(0, 0, W, H);
+  // soft clouds
+  for (let i = 0; i < 7; i++) { const x = (i * 0.37 % 1) * W, y = (0.08 + (i * 0.23 % 0.5)) * H, r = W * (0.12 + 0.05 * (i % 3)); const rg = c.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, 'rgba(255,255,255,0.06)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = rg; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  const X = f => f * W, Y = f => f * H;
+  const shade = (x0, x1, y0, y1, lit, dark) => { const gr = c.createLinearGradient(X(x0), 0, X(x1), 0); gr.addColorStop(0, g(lit)); gr.addColorStop(0.55, g(lit * 0.97)); gr.addColorStop(0.56, g(dark)); gr.addColorStop(1, g(dark * 0.9)); c.fillStyle = gr; c.fillRect(X(x0), Y(y0), X(x1) - X(x0), Y(y1) - Y(y0)); };
+  // spire with pinnacles
+  c.fillStyle = g(0.8); c.beginPath(); c.moveTo(X(0.405), Y(0.175)); c.lineTo(X(0.5), Y(0.035)); c.lineTo(X(0.595), Y(0.175)); c.fill();
+  c.fillStyle = g(0.62); c.beginPath(); c.moveTo(X(0.5), Y(0.035)); c.lineTo(X(0.595), Y(0.175)); c.lineTo(X(0.52), Y(0.175)); c.fill();
+  c.fillStyle = g(0.7); c.fillRect(X(0.497), Y(0.012), X(0.006) + 1, Y(0.03));
+  [0.395, 0.585].forEach(px => { c.fillStyle = g(0.66); c.beginPath(); c.moveTo(X(px), Y(0.2)); c.lineTo(X(px + 0.01), Y(0.13)); c.lineTo(X(px + 0.02), Y(0.2)); c.fill(); });
+  // belfry
+  shade(0.395, 0.605, 0.175, 0.225, 0.9, 0.7);
+  c.fillStyle = g(0.15); for (let i = 0; i < 4; i++) { const x = 0.41 + i * 0.05; c.beginPath(); c.moveTo(X(x), Y(0.222)); c.lineTo(X(x), Y(0.195)); c.quadraticCurveTo(X(x + 0.0175), Y(0.18), X(x + 0.035), Y(0.195)); c.lineTo(X(x + 0.035), Y(0.222)); c.fill(); }
+  // clock stage
+  shade(0.37, 0.63, 0.225, 0.36, 0.93, 0.74);
+  c.fillStyle = g(0.5); c.fillRect(X(0.37), Y(0.225), X(0.26), Y(0.008)); c.fillRect(X(0.37), Y(0.352), X(0.26), Y(0.008));
+  const cx = X(0.5), cy = Y(0.29), R = X(0.105);
+  c.fillStyle = g(0.3); c.beginPath(); c.arc(cx, cy, R * 1.12, 0, 7); c.fill();
+  c.fillStyle = g(0.97); c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+  c.strokeStyle = g(0.25); c.lineWidth = Math.max(1, W / 160);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * Math.PI; c.beginPath(); c.moveTo(cx + Math.cos(a) * R * 0.78, cy + Math.sin(a) * R * 0.78); c.lineTo(cx + Math.cos(a) * R * 0.95, cy + Math.sin(a) * R * 0.95); c.stroke(); }
+  c.lineWidth = Math.max(1.5, W / 90); c.strokeStyle = g(0.08);
+  c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + R * 0.5 * Math.cos(-2.4), cy + R * 0.5 * Math.sin(-2.4)); c.stroke();
+  c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + R * 0.8 * Math.cos(-0.5), cy + R * 0.8 * Math.sin(-0.5)); c.stroke();
+  // shaft with vertical panels and string courses
+  shade(0.395, 0.605, 0.36, 1, 0.88, 0.68);
+  c.fillStyle = 'rgba(0,0,0,0.22)';
+  for (let x = 0.41; x < 0.6; x += 0.032) c.fillRect(X(x), Y(0.37), Math.max(1, X(0.008)), Y(0.62));
+  c.fillStyle = 'rgba(0,0,0,0.3)';
+  for (let y = 0.42; y < 1; y += 0.085) c.fillRect(X(0.395), Y(y), X(0.21), Math.max(1, Y(0.006)));
+  c.fillStyle = g(0.2); for (let y = 0.45; y < 0.95; y += 0.085) for (let x = 0.425; x < 0.58; x += 0.064) c.fillRect(X(x), Y(y), X(0.016), Y(0.03));
+  // palace block with pinnacles and windows
+  const pal = (x0, x1, top) => {
+    shade(x0, x1, top, 1, 0.66, 0.55);
+    c.fillStyle = g(0.6); for (let x = x0; x < x1; x += 0.045) { c.beginPath(); c.moveTo(X(x), Y(top)); c.lineTo(X(x + 0.008), Y(top - 0.05)); c.lineTo(X(x + 0.016), Y(top)); c.fill(); }
+    c.fillStyle = g(0.22); for (let y = top + 0.04; y < 0.97; y += 0.07) for (let x = x0 + 0.015; x < x1 - 0.02; x += 0.045) c.fillRect(X(x), Y(y), X(0.016), Y(0.035));
+  };
+  pal(0, 0.395, 0.74); pal(0.605, 1, 0.78);
+  const d = c.getImageData(0, 0, W, H).data; const L = new Float32Array(W * H);
+  for (let i = 0; i < W * H; i++) L[i] = (0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]) / 255;
+  return L;
+}
+function imageToLum(img, W, H) {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const s = Math.max(W / img.width, H / img.height), w = img.width * s, h = img.height * s;
+  c.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  const d = c.getImageData(0, 0, W, H).data; const L = new Float32Array(W * H); let mx = 0;
+  for (let i = 0; i < W * H; i++) { L[i] = (0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2]) / 255; mx = Math.max(mx, L[i]); }
+  if (mx > 0) for (let i = 0; i < L.length; i++) L[i] /= mx;
+  return L;
+}
+function initBigBen() {
+  const W = 160, H = 240, TH = 1; let LUM = drawTowerScene(W, H);
+  const sS = $('#bbSigma'), sA = $('#bbAvg'), sG = $('#bbGain'), frz = $('#bbFreeze'), live = $('#bbLive');
+  live.width = W; live.height = H; live.style.aspectRatio = W + ' / ' + H; live.style.height = '420px'; live.style.width = 'auto'; live.style.maxWidth = '100%'; live.style.margin = '0 auto';
+  const lctx = live.getContext('2d'); const img = lctx.createImageData(W, H);
+  const rng = SR.makeRng(77); let frozen = new Float32Array(W * H); for (let i = 0; i < frozen.length; i++) frozen[i] = rng.g();
+  const K = 24; let hist = []; let acc = new Float32Array(W * H);
+  const frame = (sigma, gain, noiseArr) => { const o = new Uint8Array(W * H); for (let i = 0; i < o.length; i++) o[i] = gain * LUM[i] + sigma * (noiseArr ? noiseArr[i] : rng.g()) > TH ? 1 : 0; return o; };
+  const paint = (ctx, imgD, vals, scale) => { for (let i = 0; i < W * H; i++) { const v = Math.round(255 * Math.min(1, vals[i] * scale)); imgD.data[i * 4] = imgD.data[i * 4 + 1] = imgD.data[i * 4 + 2] = v; imgD.data[i * 4 + 3] = 255; } ctx.putImageData(imgD, 0, 0); };
+  function corrBin(a, b) { let ma = 0, mb = 0, n = a.length; for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n; let s = 0, sa = 0, sb = 0; for (let i = 0; i < n; i++) { const x = a[i] - ma, y = b[i] - mb; s += x * y; sa += x * x; sb += y * y; } return sa && sb ? s / Math.sqrt(sa * sb) : 0; }
+  // static panels like Fig. 1b
+  let curve1 = [], curveK = [], sig = [], best = 0.3;
+  function computeCurve() {
+    const gain = +sG.value, k = +sA.value; sig = []; curve1 = []; curveK = [];
+    const r = SR.makeRng(5);
+    for (let s = 0; s <= 1.5001; s += 0.05) {
+      sig.push(s); const avg = new Float32Array(W * H); let one = null;
+      const reps = Math.max(1, k);
+      for (let j = 0; j < reps; j++) { const f = new Float32Array(W * H); for (let i = 0; i < f.length; i++) { f[i] = gain * LUM[i] + s * r.g() > TH ? 1 : 0; avg[i] += f[i] / reps; } if (!one) one = f; }
+      curve1.push(corrBin(LUM, one)); curveK.push(corrBin(LUM, avg));
+    }
+    let bi = 0; curve1.forEach((v, i) => { if (v > curve1[bi]) bi = i; }); best = sig[bi];
+  }
+  function renderStatic() {
+    const box = $('#bbStatic'); box.innerHTML = '';
+    const gain = +sG.value;
+    [[0, 'No noise: all below threshold'], [0.08, 'Low noise, σ = 0.08'], [best, `Intermediate, σ = ${best.toFixed(2)}`], [1.2, 'High noise, σ = 1.2']].forEach(([s, label]) => {
+      const cell = el('div', { class: 'figcell' }); cell.appendChild(el('div', { class: 'fh' }, [el('span', { text: label })]));
+      const cv = el('canvas', { 'aria-label': label }); cv.width = W; cv.height = H; cv.style.width = '100%'; cv.style.aspectRatio = W + ' / ' + H; cv.style.height = 'auto';
+      const ctx = cv.getContext('2d'); paint(ctx, ctx.createImageData(W, H), frame(s, gain, frozen), 1);
+      cell.appendChild(cv); box.appendChild(cell);
+    });
+  }
+  const cc = $('#bbCurve');
+  function drawCurve() {
+    const { ctx, w, h } = fit(cc); const L = 40, R = 10, T = 14, B = 30; const ymax = 0.8;
+    const xS = s => L + s / 1.5 * (w - L - R), yS = v => T + (ymax - v) / ymax * (h - T - B);
+    for (let v = 0; v <= ymax + 1e-9; v += 0.2) { hline(ctx, L, w - R, yS(v), cssv('--rule-2')); axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(v.toFixed(1), L - 5, yS(v)); }
+    [0, 0.5, 1, 1.5].forEach(s => { axisText(ctx); ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(s, xS(s), h - B + 5); });
+    axisText(ctx); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic'; ctx.fillText('noise σ', w - R, h - 3);
+    ctx.strokeStyle = cssv('--in'); ctx.lineWidth = 2; ctx.beginPath(); sig.forEach((s, i) => { i ? ctx.lineTo(xS(s), yS(curve1[i])) : ctx.moveTo(xS(s), yS(curve1[i])); }); ctx.stroke();
+    if (+sA.value > 1) { ctx.fillStyle = cssv('--out'); sig.forEach((s, i) => { ctx.beginPath(); ctx.arc(xS(s), yS(curveK[i]), 3, 0, 7); ctx.fill(); }); }
+    const s = +sS.value; ctx.strokeStyle = cssv('--ink-3'); ctx.setLineDash([3, 3]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xS(s), T); ctx.lineTo(xS(s), h - B); ctx.stroke(); ctx.setLineDash([]);
+    axisText(ctx); ctx.textAlign = 'left'; ctx.fillStyle = cssv('--ink-2'); ctx.fillText('one frame', L + 6, T + 10); if (+sA.value > 1) { ctx.fillStyle = cssv('--out'); ctx.fillText(`average of ${sA.value} frames`, L + 6, T + 26); }
+  }
+  let anim = !reduceMotion, visible = true;
+  function tick(force) {
+    const sigma = +sS.value, gain = +sG.value, k = +sA.value;
+    if (frz.checked && !force && hist.length) return;
+    const f = frame(sigma, gain, frz.checked ? frozen : null);
+    hist.push(f); if (hist.length > K) hist.shift();
+    const use = hist.slice(-k); acc.fill(0); use.forEach(fr => { for (let i = 0; i < acc.length; i++) acc[i] += fr[i]; });
+    paint(lctx, img, acc, 1 / use.length);
+  }
+  const all = () => { computeCurve(); renderStatic(); drawCurve(); hist = []; tick(true); };
+  sS.addEventListener('input', () => { $('#bbSigmaO').textContent = (+sS.value).toFixed(2); hist = []; tick(true); drawCurve(); });
+  sA.addEventListener('input', () => { $('#bbAvgO').textContent = sA.value; clearTimeout(sA._t); sA._t = setTimeout(() => { computeCurve(); drawCurve(); }, 150); tick(true); });
+  sG.addEventListener('input', () => { $('#bbGainO').textContent = (+sG.value).toFixed(2); clearTimeout(sG._t); sG._t = setTimeout(all, 120); });
+  frz.addEventListener('change', () => { hist = []; tick(true); });
+  $('#bbFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return; const im = new Image();
+    im.onload = () => { LUM = imageToLum(im, W, H); URL.revokeObjectURL(im.src); all(); };
+    im.src = URL.createObjectURL(f);
+  });
+  $('#bbReset').addEventListener('click', () => { LUM = drawTowerScene(W, H); $('#bbFile').value = ''; all(); });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(live);
+  setInterval(() => { if (anim && visible && !document.hidden && !frz.checked) tick(); }, 60);
+  all();
+  return drawCurve;
+}
+
+// ---------- nav highlighting ----------
+function initNav() {
+  const items = document.querySelectorAll('.timeline li');
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) items.forEach(li => li.classList.toggle('active', li.dataset.sec === e.target.id)); });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => obs.observe(s));
+}
+
+// ---------- boot ----------
+let ssrDraw, frameDraw, bbDraw;
+function redrawAll() {
+  LUT = null;
+  HERO_REDRAW && HERO_REDRAW(); ssrDraw && ssrDraw(); bbDraw && bbDraw(); frameDraw && frameDraw();
+  ALL_LABS.forEach(l => l.drawAll()); FIG_CANVASES.forEach(c => c._redraw && c._redraw());
+}
+function boot() {
+  initNav(); initHero(); bbDraw = initBigBen(); ssrDraw = initSSR(); frameDraw = initFrameFig(); initLabs();
+  $('#fig3btn').addEventListener('click', () => renderFig(3));
+  $('#fig4btn').addEventListener('click', () => renderFig(4));
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redrawAll, 150); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+  if (document.fonts) document.fonts.ready.then(redrawAll);
+  renderFig(3);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>

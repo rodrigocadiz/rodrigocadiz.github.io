@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Investigación y creación interdisciplinaria · Rodrigo F. Cádiz</title>
+<meta name="description" content="Charla de Rodrigo F. Cádiz para estudiantes y profesores de Arquitectura, Música y Diseño: investigación y creación interdisciplinaria.">
+<link rel="stylesheet" href="../assets/theme.css">
+<style>
+:root{--c1:#9a2b25;--c2:#1d4e6f;--c3:#8a5320;--c4:#2f5d4a;--dk:#1c1c1c}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{background:#fff;overflow-x:hidden}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:13px;padding:9px 22px;background:rgba(255,255,255,.94);border-bottom:1px solid #e4e4e4;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.bar a{text-decoration:none;color:#555;white-space:nowrap}
+.bar a.home{font-weight:700;color:#111;letter-spacing:0;text-transform:none;font-size:15px;margin-right:auto}
+.bar a.on{color:#111;border-bottom:2px solid var(--blk,#111)}
+.bar .cnt{color:#999;font-variant-numeric:tabular-nums}
+.prog{position:fixed;top:0;left:0;height:3px;background:#111;z-index:60;width:0;transition:width .25s}
+section.s{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:70px clamp(22px,5vw,80px) 34px;position:relative}
+section.s.dark{background:var(--dk);color:#fff}
+section.s.tint{background:var(--blk);color:#fff}
+.k{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--blk,#111);margin:0 0 12px}
+.dark .k,.tint .k{color:rgba(255,255,255,.75)}
+h1{font-size:clamp(36px,6vw,84px);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:0;max-width:18ch}
+h2{font-size:clamp(28px,3.8vw,54px);line-height:1.06;font-weight:700;letter-spacing:-.015em;margin:0 0 6px}
+.sub{font-size:clamp(16px,1.5vw,21px);color:#555;margin:0 0 18px}
+.dark .sub,.tint .sub{color:rgba(255,255,255,.8)}
+.g{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:10px}
+.g.half{grid-template-columns:1fr 1fr}
+.txt p{font-size:clamp(16px,1.35vw,20px);line-height:1.5;margin:0 0 14px}
+.txt ul{margin:0;padding:0;list-style:none}
+.txt li{font-size:clamp(15px,1.25vw,19px);line-height:1.45;padding:9px 0;border-top:1px solid rgba(0,0,0,.14)}
+.txt li b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blk,#111);margin-bottom:2px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;padding:8px 13px;color:inherit}
+.links a:hover{background:#111;color:#fff;border-color:#111}
+.dark .links a:hover,.tint .links a:hover{background:#fff;color:#111;border-color:#fff}
+.links a.pend{border-style:dashed;color:#888;pointer-events:none}
+/* video de YouTube: carga al hacer clic */
+.yt{position:relative;aspect-ratio:16/9;background:#111 center/cover no-repeat;cursor:pointer;overflow:hidden}
+.yt::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);transition:background .2s}
+.yt:hover::before{background:rgba(0,0,0,.12)}
+.yt .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.94)}
+.yt .pl::after{content:"";position:absolute;left:33px;top:25px;border-style:solid;border-width:17px 0 17px 27px;border-color:transparent transparent transparent #111}
+.yt .cap{position:absolute;left:16px;bottom:13px;color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt.live::before,.yt.live .pl,.yt.live .cap{display:none}
+/* video o imagen local en talks/media; si el archivo no existe se muestra el nombre esperado */
+.lv,.li{position:relative;aspect-ratio:16/9;background:#111 center/cover no-repeat;overflow:hidden}
+.lv video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lv.missing,.li.missing{background:#f3f3f3;border:2px dashed #b5b5b5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.missing .w{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin-bottom:8px}
+.missing .t{font-size:clamp(17px,1.6vw,23px);font-weight:700;color:#333;margin-bottom:8px}
+.missing code{font-size:13px;color:#666;background:#fff;padding:3px 8px;border:1px solid #ddd}
+.mv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.mv span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#777;margin-right:6px}
+.mv button{font:inherit;font-size:14px;min-width:44px;white-space:nowrap;padding:7px 10px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer}
+.mv button.on{background:var(--blk,#111);border-color:var(--blk,#111);color:#fff}
+.pas{font-family:inherit;font-size:clamp(18px,2.3vw,34px);line-height:1.45;text-align:center;margin:0;color:#222;letter-spacing:.04em}
+.pendbox{border:2px dashed #b5b5b5;background:#f3f3f3;padding:22px;text-align:center;margin-top:14px}
+.pendbox .w{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin-bottom:8px}
+.pendbox .t{font-size:clamp(16px,1.5vw,21px);font-weight:700;color:#333}
+.la{margin-top:12px}.la audio{width:100%;height:36px}
+.la.missing{border:2px dashed #b5b5b5;background:#f3f3f3;padding:10px;text-align:center;font-size:12px;color:#777}
+.la.missing code{font-size:12px;background:#fff;padding:2px 6px;border:1px solid #ddd}
+.demo{position:relative;aspect-ratio:16/10;background:#f3f3f3;overflow:hidden;border:1px solid #ddd}
+.demo iframe,.demo video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.demo.missing{border:2px dashed #b5b5b5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.yt video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.yt .loc{position:absolute;right:10px;top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#111;padding:3px 7px;display:none}
+.yt.haslocal .loc{display:block}.yt.live .loc{display:none}
+.lv .note{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#333;font-size:12px;padding:4px 8px}
+.pcv{width:100%;aspect-ratio:1/0.86;display:block;cursor:pointer}
+.pplot{width:100%;height:170px;display:block;border:1px solid #ddd;margin-top:6px}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:18px;border-top:2px solid #111}
+.nums div{padding:14px 14px 0 0}
+.nums b{display:block;font-size:clamp(34px,4.4vw,66px);line-height:1;letter-spacing:-.02em}
+.nums span{display:block;font-size:14px;line-height:1.35;color:#444;margin-top:8px}
+@media (max-width:900px){.nums{grid-template-columns:1fr 1fr}}
+.fig{width:100%;max-height:62vh;object-fit:contain;display:block;background:#fff}
+.ic{width:54px;height:54px;display:block;margin-bottom:10px;fill:none;stroke:var(--blk,#111);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;align-items:center;margin-top:8px}
+.flow>div{border:1px solid #dcdcdc;padding:16px 18px 18px;height:100%}
+.flow>i{height:2px;background:var(--blk,#111);position:relative;margin:0 6px}
+.flow>i::after{content:"";position:absolute;right:-2px;top:-5px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--blk,#111)}
+.flow b,.tiles4 b,.tl b{display:block;font-size:clamp(17px,1.5vw,21px);margin-bottom:4px}
+.flow span,.tiles4 span,.tl span{display:block;font-size:15px;line-height:1.4;color:#444}
+.tiles4{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tiles4>div{padding:14px 18px 0 0}
+.tiles4 .ic{width:44px;height:44px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:14px;border-top:3px solid var(--blk,#111)}
+.tl>div{padding:16px 18px 0 0;position:relative}
+.tl>div::before{content:"";position:absolute;left:0;top:-9px;width:15px;height:15px;border-radius:50%;background:var(--blk,#111)}
+.tl .ic{width:44px;height:44px}
+.cont{width:100%;display:block}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow>i{display:none}.tiles4,.tl{grid-template-columns:1fr 1fr}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,70px);margin-top:30px;max-width:1150px}
+.duo .ic{width:84px;height:84px;stroke:#fff}
+.duo b{display:block;font-size:clamp(20px,2vw,28px);margin-bottom:6px}
+.duo span{display:block;font-size:clamp(16px,1.35vw,20px);line-height:1.45;color:rgba(255,255,255,.85)}
+.tiles .ic{stroke:#fff;width:40px;height:40px;margin-bottom:8px}
+.cards .ic{width:40px;height:40px;margin-bottom:8px}
+.fz.big{max-width:none}
+.fz{width:100%;max-width:440px;display:block;margin-top:8px}
+.vt{border-left:3px solid var(--blk,#111);margin-left:8px}
+.vt>div{position:relative;padding:0 0 12px 22px}
+.vt>div::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--blk,#111)}
+.vt b{display:block;font-size:19px}
+.vt span{display:block;font-size:15px;line-height:1.38;color:#444}
+.flow.f4{grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr}
+.flow.vert{grid-template-columns:1fr;gap:0}
+.flow.vert>i{width:2px;height:26px;margin:0 0 0 44px}
+.flow.vert>i::after{right:-5px;top:auto;bottom:-2px;border-width:10px 6px 0 6px;border-color:var(--blk,#111) transparent transparent transparent}
+.flow.vert>div{display:grid;grid-template-columns:70px 1fr;align-items:center;column-gap:6px}
+.flow.vert>div .ic{grid-row:1/3;margin:0}
+.pbar{display:block;height:8px;background:#e6e6e6;margin:6px 0 8px}
+.pbar>i{display:block;height:100%;background:var(--blk,#111)}
+.chain{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 26px 1fr;align-items:stretch;margin-top:14px}
+.chain>div{padding:9px 12px;color:#fff}
+.chain>div.hu{background:#9a2b25}.chain>div.ma{background:#1d4e6f}
+.chain b{display:block;font-size:15.5px}.chain span{display:block;font-size:12.5px;line-height:1.3;opacity:.92}
+.chain>i{align-self:center;height:2px;background:#111;position:relative;margin:0 3px}
+.chain>i::after{content:"";position:absolute;right:-2px;top:-5px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #111}
+@media (max-width:900px){.duo,.flow.f4,.chain{grid-template-columns:1fr}.chain>i{display:none}}
+section.s.app{padding:54px 18px 12px;justify-content:flex-start}
+.apphead{display:flex;align-items:baseline;gap:18px;padding:0 6px 8px;flex-wrap:wrap}
+.apphead span{font-size:14px;color:#555;margin-right:auto}
+.apphead a{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;padding:5px 10px;color:inherit}
+.demo.wide{aspect-ratio:auto;width:100%;align-self:stretch;flex:1 1 auto;height:calc(100vh - 112px)}
+.sc{width:100%;height:120px;border:0;margin-top:12px}
+.ph{width:100%;aspect-ratio:16/9;object-fit:cover}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px}
+.tiles div{padding:18px 20px 22px;color:#fff;min-height:150px}
+.tiles b{display:block;font-size:clamp(18px,1.7vw,25px);margin-bottom:6px}
+.tiles span{font-size:15px;line-height:1.4;opacity:.93}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px}
+.cards.one{grid-template-columns:1fr;margin-top:0}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards > div{padding:18px 20px 20px;border:1px solid #dcdcdc;margin:-1px 0 0 -1px}
+.cards b{display:block;font-size:clamp(17px,1.5vw,22px);margin-bottom:5px}
+.cards span{display:block;font-size:15px;line-height:1.42;color:#444}
+.cards a{color:var(--c2)}
+.big{font-size:clamp(19px,2vw,30px);line-height:1.32;max-width:36ch;margin:0 0 18px}
+ol.les{margin:22px 0 0;padding:0;list-style:none;counter-reset:l;max-width:1100px}
+ol.les li{counter-increment:l;display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-top:1px solid rgba(255,255,255,.28);font-size:clamp(18px,1.9vw,28px);line-height:1.3}
+ol.les li::before{content:counter(l);font-weight:700;opacity:.6}
+.tm{position:absolute;right:clamp(22px,5vw,80px);top:62px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#999}
+.dark .tm,.tint .tm{color:rgba(255,255,255,.6)}
+.b0,.b1,.b8{--blk:#111}.b2{--blk:var(--c1)}.b3,.b4,.b7,.b9,.b10{--blk:var(--c2)}.b5{--blk:var(--c3)}.b6{--blk:var(--c4)}
+@media (max-width:900px){
+  html{scroll-snap-type:none}
+  .bar a:not(.home){display:none}
+  .g,.g.half,.cards,.cards.three{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tm{position:static;margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav class="bar" id="bar">
+  <a class="home" href="../index.html">Rodrigo F. Cádiz</a>
+  <a href="#quien" data-b="1">Quién</a>
+  <a href="#forma" data-b="2" style="--blk:var(--c1)">Forma</a>
+  <a href="#medicina" data-b="9" style="--blk:var(--c2)">Medicina</a>
+  <a href="#sonificacion" data-b="3" style="--blk:var(--c2)">Sonificación</a>
+  <a href="#sintesis" data-b="10" style="--blk:var(--c2)">Síntesis</a>
+  <a href="#ia" data-b="4" style="--blk:var(--c2)">IA</a>
+  <a href="#objetos" data-b="5" style="--blk:var(--c3)">Objetos</a>
+  <a href="#espacio" data-b="6" style="--blk:var(--c4)">Espacio</a>
+  <a href="#patrimonio" data-b="7" style="--blk:var(--c2)">Patrimonio</a>
+  <a href="#lecciones" data-b="8">Lecciones</a>
+  <span class="cnt" id="cnt"></span>
+</nav>
+
+<!-- portada -->
+<section class="s dark b0" data-b="0">
+  <p class="k">Charla · Arquitectura, Música y Diseño</p>
+  <h1>Investigación y creación interdisciplinaria</h1>
+  <p class="sub" style="margin-top:22px">Rodrigo F. Cádiz<br>Profesor Titular, Instituto de Música y Departamento de Ingeniería Eléctrica<br>Pontificia Universidad Católica de Chile</p>
+</section>
+
+<!-- apertura -->
+<section class="s b0" data-b="0">
+  <span class="tm">Apertura · 7 min</span>
+  <p class="k">Shrouded Triangularities · 2025</p>
+  <div class="g">
+    <div class="yt" data-thumb="yt" data-id="wk9afUXM4N0" data-start="22"><span class="pl"></span><span class="cap">Shrouded Triangularities</span></div>
+    <div class="txt">
+      <h2>¿Escuchan algo especial?</h2>
+      <p class="sub">Clarinete bajo.</p>
+      <div class="links"><a href="../works/shrouded-triangularities.html">Ficha de la obra</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b0" data-b="0" id="pascal">
+  <p class="k">Shrouded Triangularities · cómo fue hecha</p>
+  <div class="g half" style="align-items:stretch">
+    <div><canvas id="pcv" class="pcv"></canvas></div>
+    <div class="txt">
+      <div class="mv" id="pst"><button data-s="1" class="on">1 Triángulo</button><button data-s="2">2 Módulo 12</button><button data-s="3">3 Alturas</button><button data-s="4">4 Registro</button><button data-s="5">5 Orden</button></div>
+      <h2 id="pth" style="margin-top:14px;font-size:clamp(24px,2.8vw,40px)"></h2>
+      <p id="ptx" style="min-height:5.2em"></p>
+      <canvas id="pplot" class="pplot"></canvas>
+      <div class="mv" style="margin-top:10px"><span id="prow">Fila 8</span><button id="pprev">Anterior</button><button id="pnext">Siguiente</button><button id="pplay">Tocar fila</button><button id="pall">Tocar en orden</button><button id="pstop">Detener</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- quién -->
+<section class="s b1" id="quien" data-b="1">
+  <span class="tm">Bloque 1 · 8 min</span>
+  <p class="k">Quién habla</p>
+  <h2>Un nombramiento entre dos facultades</h2>
+  <p class="sub">Profesor Titular de la Pontificia Universidad Católica de Chile, con nombramiento en el Instituto de Música y en el Departamento de Ingeniería Eléctrica. En la UC desde 2006. Doctor en Tecnología Musical, Northwestern University.</p>
+  <div class="tiles">
+    <div style="background:var(--c2)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M24 8 H40 V24 H56 V40 H40 V56 H24 V40 H8 V24 H24 Z"/></svg><b>Medicina</b><span>Radiología, cardiología, fonoaudiología. Sonificación de imágenes médicas, sonido cardiopulmonar, ultrasonido.</span></div>
+    <div style="background:#16405b"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="10" cy="16" r="5"/><circle cx="10" cy="48" r="5"/><circle cx="32" cy="10" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="54" cy="32" r="5"/><path d="M15 16 L27 11 M15 17 L27 30 M15 47 L27 34 M15 49 L27 54 M37 11 L49 30 M37 32 H49 M37 53 L49 34"/></svg><b>Computación</b><span>Inteligencia artificial y creatividad. Modelos generativos de audio y de música.</span></div>
+    <div style="background:var(--c3)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54 L14 40 L44 10 L54 20 L24 50 Z"/><path d="M38 16 L48 26 M14 40 L24 50"/></svg><b>Diseño e ingeniería</b><span>Instrumentos musicales nuevos, hardware y software. Arcontinuo.</span></div>
+    <div style="background:var(--c4)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L56 18 V46 L32 58 L8 46 V18 Z"/><path d="M8 18 L32 30 L56 18 M32 30 V58"/></svg><b>Artes visuales y arquitectura</b><span>Instalación sonora, sonido espacial, acústica de salas.</span></div>
+    <div style="background:var(--c1)"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="4"/><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/></svg><b>Ciencias</b><span>Matemática, física, química y biología como método de composición.</span></div>
+    <div style="background:#333"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16 C24 10 12 10 6 13 V50 C12 47 24 47 32 53 C40 47 52 47 58 50 V13 C52 10 40 10 32 16 Z"/><path d="M32 16 V53"/></svg><b>Patrimonio</b><span>Núcleo Milenio Animupa: la música clásica chilena como patrimonio vivo.</span></div>
+  </div>
+  <p class="sub" style="margin:16px 0 0;font-size:16px">Dos charlas TEDxPUCdeChile: <a href="https://www.youtube.com/watch?v=R7_xgEV_AVI" target="_blank" rel="noopener">Arcontinuo: música, ingeniería, diseño e innovación</a> (2015) y <a href="https://www.youtube.com/watch?v=hzD3RtPBaNA" target="_blank" rel="noopener">¿Es la inteligencia artificial creativa?</a> (2024).</p>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">Panorama</p>
+  <h2>Lo que hago, en cifras</h2>
+  <div class="nums">
+    <div><b>72</b><span>obras desde 1996: orquesta, cámara, solistas, voz, electroacústica, acusmática, audiovisual, instalación</span></div>
+    <div><b>10</b><span>discos</span></div>
+    <div><b>100+</b><span>conciertos en América, Europa y Asia</span></div>
+    <div><b>70</b><span>artículos con revisión de pares, aproximadamente, en revistas y conferencias</span></div>
+    <div><b>19</b><span>tesis dirigidas en artes, ingeniería, física y computación</span></div>
+    <div><b>2</b><span>charlas TEDx</span></div>
+  </div>
+  <div class="cards three" style="margin-top:22px">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="4"/><ellipse cx="32" cy="32" rx="26" ry="10"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(120 32 32)"/></svg><b>Proyectos vigentes</b><span>Núcleo Milenio Animupa (director). Fondecyt Regular sobre modelos generativos. Fondecyt de Exploración en sonido y medicina. Fondef FlowExtend. Avanza UC COMDASUAR.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L39.6 23.5 L58.6 25.3 L44.3 38 L48.5 56.7 L32 47 L15.5 56.7 L19.7 38 L5.4 25.3 L24.4 23.5 Z"/></svg><b>Distinciones</b><span>Best Paper Award, ICMC 2023. Premio a la Excelencia en la Creación Artística UC, 2019. Premio UC a la excelencia en investigación en 2013, 2015, 2021 y 2022. Google Latin American Research Award, 2017.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="7"/><path d="M19 45 Q19 25 32 25 Q45 25 45 45"/><circle cx="13" cy="27" r="6"/><path d="M1 56 Q1 37 13 37 Q25 37 25 56"/><circle cx="51" cy="27" r="6"/><path d="M39 56 Q39 37 51 37 Q63 37 63 56"/></svg><b>Gestión</b><span>Vicepresidente de Conferencias de la International Computer Music Association. Director de ICMC 2021, por primera vez en Chile. Creador y director del Festival de Música Electroacústica UC. Director de la Orquesta de Laptops UC.</span></div>
+  </div>
+</section>
+
+<section class="s dark b1" data-b="1">
+  <p class="k">La idea central</p>
+  <h1 style="max-width:24ch">La interdisciplina: en equipo y en una misma persona</h1>
+  <div class="duo">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="9"/><path d="M17 53 Q17 31 32 31 Q47 31 47 53"/></svg><b>Artes y humanidades</b><span>Se investiga y se crea casi siempre en solitario: un autor, una obra, un libro. El teatro es la excepción.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="7"/><path d="M19 45 Q19 25 32 25 Q45 25 45 45"/><circle cx="13" cy="27" r="6"/><path d="M1 56 Q1 37 13 37 Q25 37 25 56"/><circle cx="51" cy="27" r="6"/><path d="M39 56 Q39 37 51 37 Q63 37 63 56"/></svg><b>Ciencia e ingeniería</b><span>El laboratorio es la unidad de trabajo: investigadores, estudiantes y profesionales detrás de cada resultado.</span></div>
+  </div>
+  <p class="sub" style="margin-top:20px;max-width:74ch">Mucho de lo que sigue se hizo en equipo, y cada proyecto se presenta con el suyo. Otra parte la hice solo: ahí la interdisciplina está en una misma persona, formada en música y en ingeniería.</p>
+</section>
+
+<!-- BLOQUE 2 : forma -->
+<section class="s tint b2" id="forma" data-b="2">
+  <span class="tm">Bloque 2 · 8 min</span>
+  <p class="k">Música, matemática, arquitectura, diseño</p>
+  <h1>Reglas que generan forma</h1>
+  <p class="sub" style="margin-top:22px;max-width:60ch">Componer, proyectar y diseñar comparten un problema: definir una regla y dejar que produzca la forma.</p>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">De Natura Organica · 2016</p>
+  <div class="g">
+    <div>
+      <div class="yt" id="dno" data-thumb="yt" data-id="aSBISlh8XRo"><span class="pl"></span><span class="cap">De Natura Organica · 1</span></div>
+      <div class="mv" data-for="dno"><span>Movimiento</span><button data-id="aSBISlh8XRo" class="on">1</button><button data-id="Bdi58XYOTTk">2a</button><button data-id="5ChZGddsMwI">2b</button><button data-id="ZDczSNHf5ko">2c</button><button data-id="EtG7x9CQtoM">3</button><button data-id="GWldLu8mnQk">4a</button><button data-id="oRoG4QtFlyc">4b</button><button data-id="yDvKwfAQVwg">6</button><button data-id="SYPPvL4-Nug">7</button></div>
+    </div>
+    <div class="txt">
+      <h2>Sistemas L</h2>
+      <p class="sub">Órgano. Para Alejandro Reyes.</p>
+      <ul>
+        <li><b>Origen</b>Propuestos por el botánico Aristid Lindenmayer en 1968 para modelar el crecimiento de plantas y árboles.</li>
+        <li><b>Regla</b>Reescritura en paralelo: cada símbolo se reemplaza por otros, una y otra vez.</li>
+        <li><b>Resultado</b>Siete movimientos, cada uno con una variante distinta de sistema L. La carátula del disco se generó con el mismo algoritmo.</li>
+        <li><b>Visuales</b>Los árboles de los videos siguen los mismos principios de sistemas L usados para componer la obra. Música e imagen son dos lecturas de una misma regla.</li>
+      </ul>
+      <div class="links"><a href="../works/de-natura-organica.html">Ficha de la obra</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Otras reglas</p>
+  <div class="g half">
+    <div>
+      <div class="yt" data-id="cKTpLz_cdRQ" style="background-image:url(../assets/stage/2026-tessellae.jpg)"><span class="pl"></span><span class="cap">Tessellae · 2026</span></div>
+      <div class="txt"><p class="sub" style="margin-top:12px"><strong>Teselación.</strong> Ritmos euclidianos: distribuir golpes en el tiempo como baldosas en un plano. Percusión y electrónica en vivo. <a href="../works/tessellae.html">Ficha</a></p></div>
+    </div>
+    <div>
+      <div class="yt" data-id="cAZUSBUbWbM" style="background-image:url(../assets/stage/2025-chiral.jpg)"><span class="pl"></span><span class="cap">Chiral · 2025</span></div>
+      <div class="txt"><p class="sub" style="margin-top:12px"><strong>Quiralidad.</strong> Una forma y su imagen especular, que no se pueden superponer. Dos pianos y moduladores en anillo. <a href="../works/chiral.html">Ficha</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUE : medicina -->
+<section class="s tint b9" id="medicina" data-b="9">
+  <span class="tm">Bloque 3 · 12 min</span>
+  <p class="k">Música, ingeniería, medicina</p>
+  <h1>Sonido y medicina</h1>
+  <p class="sub" style="margin-top:22px;max-width:60ch">La medicina dejó de escuchar justo cuando la música aprendía a hacerlo mejor que nunca.</p>
+</section>
+
+<section class="s b9" data-b="9">
+  <p class="k">París, septiembre de 1816</p>
+  <h2>Un médico recurre a la acústica</h2>
+  <p class="sub" style="max-width:80ch">Laennec atiende a una joven con síntomas de enfermedad cardíaca. La percusión no sirve y apoyar el oído en el pecho no es admisible.</p>
+  <div class="flow">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="27" width="40" height="10"/><path d="M8 27 L11 14 L14 27"/><path d="M50 22 Q56 32 50 42"/><path d="M56 17 Q64 32 56 47"/></svg><b>Un principio acústico</b><span>Un alfiler que raspa un extremo de una viga de madera se oye con nitidez en el otro.</span></div>
+    <i></i>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="14" cy="32" rx="7" ry="13"/><path d="M14 19 H50 M14 45 H50"/><path d="M50 19 A7 13 0 0 1 50 45"/></svg><b>Un instrumento</b><span>Enrolla un cuaderno de 24 hojas y forma un cilindro: el primer estetoscopio.</span></div>
+    <i></i>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16 C24 10 12 10 6 13 V50 C12 47 24 47 32 53 C40 47 52 47 58 50 V13 C52 10 40 10 32 16 Z"/><path d="M32 16 V53"/></svg><b>Un tratado clínico</b><span>De l'auscultation médiate, 1819.</span></div>
+  </div>
+  <p class="k" style="margin-top:26px">Y después el sonido fue relegado: la auscultación quedó donde Laennec la dejó</p>
+  <div class="tiles4">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M32 16 V32 L43 39"/></svg><b>No es continua</b><span>Treinta segundos no representan un día, menos la trayectoria de una enfermedad.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 L32 10 L56 30"/><path d="M14 26 V54 H50 V26"/><path d="M27 54 V38 H37 V54"/></svg><b>No es portátil</b><span>No se puede auscultar a un paciente dormido, haciendo ejercicio o en su casa.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="32" r="11"/><circle cx="48" cy="32" r="11"/><path d="M27 28 H37 M27 36 H37 M35 22 L29 42"/></svg><b>No es comparable</b><span>Entre dos médicos, o entre ayer y hoy, no hay nada que comparar.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="22" width="56" height="20"/><path d="M12 22 V30 M20 22 V34 M28 22 V30 M36 22 V34 M44 22 V30 M52 22 V34"/></svg><b>No es cuantitativa</b><span>No se mide nada: se registra una impresión.</span></div>
+  </div>
+</section>
+
+<section class="s b9" data-b="9">
+  <p class="k">Mientras tanto, en la otra sala</p>
+  <h2>Setenta años aprendiendo a escuchar</h2>
+  <div class="tl">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="30" r="12"/><circle cx="46" cy="30" r="12"/><circle cx="18" cy="30" r="2.5"/><circle cx="46" cy="30" r="2.5"/><path d="M18 42 H46 M8 54 H56"/></svg><b>1950 a 1970</b><span>Música concreta, cinta, el primer sonido digital. El sonido se puede cortar, medir y reconstruir.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 32 C10 6 18 6 24 32 S38 58 44 32 S56 10 60 32"/></svg><b>1970 a 1980</b><span>Síntesis FM, aditiva, granular. MIDI. Cualquier timbre se puede construir.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54 V34 M18 54 V14 M28 54 V26 M38 54 V40 M48 54 V20 M58 54 V46"/><path d="M4 56 H60"/></svg><b>1990 a 2000</b><span>Modelado espectral, separación de fuentes, filtros adaptativos, codificación perceptual.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="10" cy="16" r="5"/><circle cx="10" cy="48" r="5"/><circle cx="32" cy="10" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="54" cy="32" r="5"/><path d="M15 16 L27 11 M15 17 L27 30 M15 47 L27 34 M15 49 L27 54 M37 11 L49 30 M37 32 H49 M37 53 L49 34"/></svg><b>2010 a hoy</b><span>Procesamiento diferenciable, síntesis neuronal de audio, aprendizaje auto supervisado.</span></div>
+  </div>
+  <div class="g" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin-top:20px;align-items:center">
+    <div><svg class="cont" viewBox="0 0 1120 292" xmlns="http://www.w3.org/2000/svg" font-family="Trebuchet MS,sans-serif">
+<rect x="234.3" y="34" width="378.8" height="216" fill="#9a2b25" opacity=".07"/><text x="423.6" y="24" text-anchor="middle" font-size="17" fill="#9a2b25" font-weight="700">AUDICIÓN HUMANA</text>
+<rect x="827.5" y="34" width="252.5" height="216" fill="#1d4e6f" opacity=".08"/><text x="953.8" y="24" text-anchor="middle" font-size="17" fill="#1d4e6f" font-weight="700">ULTRASONIDO</text>
+<line x1="70" y1="250" x2="1080" y2="250" stroke="#555" stroke-width="1.5"/><line x1="70.0" y1="250" x2="70.0" y2="258" stroke="#555" stroke-width="1.5"/><text x="70.0" y="280" text-anchor="middle" font-size="17" fill="#555">1 Hz</text><line x1="196.2" y1="250" x2="196.2" y2="258" stroke="#555" stroke-width="1.5"/><text x="196.2" y="280" text-anchor="middle" font-size="17" fill="#555">10</text><line x1="322.5" y1="250" x2="322.5" y2="258" stroke="#555" stroke-width="1.5"/><text x="322.5" y="280" text-anchor="middle" font-size="17" fill="#555">100</text><line x1="448.8" y1="250" x2="448.8" y2="258" stroke="#555" stroke-width="1.5"/><text x="448.8" y="280" text-anchor="middle" font-size="17" fill="#555">1 kHz</text><line x1="575.0" y1="250" x2="575.0" y2="258" stroke="#555" stroke-width="1.5"/><text x="575.0" y="280" text-anchor="middle" font-size="17" fill="#555">10 k</text><line x1="701.2" y1="250" x2="701.2" y2="258" stroke="#555" stroke-width="1.5"/><text x="701.2" y="280" text-anchor="middle" font-size="17" fill="#555">100 k</text><line x1="827.5" y1="250" x2="827.5" y2="258" stroke="#555" stroke-width="1.5"/><text x="827.5" y="280" text-anchor="middle" font-size="17" fill="#555">1 MHz</text><line x1="953.8" y1="250" x2="953.8" y2="258" stroke="#555" stroke-width="1.5"/><text x="953.8" y="280" text-anchor="middle" font-size="17" fill="#555">10 M</text><line x1="1080.0" y1="250" x2="1080.0" y2="258" stroke="#555" stroke-width="1.5"/><text x="1080.0" y="280" text-anchor="middle" font-size="17" fill="#555">100 M</text>
+<rect x="234.3" y="52" width="176.5" height="20" rx="10" fill="#9a2b25"/><text x="422.7" y="67" fill="#9a2b25" font-size="19" font-weight="700">Sonido cardíaco</text><rect x="382.7" y="92" width="66.0" height="20" rx="10" fill="#9a2b25"/><text x="460.8" y="107" fill="#9a2b25" font-size="19" font-weight="700">Sonido pulmonar</text><rect x="310.3" y="132" width="252.5" height="20" rx="10" fill="#8a5320"/><text x="574.8" y="147" fill="#8a5320" font-size="19" font-weight="700">Voz</text><rect x="827.5" y="172" width="126.2" height="20" rx="10" fill="#1d4e6f"/><text x="815.5" y="187" text-anchor="end" fill="#1d4e6f" font-size="19" font-weight="700">Imagen por ultrasonido</text>
+</svg>
+      <p class="sub" style="margin:4px 0 0;font-size:15px">Lo audible y lo inaudible son un continuo: la misma ecuación de onda. Un micrófono y un transductor piezoeléctrico difieren en frecuencia, no en naturaleza.</p>
+    </div>
+    <div class="txt">
+      <p class="big" style="margin:0 0 10px">Nada de eso cruzó a la medicina.</p>
+      <p style="font-size:16px">El estetoscopio digital es un estetoscopio con un filtro y un chip Bluetooth: guarda y transmite el sonido, pero no separa el sonido cardíaco del pulmonar.</p>
+      <p style="font-size:16px"><strong>La brecha no es de tecnología: es de traducción.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="s b9" data-b="9">
+  <p class="k">Sonido y medicina · Fondecyt de Exploración · ANID</p>
+  <h2>Sound Renaissance in Medicine</h2>
+  <p class="sub" style="max-width:70ch">Un proyecto de exploración que lleva técnicas de procesamiento de sonido, provenientes de la creación musical, a la práctica clínica.</p>
+  <p class="sub" style="max-width:75ch"><strong>Equipo:</strong> Rodrigo F. Cádiz (tecnología musical, Instituto de Música e Ingeniería Eléctrica UC) y Marcelo E. Andía (radiología, Escuela de Medicina UC, iHEALTH), con ingenieros y estudiantes de doctorado, magíster y pregrado. Un proyecto de Exploración: de alto riesgo e interdisciplinario por mandato.</p>
+  <div class="cards three">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54 C10 38 6 26 12 17 C18 9 28 11 32 20 C36 11 46 9 52 17 C58 26 54 38 32 54 Z"/><path d="M14 32 H24 L28 24 L33 40 L37 32 H50"/></svg><b>Sonido cardiopulmonar</b><span>Escuchar el corazón y los pulmones de manera continua, más allá del momento de la consulta.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="24" width="12" height="16"/><path d="M26 22 Q32 32 26 42 M34 16 Q44 32 34 48 M42 10 Q56 32 42 54"/></svg><b>Ultrasonido autónomo</b><span>Imágenes de ultrasonido que no dependan de la mano de un operador experto.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="26" r="9"/><path d="M6 54 Q6 38 18 38 Q30 38 30 54"/><path d="M38 24 Q42 30 38 36 M45 18 Q52 30 45 42 M52 12 Q62 30 52 48"/></svg><b>La voz</b><span>La voz como indicador temprano de enfermedad.</span></div>
+  </div>
+  <div class="cards" style="margin-top:22px">
+    <div><b>El mismo ultrasonido, otra industria</b><span>FlowExtend, Fondef: velocimetría por imagen ultrasónica y aprendizaje profundo para medir el transporte de pulpas en minería.</span></div>
+    <div><b>Por qué un músico</b><span>Análisis espectral, síntesis, filtros y escucha entrenada son las mismas herramientas en un estudio y en un hospital.</span></div>
+  </div>
+</section>
+
+<!-- BLOQUE 3 : sonificación -->
+<section class="s tint b3" id="sonificacion" data-b="3">
+  <span class="tm">Bloque 4 · 15 min</span>
+  <p class="k">Ingeniería, música, medicina, física, accesibilidad</p>
+  <h1>Sonificación: escuchar datos</h1>
+  <p class="sub" style="margin-top:22px;max-width:60ch">Convertir en sonido lo que normalmente se mira. Primero en medicina, después en otros datos: gráficos y sistemas físicos.</p>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Sonificación</p>
+  <div class="g">
+    <div>
+      <div class="demo" data-url="http://localhost:8766/demo.html" data-src="media/sonificacion-mamografia.mp4" data-t="Sonificación de mamografías"></div>
+      <div class="links" style="margin-top:10px"><a href="http://localhost:8766/demo.html" target="_blank" rel="noopener">Abrir la demo en otra pestaña</a></div>
+    </div>
+    <div class="txt">
+      <h2>Mamografías que se escuchan</h2>
+      <p class="sub">Sonificación de mamografías como ayuda en la detección de cáncer</p>
+      <ul>
+        <li><b>Idea</b>Convertir la imagen en sonido para que el oído apoye lo que el ojo revisa.</li>
+      </ul>
+      <div class="links"><a href="https://sonificationuc.github.io/" target="_blank" rel="noopener">Sonification UC</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Sonificación</p>
+  <div class="g">
+    <div>
+      <div class="lv" id="fl" data-src="media/4dflow-1.mp4" data-t="Listen to the Flow: 4D Flow"></div>
+      <div class="mv vsel" data-for="fl"><span>Ejemplo</span><button class="on" data-src="media/4dflow-1.mp4">Mapeo 150</button><button data-src="media/4dflow-2.mp4">Mapeo 5x+300</button></div>
+    </div>
+    <div class="txt">
+      <h2>Listen to the Flow</h2>
+      <p class="sub">Sonificación de imágenes cardíacas de resonancia magnética 4D Flow</p>
+      <ul>
+        <li><b>Idea</b>El flujo de la sangre en el corazón, medido en tres dimensiones y en el tiempo, convertido en sonido.</li>
+        <li><b>Equipo</b>Ingeniería biomédica, cardiología y música.</li>
+      </ul>
+      <div class="links"><a class="pend" id="app4d" href="#">Aplicación · enlace pendiente</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Sonificación · accesibilidad</p>
+  <div class="g">
+    <div>
+      <div class="lv" id="ag" data-src="https://www.dropbox.com/s/lxpt1txbw7r7iiy/Bar_chart_real_demo_1.mp4?raw=1" data-t="Gráficos auditivos"></div>
+      <div class="mv vsel" data-for="ag"><span>Demostración</span><button class="on" data-src="https://www.dropbox.com/s/lxpt1txbw7r7iiy/Bar_chart_real_demo_1.mp4?raw=1">Barras 1</button><button data-src="https://www.dropbox.com/s/78ogxsx8ru59hbw/Bar_chart_real_demo_2.mp4?raw=1">Barras 2</button><button data-src="https://www.dropbox.com/s/xauew1hah38xlum/Line_chart_real_demo_1.mp4?raw=1">Líneas 1</button><button data-src="https://www.dropbox.com/s/r7djpfas51b5mwn/Line_chart_real_demo_2.mp4?raw=1">Líneas 2</button></div>
+    </div>
+    <div class="txt">
+      <h2>Gráficos que se escuchan</h2>
+      <p class="sub">Gráficos y tablas para personas ciegas o con discapacidad visual</p>
+      <ul>
+        <li><b>Herramientas</b>AudioGraph: gráficos auditivos para Google Sheets, hecho con FAUST (ICAD 2018). Redes convolucionales que generan el gráfico auditivo directamente desde la imagen de un gráfico (ICAD 2021).</li>
+        <li><b>Equipo</b>Con A. Aparicio (2018) y con M. Guzmán, L. Droppelmann y C. Tejos (2021). Google Latin American Research Award.</li>
+      </ul>
+      <div class="links"><a href="https://sonificationuc.github.io/" target="_blank" rel="noopener">Sonification UC</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Sonificación · sistemas complejos</p>
+  <div class="g">
+    <div>
+      <div class="demo emb"><iframe data-src="../software/flocking/index.html" data-keep="1" allow="autoplay" title="Generating Music from Flocking Dynamics"></iframe></div>
+      <div class="links" style="margin-top:10px"><a href="../software/flocking/index.html" target="_blank" rel="noopener">Abrir la página interactiva en otra pestaña</a></div>
+    </div>
+    <div class="txt">
+      <h2>Bandadas que suenan</h2>
+      <p class="sub">Generating Music from Flocking Dynamics: síntesis de sonido a partir del modelo de Vicsek</p>
+      <ul>
+        <li><b>Modelo</b>Agentes que se mueven a velocidad constante y se alinean con sus vecinos, con ruido. Con poco ruido forman una bandada; con mucho, cada uno va por su lado.</li>
+        <li><b>Sonido</b>Cada agente controla un oscilador sinusoidal. Tres mapeos: directo, osciladores acoplados y fricción.</li>
+        <li><b>Pregunta</b>Qué mapeos permiten escuchar el estado colectivo de la bandada y cuáles dan resultados musicalmente interesantes.</li>
+        <li><b>Equipo</b>Cristián Huepe, Marco Colasso y Rodrigo F. Cádiz. American Control Conference, 2012; Controls and Art, Springer, 2014.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUE : síntesis -->
+<section class="s tint b10" id="sintesis" data-b="10">
+  <span class="tm">Bloque 5 · 14 min</span>
+  <p class="k">Física, matemática, ingeniería, música</p>
+  <h1>Modelos físicos y matemáticos para crear sonido</h1>
+</section>
+
+<section class="s b10" data-b="10">
+  <p class="k">Síntesis de sonido · percepción</p>
+  <div class="g">
+    <div class="yt" data-thumb="yt" data-id="UodLZ9XQ_S0"><span class="pl"></span><span class="cap">QDTS</span></div>
+    <div class="txt">
+      <h2>Sonic phantoms</h2>
+      <p class="sub">Síntesis con productos de distorsión auditiva: Quadratic Difference Tone Spectra (QDTS)</p>
+      <ul>
+        <li><b>Idea</b>Tonos de combinación: sonidos que no existen físicamente en la señal emitida, pero emergen en la experiencia del oyente por las no linealidades del oído.</li>
+        <li><b>Equipo</b>Esteban Gutiérrez y Xavier Serra (Universitat Pompeu Fabra), Christopher Haworth (University of Birmingham), Behzad Haki. La línea parte en 2012 con G. S. Kendall y Christopher Haworth.</li>
+        <li><b>Resultados</b>Best Paper Award, ICMC 2023. Computer Music Journal, 2014 y 2024. Un external para Max, de código abierto.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/cordutie/qdts" target="_blank" rel="noopener">Repositorio</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b10" data-b="10">
+  <p class="k">Síntesis de sonido · matemática</p>
+  <div class="g">
+    <div>
+      <div class="yt" id="frft" data-thumb="yt" data-id="wILsqh9GTIo"><span class="pl"></span><span class="cap">Fourier fraccional · Rotación</span></div>
+      <div class="mv" data-for="frft" data-cap="Fourier fraccional"><span>Ejemplo</span><button data-id="wILsqh9GTIo" class="on">Rotación</button><button data-id="Q5bxa2bTDeE">α síntesis</button><button data-id="B0pOn1DQwiY">Ángulo variable</button><button data-id="VmrND7O0xfU">α filtrado</button><button data-id="iF-Jg9fFQ-A">Grabaciones</button></div>
+    </div>
+    <div class="txt">
+      <h2>Fourier fraccional</h2>
+      <p class="sub">La Transformada de Fourier Fraccional usada como método de síntesis sonora</p>
+      <ul>
+        <li><b>Idea</b>Rotar el sonido en el plano tiempo frecuencia. Dos métodos: α síntesis y α filtrado.</li>
+        <li><b>Equipo</b>Esteban Gutiérrez, Frederic Font y Xavier Serra (Universitat Pompeu Fabra); Carlos Sing Long (Ingeniería Matemática y Computacional UC).</li>
+        <li><b>Resultado</b>ICMC 2025, Boston.</li>
+      </ul>
+      <div class="links"><a href="https://cordutie.github.io/frft_sound_synthesis/" target="_blank" rel="noopener">Página del proyecto</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b10" data-b="10">
+  <p class="k">Síntesis de sonido · física cuántica</p>
+  <div class="g half">
+    <div>
+      <img class="fig" src="media/cuantica/rebote.jpg" alt="Paquete de ondas en un pozo cuadrado infinito">
+      <p class="sub" style="margin:8px 0 0;font-size:13.5px;line-height:1.4">A la izquierda, la posición del paquete de ondas en el pozo a lo largo de 20 segundos, con dos rebotes. A la derecha, el espectrograma del sonido que produce.</p>
+    </div>
+    <div class="txt">
+      <h2 style="font-size:clamp(26px,3.2vw,46px)">Síntesis sonora cuántica</h2>
+      <p class="sub">El sonido de una partícula cuántica encerrada en un pozo cuadrado infinito</p>
+      <ul>
+        <li><b>Idea</b>Sonificar el comportamiento dinámico de un paquete de ondas gaussiano que rebota entre dos paredes.</li>
+        <li><b>Método</b>Síntesis aditiva: cada oscilador corresponde a un estado propio del sistema. En tiempo real, en Max/MSP y Pure Data.</li>
+        <li><b>Qué se escucha</b>Los rebotes y los renacimientos cuánticos: el sistema vuelve exactamente a su estado inicial.</li>
+        <li><b>Equipo</b>Con Javier Ramos, del Departamento de Física UC. Computer Music Journal, 38(4), 2014.</li>
+      </ul>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:12px;font-size:14px;color:#444">
+        <span>Un rebote</span><audio controls preload="none" src="media/cuantica/rebote.mp3" style="width:100%;height:34px"></audio>
+        <span>Variación del momento</span><audio controls preload="none" src="media/cuantica/momento.mp3" style="width:100%;height:34px"></audio>
+        <span>Renacimiento completo</span><audio controls preload="none" src="media/cuantica/revival.mp3" style="width:100%;height:34px"></audio>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s b10 app" data-b="10">
+  <div class="apphead"><p class="k" style="margin:0">Síntesis sonora cuántica · aplicación interactiva</p><span>Sintetizador del paquete de ondas gaussiano. Cádiz y Ramos, Computer Music Journal, 2014.</span><a href="../software/quantum-wave-packet/index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></div>
+  <div class="demo emb wide"><iframe data-src="../software/quantum-wave-packet/index.html" data-keep="1" allow="autoplay; midi" title="Sintetizador del paquete de ondas gaussiano. Cádiz y Ramos, Computer Music Journal, 2014."></iframe></div>
+</section>
+
+<section class="s b10" data-b="10">
+  <p class="k">Síntesis de sonido · física</p>
+  <div class="g">
+    <div class="yt" data-list="PLTk_Hl5v7kDXeXG7BO6wIWGkhd0m55JrT"><span class="pl"></span><span class="cap">Resonancia estocástica · demostraciones</span></div>
+    <div class="txt">
+      <h2>El azar como material</h2>
+      <p class="sub">Síntesis por resonancia estocástica</p>
+      <ul>
+        <li><b>Idea</b>El ruido como material creativo en vez de algo a eliminar: un fenómeno no lineal en que el ruido añadido mejora la percepción de señales débiles.</li>
+        <li><b>Equipo</b>Con Patricio de la Cuadra (ICMC 2008 y 2010) y con Esteban Gutiérrez, Universitat Pompeu Fabra (SMC 2024).</li>
+        <li><b>Herramienta</b>Un paquete para Max con algoritmos en tiempo real, de código abierto.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/cordutie/Stochastic-Resonance" target="_blank" rel="noopener">Repositorio</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b10 app" data-b="10">
+  <div class="apphead"><p class="k" style="margin:0">Resonancia estocástica · demostración interactiva</p><span>Acompañante de tres artículos de Cádiz, de la Cuadra y Gutiérrez: ICMC 2008, ICMC 2010 y SMC 2024.</span><a href="../software/stochastic-resonance/index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></div>
+  <div class="demo emb wide"><iframe data-src="../software/stochastic-resonance/index.html" data-keep="1" allow="autoplay; microphone" title="Síntesis por resonancia estocástica"></iframe></div>
+</section>
+
+<section class="s b10" data-b="10">
+  <p class="k">Síntesis de sonido · física</p>
+  <div class="g">
+    <div>
+      <div class="lv" id="dd" data-src="media/ddss/simulacion.mp4" data-t="DDSS"></div>
+      <div class="mv vsel" data-for="dd"><span>Video</span><button class="on" data-src="media/ddss/simulacion.mp4">Simulación gráfica</button><button data-src="media/ddss/controles.mp4">Controles del sintetizador</button></div>
+    </div>
+    <div class="txt">
+      <h2 style="font-size:clamp(24px,2.9vw,42px)">Diffusion Dynamic Stochastic Synthesis</h2>
+      <p class="sub">Una extensión de la síntesis estocástica dinámica de Xenakis</p>
+      <ul>
+        <li><b>Xenakis, 1992</b>Una forma de onda que varía al azar en cada ciclo.</li>
+        <li><b>DDSS</b>Introduce un proceso físico real, la difusión: se resuelve una ecuación de difusión, se simula con partículas y sus posiciones definen la forma de onda. También puede moldear el espectro, controlando un banco de osciladores.</li>
+        <li><b>Instrumento</b>Un sintetizador en Max, controlado por teclado MIDI.</li>
+        <li><b>Equipo</b>Con Emilio L. Rojas, de la Facultad de Física UC. Computer Music Journal, 45(2), 2021.</li>
+      </ul>
+      <p class="sub" style="margin:10px 0 2px;font-size:14px">A 150 Hz: síntesis estocástica convencional, en versión simplificada, y DDSS.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><audio controls preload="none" src="media/ddss/dss-150hz.wav" style="width:100%;height:34px"></audio><audio controls preload="none" src="media/ddss/ddss-150hz.wav" style="width:100%;height:34px"></audio></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b10 app" data-b="10">
+  <div class="apphead"><p class="k" style="margin:0">DDSS · instrumento interactivo</p><span>Instrumento y acompañante del artículo. Rojas y Cádiz, Computer Music Journal, 2021.</span><a href="../software/ddss/index.html" target="_blank" rel="noopener">Abrir en otra pestaña</a></div>
+  <div class="demo emb wide"><iframe data-src="../software/ddss/index.html" data-keep="1" allow="autoplay; midi" title="Instrumento y acompañante del artículo. Rojas y Cádiz, Computer Music Journal, 2021."></iframe></div>
+</section>
+
+<!-- BLOQUE 4 : IA -->
+<section class="s tint b4" id="ia" data-b="4">
+  <span class="tm">Bloque 6 · 18 min</span>
+  <p class="k">Computación, música, cognición</p>
+  <h1>Inteligencia artificial y creatividad</h1>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">Lógica difusa · desde 2004</p>
+  <div class="g half">
+    <div class="txt">
+      <h2>Lógica difusa</h2>
+      <p class="sub">Composición, procesamiento y control sonoro. Tesis doctoral, Northwestern University, 2006.</p>
+      <ul>
+        <li><b>Idea</b>Traducir descriptores imprecisos como «brillante», «denso» o «suave» en magnitudes controlables. Un sonido puede pertenecer en parte a varias categorías a la vez.</li>
+        <li><b>Herramienta</b>Fuzzy Logic Control Toolkit para Max/MSP y Pd: 2006, con G. S. Kendall; 2018, con M. C. González Inostroza.</li>
+        <li><b>Aplicaciones</b>Ecualización difusa de géneros musicales (2015). Una IA gestual para instrumentos multitáctiles, basada en los descriptores de movimiento de Laban (2024). Creating Music With Fuzzy Logic, Frontiers in Artificial Intelligence (2020).</li>
+      </ul>
+      <div class="links"><a href="https://flctk.github.io/" target="_blank" rel="noopener">Fuzzy Logic Control Tool Kit</a></div>
+    </div>
+    <div>
+      <p class="k" style="margin-top:6px">Conjuntos difusos</p>
+      <svg class="fz big" viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg" font-family="Trebuchet MS,sans-serif">
+<line x1="30" y1="118" x2="540" y2="118" stroke="#555" stroke-width="1.5"/>
+<path d="M30 30 L150 30 L270 118" fill="rgba(29,78,111,.12)" stroke="#1d4e6f" stroke-width="2.5"/>
+<path d="M150 118 L285 30 L420 118" fill="rgba(138,83,32,.12)" stroke="#8a5320" stroke-width="2.5"/>
+<path d="M300 118 L420 30 L540 30" fill="rgba(154,43,37,.12)" stroke="#9a2b25" stroke-width="2.5"/>
+<text x="80" y="22" font-size="16" fill="#1d4e6f" font-weight="700" text-anchor="middle">«opaco»</text>
+<text x="285" y="22" font-size="16" fill="#8a5320" font-weight="700" text-anchor="middle">«medio»</text>
+<text x="485" y="22" font-size="16" fill="#9a2b25" font-weight="700" text-anchor="middle">«brillante»</text>
+<line x1="372" y1="30" x2="372" y2="118" stroke="#111" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="372" cy="65.2" r="5" fill="#9a2b25"/><circle cx="372" cy="86.7" r="5" fill="#8a5320"/>
+<text x="382" y="62" font-size="14" fill="#9a2b25">0,6</text><text x="382" y="98" font-size="14" fill="#8a5320">0,36</text>
+<text x="372" y="140" font-size="14" fill="#111" text-anchor="middle">un sonido</text>
+<text x="30" y="140" font-size="13" fill="#666">menos brillo</text><text x="540" y="140" font-size="13" fill="#666" text-anchor="end">más brillo</text>
+</svg>
+      <p class="sub" style="margin-top:10px;font-size:15px;line-height:1.45">En la lógica clásica un sonido es brillante o no lo es. En la lógica difusa puede ser 0,6 «brillante» y 0,36 «medio» a la vez, y con esos grados se controla la síntesis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">Incerta · 2020 · una composición difusa</p>
+  <div class="g">
+    <div>
+      <div class="yt" data-thumb="yt" data-id="iZ6RBUf4CBc"><span class="pl"></span><span class="cap">Incerta</span></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:center;margin-top:10px">
+        <img src="media/incerta-interfaz.jpg" alt="Interfaz de Incerta" style="width:100%;display:block;border:1px solid #ddd">
+        <p class="sub" style="margin:0;font-size:14px;line-height:1.45">La interfaz de la obra en Max/MSP: abajo, las seis curvas; a la derecha, los ángulos que las desplazan. Incerta, en latín: vago, incierto. La lógica difusa maneja datos inciertos con conceptos vagos.</p>
+      </div>
+    </div>
+    <div class="txt">
+      <h2>Incerta</h2>
+      <p class="sub">Música acusmática para ocho canales, 8 minutos. Hecha en Max/MSP con el Fuzzy Logic Control Toolkit.</p>
+      <ul>
+        <li><b>Idea</b>Veintiún pistas de audio se presentan en el tiempo y en el espacio según un motor de inferencia difusa.</li>
+        <li><b>Material</b>Tres grupos según su contenido de altura: grave, medio y agudo.</li>
+        <li><b>Control</b>Seis curvas gaussianas: tres eligen qué pistas suenan y tres las ubican en el círculo de ocho parlantes. Siete entradas, ocho salidas y una tabla de reglas difusas.</li>
+      </ul>
+      <div class="links" style="margin-top:8px"><a href="../works/incerta.html">Ficha de la obra</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">Investigación · TEDxPUCdeChile 2024</p>
+  <div class="g half">
+    <div>
+      <div class="yt" data-id="hzD3RtPBaNA" style="background-image:url(../assets/home/researcher.jpg)"><span class="pl"></span><span class="cap">TEDxPUCdeChile 2024</span></div>
+      <div class="links"><a href="https://creativai-uc.github.io/" target="_blank" rel="noopener">CreativAI Lab UC</a><a href="../publications/">Publicaciones</a></div>
+    </div>
+    <div class="txt">
+      <h2>¿Es la inteligencia artificial creativa?</h2>
+      <ul>
+        <li><b>Proyecto</b>Creatividad y musicalidad de modelos generativos de aprendizaje profundo para música. Fondecyt Regular, ANID.</li>
+        <li><b>Equipo</b>CreativAI Lab UC, co fundado en 2018 y codirigido con Denis Parra, de Ciencia de la Computación. Nació con un proyecto ArTeCiH de la Vicerrectoría de Investigación UC.</li>
+        <li><b>Pregunta</b>Cómo se evalúa si lo que produce un modelo es musical, y quién lo decide.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">CreativAI Lab UC · qué aprende una red sobre música</p>
+  <div class="g">
+    <div>
+      <div class="lv" id="tn" data-src="media/creativai/timbrenet_demo.mp4" data-t="TimbreNet"></div>
+      <div class="mv vsel" data-for="tn"><span>Video</span><button class="on" data-src="media/creativai/timbrenet_demo.mp4">TimbreNet: cómo aprende y cómo genera</button><button data-src="media/creativai/timbrenet2_demo.mp4">TimbreNet2: el mapa por dentro</button></div>
+    </div>
+    <div class="txt">
+      <h2>TimbreNet</h2>
+      <p class="sub">Una red que solo escuchó acordes de piano</p>
+      <ul>
+        <li><b>Datos</b>Tríadas tocadas y grabadas en piano: 43.200 ejemplos de 4 segundos. La red recibe solo audio, nada de teoría.</li>
+        <li><b>Hallazgo</b>Nadie le explicó música y aun así ordenó los acordes: por dinámica, por notas compartidas. Entrenada solo con tríadas, generó acordes de séptima.</li>
+        <li><b>Equipo</b>Agustín Macaya, Manuel Cartagena y Denis Parra (Ciencia de la Computación UC). Frontiers in Robotics and AI, 2021.</li>
+      </ul>
+      <div class="links"><a href="https://creativai-uc.github.io/" target="_blank" rel="noopener">CreativAI Lab UC</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">CreativAI Lab UC · IA y creación audiovisual</p>
+  <div class="g">
+    <div>
+      <div class="lv" id="av" data-src="media/creativai/estudio_video2.mp4" data-t="IA y creación audiovisual"></div>
+      <div class="mv vsel" data-for="av"><span>Video</span><button class="on" data-src="media/creativai/estudio_video2.mp4">Estudio 2 (44 s)</button><button data-src="media/creativai/estudio_video1.mp4">Estudio 1 (3 min)</button><button data-src="media/creativai/gan_bellasartes.mp4">Recorrido Bellas Artes</button></div>
+    </div>
+    <div class="txt">
+      <h2>Dos redes a la vez</h2>
+      <p class="sub">Una visual y una musical, exploradas al mismo tiempo</p>
+      <ul>
+        <li><b>Imagen</b>StyleGAN2 entrenada con retratos de la colección del Museo Nacional de Bellas Artes. Ninguno de estos cuadros existe.</li>
+        <li><b>Música</b>StyleGAN Pianorolls: fragmentos musicales generados como si fueran imágenes.</li>
+        <li><b>Método</b>Los espacios latentes de ambas redes se recorren sincronizados. Solo el orden temporal de los fragmentos musicales fue decisión humana.</li>
+        <li><b>Estudio</b>44 personas evaluaron los videos: la mayoría encontró creativos ambos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">Fountain: Form One · Auckland, 12 de noviembre de 2024</p>
+  <div class="g half">
+    <div>
+      <img class="ph" src="media/creativai/estreno_auckland.jpg" alt="Fountain: Form One" style="aspect-ratio:16/7">
+      <iframe class="sc" loading="lazy" data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fdavidchisholm%2Ffountainai-generated-forms-for-orchestra-form-1&color=%231d4e6f&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false"></iframe>
+      <p class="sub" style="margin:10px 0 4px;font-size:14px">El audio generado por la máquina:</p>
+      <div class="la" data-src="media/creativai/fountain1_musicgen.mp3" data-t="MusicGen" style="margin-top:0"></div>
+    </div>
+    <div class="txt">
+      <h2>¿Quién compuso esto?</h2>
+      <p class="sub">Una obra para orquesta creada entre personas y una máquina. Auckland Philharmonia.</p>
+      <ul>
+        <li><b>David Chisholm, compositor</b>Escribió la obra de la que todo partió y, al final, escribió de oído la partitura orquestal completa.</li>
+        <li><b>MusicGen, red neuronal</b>Generó todo el material sonoro y su forma, guiada por la grabación de Chisholm.</li>
+        <li><b>Rodrigo Cádiz, intermediario</b>Escribió las instrucciones, escuchó cientos de salidas, eligió cuatro y las unió.</li>
+      </ul>
+      <div class="links"><a href="https://rodrigocadiz.com/talks/Creatividad-IA/" target="_blank" rel="noopener">Charla completa: ¿Puede la IA ser creativa?</a></div>
+    </div>
+  </div>
+  <div class="chain">
+    <div class="hu"><b>Una obra orquestal</b><span>David Chisholm, 2022</span></div><i></i>
+    <div class="ma"><b>MusicGen</b><span>escucha la grabación y genera audio nuevo</span></div><i></i>
+    <div class="hu"><b>Selección</b><span>cuatro fragmentos elegidos y unidos</span></div><i></i>
+    <div class="hu"><b>Transcripción</b><span>de oído, del audio a la partitura</span></div><i></i>
+    <div class="hu"><b>Estreno</b><span>orquesta sinfónica, 2024</span></div>
+  </div>
+  <p class="sub" style="margin:8px 0 0;font-size:13.5px"><span style="color:#9a2b25;font-weight:700">Rojo: persona.</span> <span style="color:#1d4e6f;font-weight:700">Azul: máquina.</span></p>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">La IA dentro de la obra</p>
+  <div class="g">
+    <div class="yt" data-id="nGpZDjgRGVE" style="background-image:url(../assets/stage/2017-contraccion-i.jpg)"><span class="pl"></span><span class="cap">Contracción I</span></div>
+    <div class="txt">
+      <h2>Un modelo como intérprete</h2>
+      <ul>
+        <li><b>Contracción I</b>Cuarteto de cuerdas y electrónica en vivo. La electrónica es una improvisación de IA con Somax, de IRCAM. <a href="../works/contraccion-i.html">Ficha</a></li>
+        <li><b>Tessellae</b>Un modelo generativo de audio (RAVE, IRCAM) entrenado con el sonido del propio instrumento. <a href="../works/tessellae.html">Ficha</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUE 5 : objetos -->
+<section class="s tint b5" id="objetos" data-b="5">
+  <span class="tm">Bloque 7 · 14 min</span>
+  <p class="k">Diseño, electrónica, interpretación</p>
+  <h1>Objetos que suenan</h1>
+</section>
+
+<section class="s b5" data-b="5">
+  <p class="k">Arcontinuo · desde 2008</p>
+  <div class="g">
+    <div>
+      <div class="lv" id="arc" data-src="media/arcontinuo-2.mp4" data-t="Arcontinuo"></div>
+      <div class="mv vsel" data-for="arc"><span>Video</span><button class="on" data-src="media/arcontinuo-2.mp4">Demostración</button><button data-src="media/arcontinuo-1.mp4">Proceso de diseño</button></div>
+    </div>
+    <div class="txt">
+      <h2>Arcontinuo</h2>
+      <p class="sub">Una superficie curva, elástica, continua y programable</p>
+      <ul>
+        <li><b>Qué es</b>Un instrumento musical electrónico diseñado y construido íntegramente en Chile.</li>
+        <li><b>Diseño</b>Desde las etapas iniciales del diseño de interacción hasta el instrumento que se toca en concierto.</li>
+        <li><b>Equipo</b>Co creado desde 2008 con otros dos académicos y un grupo de alumnos de la UC: música, ingeniería y diseño en la misma mesa.</li>
+      </ul>
+      <div class="links"><a href="https://arcontinuo.com" target="_blank" rel="noopener">arcontinuo.com</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b5" data-b="5">
+  <p class="k">Arcontinuo · TEDxPUCdeChile 2015</p>
+  <div class="g">
+    <div class="yt" data-id="R7_xgEV_AVI" style="background-image:url(../assets/section/arcontinuo-tocando.jpg)"><span class="pl"></span><span class="cap">TEDxPUCdeChile 2015</span></div>
+    <div class="txt">
+      <h2 style="font-size:clamp(26px,3.2vw,46px)">El Arcontinuo en TEDx</h2>
+      <p class="sub">Música, ingeniería, diseño e innovación</p>
+      <ul>
+        <li><b>Charla</b>Arcontinuo: música, ingeniería, diseño e innovación. TEDxPUCdeChile, Desafiando límites, 2015.</li>
+        <li><b>Reconocimiento</b>Finalista del premio nacional de innovación Avonni en 2017.</li>
+      </ul>
+      <div class="links"><a href="https://www.youtube.com/watch?v=OXqGIuMwp7w" target="_blank" rel="noopener">Charla en CCRMA, Stanford</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b5" data-b="5">
+  <p class="k">Moduladores en anillo analógicos · 2024, 2025</p>
+  <div class="g half">
+    <div>
+      <div class="lv" data-loop="1" data-src="media/modulador-anillo-render.mp4" data-t="Modulador en anillo, render"></div>
+      <div class="txt"><p class="sub" style="margin-top:12px"><strong>El dispositivo.</strong> Modulación en anillo construida desde una perspectiva histórica: de bajo costo, portable y reproducible, con procesamiento analógico y control digital. ICMC 2024 y Forum IRCAM 2025. <a href="https://github.com/rodrigocadiz/analog_ring_mod" target="_blank" rel="noopener">Repositorio</a></p></div>
+    </div>
+    <div>
+      <div class="yt" data-id="cAZUSBUbWbM" style="background-image:url(../assets/stage/2025-chiral.jpg)"><span class="pl"></span><span class="cap">Chiral · 2025</span></div>
+      <div class="txt"><p class="sub" style="margin-top:12px"><strong>La obra.</strong> Chiral, para dos pianos y moduladores en anillo: el dispositivo permitió componerla. <a href="../works/chiral.html">Ficha</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b5" data-b="5">
+  <p class="k">COMDASUAR · José Vicente Asuar, c. 1975</p>
+  <div class="g">
+    <div class="yt" data-thumb="yt" data-id="z0EFvO8kdaE"><span class="pl"></span><span class="cap">Asuar presenta el COMDASUAR · Temas, Canal 13</span></div>
+    <div class="txt">
+      <h2>Un computador musical hecho en Chile</h2>
+      <p class="sub">Por menos de US$1.000 y sin apoyo institucional</p>
+      <ul>
+        <li><b>Asuar</b>José Vicente Asuar (1933 a 2017), compositor e ingeniero. Buscó que el computador no imitara instrumentos, sino que participara en la creación musical.</li>
+        <li><b>La máquina</b>Un cerebro digital, el microprocesador Intel 8080, y un cuerpo analógico de osciladores, filtros y amplificadores.</li>
+        <li><b>Dos interfaces</b>Un panel para tocar y un teclado para escribir códigos.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s b5" data-b="5">
+  <p class="k">COMDASUAR · del archivo a la escucha</p>
+  <div class="g half">
+    <div>
+      <div class="lv" data-src="media/comdasuar.mp4" data-t="COMDASUAR, interior" style="background-image:url(../assets/section/comdasuar.jpg)"></div>
+      <div class="txt"><p class="sub" style="margin-top:12px">El COMDASUAR por dentro: tarjetas hechas a mano por Asuar junto a placas comerciales, transformadores y un cableado muy denso. Gran parte no está documentada.</p></div>
+    </div>
+    <div class="txt">
+      <h2>El archivo estaba en una bodega familiar</h2>
+      <ul>
+        <li><b>Calera de Tango, octubre de 2024</b>La familia Asuar abrió la máquina y los cuadernos manuscritos, desconocidos hasta entonces para la investigación.</li>
+        <li><b>El legado está en el software</b>El hardware se armó con piezas comerciales y recicladas. Lo original son los programas que Asuar escribió a mano en lenguaje de máquina.</li>
+        <li><b>Componer es programar</b>El canon, la retrogradación o la interpolación son funciones del instrumento. El código de Asuar contiene decisiones musicales.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s b5" data-b="5">
+  <p class="k">COMDASUAR Replica · Avanza UC</p>
+  <div class="g">
+    <div>
+      <div class="lv" data-src="media/comdasuar-software.mp4" data-t="Software de la réplica"></div>
+      <p class="sub" style="margin:8px 0 0;font-size:14px;line-height:1.4">El software de la réplica, en desarrollo: se compone en un piano roll de seis voces y la partitura pasa a la memoria del 8080, de 1.792 bytes.</p>
+    </div>
+    <div class="txt">
+      <h2 style="font-size:clamp(26px,3.1vw,44px)">Reactivar: volver a hacerlo sonar</h2>
+      <ul>
+        <li><b>1. Digitalizar</b>Los cuatro cuadernos de Asuar, escaneados y transcritos.</li>
+        <li><b>2. Reconstruir</b>El programa original de Asuar corre sin cambios en una réplica del computador, y sus osciladores ya suenan.</li>
+        <li><b>3. Componer</b>Obras nuevas y un concierto con la réplica.</li>
+        <li><b>Equipo</b>Rodrigo F. Cádiz, investigador responsable; Miguel Farías, co ejecutor; Michel Rozas y Pablo Uribe, ingeniería; Tomás Koljatic; Juan Parra Cancino, Orpheus Instituut; Federico Schumacher, Universidad de Chile. Con el acceso que dio la familia Asuar.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/ArticunoFruna/comdasuar" target="_blank" rel="noopener">Repositorio</a><a href="https://rodrigocadiz.com/talks/SCHM2026/" target="_blank" rel="noopener">Charla: Entre el archivo y la escucha</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b5" data-b="5">
+  <p class="k">Orquestas nuevas</p>
+  <div class="g half">
+    <div>
+      <div class="yt" data-id="PDLXfpWa8cE" style="background-image:url(../assets/stage/2018-stridit.jpg)"><span class="pl"></span><span class="cap">Stridit · Orquesta de Laptops</span></div>
+      <div class="txt"><p class="sub" style="margin-top:12px">Stridit (2018). Orquesta de Laptops UC: cada intérprete con su computador y su propio parlante. <a href="../works/stridit.html">Ficha</a> · <a href="https://orquestalaptopsuc.github.io/" target="_blank" rel="noopener">Orquesta de Laptops UC</a></p></div>
+    </div>
+    <div>
+      <div class="yt" data-id="VvmVU6ahTD0" style="background-image:url(../assets/stage/2012-ritmos-circadianos.jpg)"><span class="pl"></span><span class="cap">Ritmos Circadianos · Orquesta de robots</span></div>
+      <div class="txt"><p class="sub" style="margin-top:12px">Ritmos Circadianos (2012). El reloj biológico, tocado por la orquesta de robots de la Fundación Logos, Gante. <a href="../works/ritmos-circadianos.html">Ficha</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUE 6 : espacio -->
+<section class="s tint b6" id="espacio" data-b="6">
+  <span class="tm">Bloque 8 · 12 min</span>
+  <p class="k">Artes visuales, arquitectura, acústica</p>
+  <h1>Espacio y materia</h1>
+</section>
+
+<section class="s b6" data-b="6">
+  <p class="k">Signals Beneath · desde 2022</p>
+  <div class="g">
+    <div class="lv" data-src="media/signals-beneath-1.mp4" data-t="Signals Beneath, video 1" style="background-image:url(../assets/stage/2022-signals-beneath.jpg)"></div>
+    <div class="txt">
+      <h2>Signals Beneath</h2>
+      <p class="sub">Instalación escultórico sonora multicanal. Con los artistas Pedram Baldari y Nooshin Hakim Javadi.</p>
+      <ul>
+        <li><b>Materia</b>Cuarenta bolsas de suero suspendidas, con tierra recogida a lo largo de Chile, desde territorios remotos hasta sitios industriales y extractivos.</li>
+        <li><b>Dato</b>Cada bolsa lleva grabados sus propios datos de laboratorio.</li>
+      </ul>
+      <div class="links"><a href="../works/signals-beneath.html">Ficha de la obra</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b6" data-b="6">
+  <p class="k">Signals Beneath · cómo funciona</p>
+  <div class="g">
+    <div class="lv" data-src="media/signals-beneath-2.mp4" data-t="Signals Beneath, video 2" style="background-image:url(../assets/stage/2022-signals-beneath.jpg)"></div>
+    <div class="txt">
+      <h2>La tierra como paciente</h2>
+      <ul>
+        <li><b>Sonido</b>Micrófonos de contacto y sonificación de datos dan a cada bolsa una voz propia. El tacto y la presencia del público activan un campo multicanal.</li>
+        <li><b>Imagen</b>Al centro, un monitor de signos vitales convierte las señales en formas de onda.</li>
+        <li><b>Equipo</b>Dos artistas visuales y un compositor, con autoría compartida. Escultura, ciencia de suelos y sonificación en una misma obra.</li>
+        <li><b>Antecedente</b>Diatomic Variations, 2024, Weisman Art Museum.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s b6" data-b="6">
+  <p class="k">Audio espacial</p>
+  <div class="g half">
+    <div>
+      <img class="fig" src="media/sweet.jpg" alt="SWEET, figura 1 del artículo">
+      <p class="sub" style="margin:8px 0 0;font-size:13.5px;line-height:1.4">Un anillo de parlantes reproduce una onda dada. Columnas: SWEET y tres métodos de referencia (NFC HOA, WFS y PMM L2). Filas: la onda reproducida, la diferencia de fase entre los oídos, la localización percibida y la coloración. Izquierdo Lehmann, Cádiz y Sing Long, IEEE/ACM TASLP, 2023, figura 1. © IEEE.</p>
+    </div>
+    <div class="txt">
+      <h2>SWEET</h2>
+      <p class="sub">Audio espacial con parlantes, para toda la sala</p>
+      <ul>
+        <li><b>Problema</b>El sweet spot: la zona de la sala, normalmente pequeña, donde la espacialización se percibe bien.</li>
+        <li><b>Método</b>Espacialización con parlantes distribuidos que mejora la percepción en salas amplias, guiada por modelos de percepción auditiva en vez de métricas físicas.</li>
+        <li><b>Equipo</b>Pedro Izquierdo, ingeniero matemático y magíster en Ciencias de la Ingeniería UC, y Carlos Sing Long, del Instituto de Ingeniería Matemática y Computacional UC.</li>
+        <li><b>Usos</b>Conciertos, música electroacústica, sonido espacializado en reuniones en línea, zonas de sonido focalizado.</li>
+        <li><b>Resultados</b>IEEE/ACM Transactions on Audio, Speech, and Language Processing, 2023. AES AVAR 2022.</li>
+      </ul>
+      <div class="links"><a href="https://www.uc.cl/noticias/academicos-uc-desarrollan-nuevo-metodo-para-enriquecer-la-percepcion-del-audio-espacial/" target="_blank" rel="noopener">Noticia UC</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b6" data-b="6">
+  <p class="k">Sonido y arquitectura</p>
+  <h2>Componer y medir el espacio</h2>
+  <div class="cards three">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18"/><circle cx="32" cy="8" r="4"/><circle cx="55" cy="25" r="4"/><circle cx="46" cy="52" r="4"/><circle cx="18" cy="52" r="4"/><circle cx="9" cy="25" r="4"/></svg><b>Trama (2026)</b><span>Música computacional multicanal en ambisónica de tercer orden. El espacio es parte de la composición. <a href="../works/trama.html">Ficha</a></span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 56 Q10 12 54 10"/><path d="M22 56 Q24 26 54 22"/><path d="M34 56 Q36 40 54 36"/></svg><b>Acústica de salas con muros curvos</b><span>Investigación doctoral en curso: predicción del comportamiento acústico de geometrías curvas con aprendizaje de máquina.</span></div>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="30" r="12"/><circle cx="46" cy="30" r="12"/><circle cx="18" cy="30" r="2.5"/><circle cx="46" cy="30" r="2.5"/><path d="M18 42 H46 M8 54 H56"/></svg><b>Audio inmersivo</b><span>Archivo, difusión y reactivación de la música electroacústica chilena en formatos espaciales.</span></div>
+  </div>
+</section>
+
+<!-- BLOQUE 7 : patrimonio -->
+<section class="s tint b7" id="patrimonio" data-b="7">
+  <span class="tm">Bloque 9 · 8 min</span>
+  <p class="k">Música, ciencias sociales, políticas públicas</p>
+  <div class="g half" style="align-items:center">
+    <div>
+      <h1>Patrimonio vivo</h1>
+      <p class="sub" style="margin-top:22px;max-width:60ch">Núcleo Milenio en Prácticas Actuales de la Música Clásica (Animupa).</p>
+    </div>
+    <img src="media/animupa-logo-blanco.svg" alt="Animupa" style="width:min(100%,520px);justify-self:end">
+  </div>
+</section>
+
+<section class="s b7" data-b="7">
+  <img src="media/animupa-logo.svg" alt="Animupa" style="position:absolute;right:clamp(22px,5vw,80px);top:64px;height:74px">
+  <p class="k">Animupa · el libro</p>
+  <div class="g half">
+    <div class="txt">
+      <h2>Música clásica en Chile hoy</h2>
+      <p class="sub">Un libro breve, colectivo y abierto. Santiago: Feyser, 2025.</p>
+      <ul>
+        <li><b>Equipo</b>Diez autoras y autores de distintas disciplinas, trabajando juntos desde 2022: Karmy, Fugellie, Izquierdo, Cádiz, Silva Ponce, Rivera, Soto, Eisner, Ananías y Bravo.</li>
+        <li><b>Forma</b>Veinte capítulos breves, cada uno con recomendaciones de política pública. Gratis en papel y en digital.</li>
+        <li><b>Método</b>Datos y comunidades: 28.040 postulaciones al Fondo de la Música, 3.258 obras en 1.057 conciertos de 7 orquestas, encuestas, grupos focales y conversatorios.</li>
+      </ul>
+      <div class="links"><a href="https://animupa.cl/" target="_blank" rel="noopener">animupa.cl</a><a href="https://animupa.github.io/" target="_blank" rel="noopener">Base de datos</a></div>
+    </div>
+    <div class="cards one">
+      <div><b>22 compositores</b><i class="pbar"><i style="width:50%"></i></i><span>del canon europeo concentran la mitad de lo que tocan las orquestas profesionales (2010 a 2024).</span></div>
+      <div><b>67,6%</b><i class="pbar"><i style="width:67.6%"></i></i><span>de las obras chilenas del siglo XXI se tocó una sola vez. Se estrena mucho y se repite muy poco.</span></div>
+      <div><b>1,7%</b><i class="pbar"><i style="width:1.7%"></i></i><span>de las obras programadas son de compositoras.</span></div>
+      <div><b>1 de cada 5</b><i class="pbar"><i style="width:20.7%"></i></i><span>proyectos gana en el Fondo de la Música. Se financian productos, no procesos.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b7" data-b="7">
+  <img src="media/animupa-logo.svg" alt="Animupa" style="position:absolute;right:clamp(22px,5vw,80px);top:64px;height:74px">
+  <p class="k">Animupa · Puente 2026, Encuentro Nacional de Música Clásica</p>
+  <h2>Lo que dijeron las mesas</h2>
+  <div class="flow f4">
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="14" r="7"/><path d="M19 45 Q19 25 32 25 Q45 25 45 45"/><circle cx="13" cy="27" r="6"/><path d="M1 56 Q1 37 13 37 Q25 37 25 56"/><circle cx="51" cy="27" r="6"/><path d="M39 56 Q39 37 51 37 Q63 37 63 56"/></svg><b>9 mesas</b><span>Cerca de 130 participaciones: intérpretes, compositores, gestores, comunicadores, docentes y estudiantes.</span></div>
+    <i></i>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="52"/><path d="M18 18 H46 M18 28 H46 M18 38 H46 M18 48 H36"/></svg><b>124 mil palabras</b><span>Todas las mesas grabadas y transcritas.</span></div>
+    <i></i>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="10" cy="16" r="5"/><circle cx="10" cy="48" r="5"/><circle cx="32" cy="10" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="54" cy="32" r="5"/><path d="M15 16 L27 11 M15 17 L27 30 M15 47 L27 34 M15 49 L27 54 M37 11 L49 30 M37 32 H49 M37 53 L49 34"/></svg><b>Análisis</b><span>Con apoyo de modelos de lenguaje, a partir de las transcripciones.</span></div>
+    <i></i>
+    <div><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16 C24 10 12 10 6 13 V50 C12 47 24 47 32 53 C40 47 52 47 58 50 V13 C52 10 40 10 32 16 Z"/><path d="M32 16 V53"/></svg><b>Informe</b><span>Rodrigo F. Cádiz e Ignacio Rivera.</span></div>
+  </div>
+  <p class="k" style="margin-top:22px">Tres tensiones</p>
+  <div class="cards three">
+    <div><b>Sacrificio personal o estructura sostenible</b><span>Que lo vital y creativo pueda financiarse sin que implique un sacrificio.</span></div>
+    <div><b>Producto o proceso</b><span>Se persigue el producto sin pensar en el proceso.</span></div>
+    <div><b>Lo individual o lo colectivo</b><span>Dejar de actuar en base a supuestos y usar datos reales.</span></div>
+  </div>
+  <div class="links"><a href="https://rodrigocadiz.com/talks/Puente2026/Puente2026_Cierre_Hallazgos_Mesas.html" target="_blank" rel="noopener">Presentación: Lo que dijeron las mesas</a><a href="https://rodrigocadiz.com/talks/Puente2026/Informe_Puente.html" target="_blank" rel="noopener">Informe</a></div>
+</section>
+
+<section class="s b7" data-b="7">
+  <p class="k">Análisis de música electroacústica chilena</p>
+  <div class="g half">
+    <div class="txt">
+      <h2>Analizar para conservar</h2>
+      <ul>
+        <li><b>Análisis públicos</b>Análisis de obras electroacústicas chilenas disponibles en musicaelectroacustica.cl, con financiamiento del Fondo de Fomento de la Música Nacional, la Dirección de Artes y Cultura UC y ANID.</li>
+        <li><b>Obras de memoria</b>Cinco obras electroacústicas chilenas leídas como memoria de cinco momentos políticos. Con Daniela Fugellie y Federico Eisner. Organised Sound, 2026.</li>
+        <li><b>Problema</b>Un patrimonio grabado en soportes que se degradan: sin archivo nacional, con pocas salas multicanal y casi ausente de la formación.</li>
+      </ul>
+      <div class="links"><a href="https://musicaelectroacustica.cl" target="_blank" rel="noopener">musicaelectroacustica.cl</a></div>
+    </div>
+    <div>
+      <p class="k">Cinco obras, cinco momentos políticos</p>
+      <div class="vt">
+        <div><b>1974</b><span><strong>Ahora</strong>, Iván Pequeño. Golpe de Estado de 1973.</span></div>
+        <div><b>1989</b><span><strong>La vida es más corta que un día de invierno</strong>, Leni Alexander. Golpe de 1973 y persecución nazi.</span></div>
+        <div><b>2011</b><span><strong>La danza de la protesta</strong>, Federico Schumacher. Movimiento estudiantil de 2011.</span></div>
+        <div><b>2021</b><span><strong>Aquí (a Iván Pequeño)</strong>, José Miguel Candela. Proceso constituyente.</span></div>
+        <div><b>2023</b><span><strong>Vox Populi</strong>, Rodrigo F. Cádiz. Estallido social de 2019.</span></div>
+      </div>
+      <p class="sub" style="margin-top:12px;font-size:15px">Las obras escriben la historia con sonidos, y esa historia se reescribe cada vez que alguien escucha.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOQUE 8 : lecciones -->
+<section class="s dark b8" id="lecciones" data-b="8">
+  <span class="tm">Bloque 10 · 6 min</span>
+  <p class="k">Trabajar entre disciplinas</p>
+  <h2>Cinco lecciones</h2>
+  <ol class="les">
+    <li>La interdisciplina ocurre entre personas y también dentro de una: formarse en más de una disciplina permite trabajar solo y, sobre todo, traducir dentro de un equipo.</li>
+    <li>El prototipo es el idioma común. Médicos, ingenieros, músicos y diseñadores se entienden frente a algo que suena.</li>
+    <li>Las herramientas viajan: lo que sirve en un estudio de música sirve en un hospital, y al revés.</li>
+    <li>Cada disciplina y cada institución mide el éxito de otra forma: una obra, un artículo, una patente, un paciente.</li>
+    <li>Trabajar en equipo exige compartir la autoría, algo que las artes todavía están aprendiendo.</li>
+  </ol>
+</section>
+
+<!-- cierre -->
+<section class="s b0" data-b="0">
+  <span class="tm">Preguntas · 20 min</span>
+  <p class="k">Rodrigo F. Cádiz</p>
+  <h1>rodrigocadiz.com</h1>
+  <div class="links" style="margin-top:26px">
+    <a href="../research/">Investigación</a>
+    <a href="../innovation.html">Innovación</a>
+    <a href="../music/">Catálogo de obras</a>
+    <a href="../teaching.html">Docencia</a>
+    <a href="../sitemap.html">Mapa del sitio</a>
+    <a href="../contact/">Contacto</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('section.s')), cur=0;
+  var bar=[].slice.call(document.querySelectorAll('#bar a[data-b]'));
+  var prog=document.getElementById('prog'), cnt=document.getElementById('cnt');
+  function go(i){ i=Math.max(0,Math.min(S.length-1,i)); S[i].scrollIntoView({behavior:'smooth'}); }
+  function stop(sec){
+    [].forEach.call(sec.querySelectorAll('.yt.live'),function(y){ clearYt(y); });
+    [].forEach.call(sec.querySelectorAll('video,audio'),function(v){ v.pause(); });
+    [].forEach.call(sec.querySelectorAll('iframe[data-keep]'),function(f){ var u=f.getAttribute('src'); if(u && u!=='about:blank'){ f.dataset.src=u; f.src='about:blank'; } });
+  }
+  function clearYt(y){ y.classList.remove('live'); [].forEach.call(y.querySelectorAll('iframe,video'),function(f){ y.removeChild(f); }); }
+  /* modo sin conexión: si existe talks/media/yt/<ID>.mp4 se usa ese archivo en vez de YouTube */
+  function probeLocal(y){
+    var id=y.dataset.id, t=document.createElement('video');
+    y.classList.remove('haslocal'); y.dataset.local='';
+    if(!y.querySelector('.loc')){ var b=document.createElement('span'); b.className='loc'; b.textContent='Local'; y.appendChild(b); }
+    t.preload='metadata';
+    t.addEventListener('loadedmetadata',function(){ if(y.dataset.id===id){ y.dataset.local=id; y.classList.add('haslocal'); } });
+    t.src='media/yt/'+id+'.mp4';
+  }
+  function mark(i){
+    if(i!==cur) stop(S[cur]);
+    cur=i; var b=S[i].dataset.b;
+    bar.forEach(function(a){ a.classList.toggle('on',a.dataset.b===b); });
+    prog.style.width=((i+1)/S.length*100)+'%';
+    cnt.textContent=(i+1)+' / '+S.length;
+    [].forEach.call(S[i].querySelectorAll('iframe[data-src]'),function(f){ f.src=f.dataset.src; f.removeAttribute('data-src'); });
+  }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) mark(S.indexOf(e.target)); }); },{threshold:.55});
+  S.forEach(function(s){ io.observe(s); }); mark(0);
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){ e.preventDefault(); go(cur+1); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); go(cur-1); }
+    else if(k==='Home'){ e.preventDefault(); go(0); }
+    else if(k==='End'){ e.preventDefault(); go(S.length-1); }
+    else if(k==='f'||k==='F'){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }
+  });
+  /* YouTube: se carga solo al hacer clic; abierto como archivo local se abre en otra pestaña */
+  [].forEach.call(document.querySelectorAll('.yt'),function(y){
+    y.addEventListener('click',function(){
+      if(y.classList.contains('live')) return;
+      var id=y.dataset.id, list=y.dataset.list;
+      if(id && y.dataset.local===id){
+        var v=document.createElement('video'); v.controls=true; v.autoplay=true; v.playsInline=true; v.src='media/yt/'+id+'.mp4';
+        if(y.dataset.start) v.addEventListener('loadedmetadata',function(){ v.currentTime=+y.dataset.start; });
+        y.appendChild(v); y.classList.add('live'); return;
+      }
+      if(location.protocol==='file:'){ window.open(list?'https://www.youtube.com/playlist?list='+list:'https://www.youtube.com/watch?v='+id+(y.dataset.start?'&t='+y.dataset.start:''),'_blank'); return; }
+      var f=document.createElement('iframe');
+      f.src=list?'https://www.youtube-nocookie.com/embed/videoseries?list='+list+'&autoplay=1&rel=0':'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'+(y.dataset.start?'&start='+y.dataset.start:'');
+      f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+      y.appendChild(f); y.classList.add('live');
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.yt[data-id]'),probeLocal);
+  /* miniatura del propio video como imagen del reproductor */
+  function thumb(y){
+    var id=y.dataset.id, im=new Image();
+    im.onload=function(){ if(y.dataset.id!==id) return;
+      if(im.naturalWidth>200) y.style.backgroundImage='url('+im.src+')';
+      else y.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/mqdefault.jpg)'; };
+    im.onerror=function(){ if(y.dataset.id===id) y.style.backgroundImage='url(https://i.ytimg.com/vi/'+id+'/mqdefault.jpg)'; };
+    im.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';
+  }
+  [].forEach.call(document.querySelectorAll('.yt[data-thumb]'),thumb);
+  /* selector de movimientos: cambia el video del reproductor asociado */
+  [].forEach.call(document.querySelectorAll('.mv[data-for]:not(.vsel)'),function(m){
+    var y=document.getElementById(m.dataset.for);
+    [].forEach.call(m.querySelectorAll('button'),function(bt){
+      bt.addEventListener('click',function(){
+        [].forEach.call(m.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===bt); });
+        clearYt(y);
+        y.dataset.id=bt.dataset.id; thumb(y); y.querySelector('.cap').textContent=(m.dataset.cap||'De Natura Organica')+' · '+bt.textContent;
+        probeLocal(y); setTimeout(function(){ y.click(); },350);
+      });
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.mv.vsel'),function(m){
+    var box=document.getElementById(m.dataset.for);
+    [].forEach.call(m.querySelectorAll('button'),function(bt){
+      bt.addEventListener('click',function(){
+        [].forEach.call(m.querySelectorAll('button'),function(x){ x.classList.toggle('on',x===bt); });
+        var v=box.querySelector('video'); if(v){ v.src=bt.dataset.src; v.play(); }
+      });
+    });
+  });
+  /* material local en talks/media: si el archivo existe se muestra; si no, queda el recuadro con el nombre esperado */
+  function missing(box,kind){
+    if(box.style.backgroundImage && box.style.backgroundImage!=='none' && kind==='Video'){ box.innerHTML='<span class="note">Video pendiente: talks/'+box.dataset.src+'</span>'; return; }
+    box.classList.add('missing'); box.style.backgroundImage='none';
+    box.innerHTML='<span class="w">'+kind+' pendiente</span><span class="t">'+box.dataset.t+'</span><code>'+(/^https?:/.test(box.dataset.src)?box.dataset.src.split('?')[0].split('/').pop():'talks/'+box.dataset.src)+'</code>';
+  }
+  [].forEach.call(document.querySelectorAll('.lv'),function(box){
+    var v=document.createElement('video'); v.controls=true; v.preload='metadata'; v.playsInline=true;
+    v.addEventListener('error',function(){ missing(box,'Video'); });
+    if(box.dataset.loop){ v.loop=true; v.muted=true; v.autoplay=true; }
+    v.src=box.dataset.src; box.appendChild(v);
+  });
+  [].forEach.call(document.querySelectorAll('.demo:not(.emb)'),function(box){
+    function fallback(){
+      var v=document.createElement('video'); v.controls=true; v.preload='metadata';
+      v.addEventListener('error',function(){ box.classList.add('missing'); box.innerHTML='<span class="w">Demo local no disponible</span><span class="t">'+box.dataset.t+'</span><code>abrir con ver-charla.command, o copiar talks/'+box.dataset.src+'</code>'; });
+      v.src=box.dataset.src; box.appendChild(v);
+    }
+    if(!window.fetch || location.protocol==='https:'){ fallback(); return; }
+    fetch(box.dataset.url,{mode:'no-cors'}).then(function(){
+      var f=document.createElement('iframe'); f.src=box.dataset.url; f.allow='autoplay'; box.appendChild(f);
+    }).catch(fallback);
+  });
+  [].forEach.call(document.querySelectorAll('.la'),function(box){
+    var a=document.createElement('audio'); a.controls=true; a.preload='metadata';
+    a.addEventListener('error',function(){ box.classList.add('missing'); box.innerHTML='Audio pendiente <code>talks/'+box.dataset.src+'</code>'; });
+    a.src=box.dataset.src; box.appendChild(a);
+  });
+  [].forEach.call(document.querySelectorAll('.li'),function(box){
+    var im=new Image(); im.alt=box.dataset.t;
+    im.onerror=function(){ missing(box,'Imagen'); };
+    im.src=box.dataset.src; box.appendChild(im);
+  });
+})();
+</script>
+<script>
+/* Shrouded Triangularities: el procedimiento, tal como está en la partitura de Opusmodus (Triangles.opmo)
+   y verificado contra la partitura final: 35 de 35 frases coinciden nota por nota. */
+(function(){
+  var cv=document.getElementById('pcv'); if(!cv) return;
+  var N=35, BASE=34 /* si bemol grave, MIDI 34 */, TEMPO=90;
+  var CELLS=[[0.5],[0.25,0.25,0.25,0.25,2,0.25,0.25,1,0.25,0.25],[0.5,2],[0.25,0.25,0.25,0.25,1,0.25,0.25,1,0.25,0.25],[0.25,0.25,0.5],[0.25,0.25,0.25,8,1,0.5,0.5,0.5],[0.5],[0.25,0.25,8,1,1,0.5],[1,0.5,0.5,0.5],[0.25,0.25,0.25,0.25,1,0.25,0.25],[0.25,0.25,1,0.25],[0.25,0.25,0.25,0.25,1,2,2],[2,0.5],[0.25,0.25,0.25,0.25,1,0.5],[2],[0.25,0.25,1,0.25,0.25],[2,0.25,0.25],[1,0.5,0.5,0.5],[2,1,1,0.5],[0.25,0.25,0.25,0.25,1,1,0.5],[2,1,0.5,0.5,0.5],[0.5,0.25,0.25,1,0.25,0.25,0.25,0.25,0.25,0.25],[2,0.25,0.25,1,0.25,0.25],[0.5,0.5,2,0.25,0.25,1,0.25,0.25],[0.5,2,0.5],[0.5,0.5,2,1,0.5,0.5,0.5],[0.5,1,2,2],[0.5,0.5,2,1,1,0.5,0.25,0.25,0.25,0.25],[0.5,1,0.25,0.25],[0.5,0.5,2,0.25,0.25],[0.5,1,1,1,0.5],[0.5,0.5,2,2,1],[0.5,1,1,0.5,0.5,0.5],[0.5,1,8,0.5],[0.5,1,0.25,0.25,1,0.25,0.25]];
+  var ORDER=[]; for(var i=1;i<18;i++){ ORDER.push(i); ORDER.push(36-i); } ORDER.push(18);
+  var T=[[1]]; for(var r=1;r<N;r++){ var p=T[r-1], q=[1]; for(var k=1;k<r;k++) q.push(p[k-1]+p[k]); q.push(1); T.push(q); }
+  var NAMES=['Si♭','Si','Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La'];
+  function pitches(n){ return T[n-1].map(function(v,i){ return BASE+(v%12)+12*Math.floor(4*i/n); }); }
+  function durs(n){ var c=CELLS[ORDER.indexOf(n)], out=[]; for(var i=0;i<n;i++) out.push(c[i%c.length]); return out; }
+  var HUE=function(v){ return v===0?'#d9d9d9':'hsl('+((v*30+200)%360)+',62%,'+(v%2?46:60)+'%)'; };
+  var step=1, row=8, playing=null, hi=-1, seq=-1, grown=N;
+  var TXT={1:['El triángulo de Pascal','35 filas. Cada número es la suma de los dos que tiene encima. La fila n tiene n números y es simétrica.'],
+           2:['Módulo 12','Cada número se reemplaza por su resto al dividirlo por 12. Quedan solo doce valores, de 0 a 11: uno por cada nota de la escala cromática.'],
+           3:['De números a notas','El valor 0 es el si bemol grave del clarinete bajo; cada unidad sube un semitono. La fila n se convierte en una frase de n notas.'],
+           4:['El registro oculta la simetría','Dentro de cada frase, las notas suben una octava por cada cuarto de fila. Como la fila es simétrica, las notas forman un palíndromo, pero el ascenso de registro lo esconde.'],
+           5:['El orden de las frases','La obra alterna la fila más corta con la más larga: 1, 35, 2, 34, 3, 33, hasta llegar a la 18. Un silencio separa cada frase. Cada fila tiene su propia célula rítmica, que se repite. En total: 35 frases y 630 notas.']};
+  function fit(c){ var d=window.devicePixelRatio||1, w=c.clientWidth, h=c.clientHeight; if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } var x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return [x,w,h]; }
+  function draw(){
+    var f=fit(cv), x=f[0], W=f[1], H=f[2]; x.clearRect(0,0,W,H);
+    var cw=W/N, ch=H/N, big=8;
+    for(var r=0;r<Math.min(N,grown);r++){
+      var n=r+1, y=r*ch, x0=(W-n*cw)/2, sel=(n===row && step>=3);
+      for(var k=0;k<n;k++){
+        var v=T[r][k], cx=x0+k*cw;
+        if(step===1){ x.fillStyle=r<big?'#fff':'#e4e4e4'; }
+        else { x.fillStyle=HUE(v%12); }
+        if(step>=3 && !sel) x.globalAlpha=.28;
+        if(r>=big||step>1){ x.fillRect(cx+1,y+1,cw-2,ch-2); }
+        x.globalAlpha=1;
+        if(sel && k===hi){ x.strokeStyle='#111'; x.lineWidth=2.5; x.strokeRect(cx+.5,y+.5,cw-1,ch-1); }
+        if(r<big && step<=2){ x.fillStyle=step===1?'#111':'#fff'; x.font='600 '+Math.min(ch*.82,cw*.8)+'px Trebuchet MS,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(step===1?v:(v%12),cx+cw/2,y+ch/2+1); }
+      }
+      if(sel){ x.strokeStyle='#111'; x.lineWidth=1.5; x.strokeRect(x0-2,y-1,n*cw+4,ch+2); }
+    }
+    plot();
+    document.getElementById('prow').textContent='Fila '+row+(step===5&&seq>=0?' · frase '+(seq+1)+' de 35':'');
+  }
+  function plot(){
+    var c=document.getElementById('pplot'), f=fit(c), x=f[0], W=f[1], H=f[2]; x.clearRect(0,0,W,H);
+    if(step<3){ x.fillStyle='#999'; x.font='13px Trebuchet MS,sans-serif'; x.textAlign='center'; x.fillText(step===1?'Clic en una fila del triángulo para elegirla':'Doce colores: uno por cada valor de 0 a 11',W/2,H/2); return; }
+    var P=pitches(row), n=P.length, lo=BASE-1, hiP=BASE+48, pad=26, w=(W-pad-8)/Math.max(n,8);
+    x.strokeStyle='#eee'; x.fillStyle='#999'; x.font='11px Trebuchet MS,sans-serif'; x.textAlign='left';
+    for(var o=0;o<=4;o++){ var yy=H-6-(12*o+1)/(hiP-lo)*(H-12); x.beginPath(); x.moveTo(pad,yy); x.lineTo(W,yy); x.stroke(); if(o<4) x.fillText('Si♭'+(o+1),2,yy+3); }
+    for(var i=0;i<n;i++){
+      var v=T[row-1][i]%12, m=step>=4?P[i]:BASE+v, y=H-6-(m-lo)/(hiP-lo)*(H-12), cx=pad+i*w;
+      x.fillStyle=HUE(v); x.fillRect(cx+1,y-4,Math.max(w-2,3),8);
+      if(i===hi){ x.strokeStyle='#111'; x.lineWidth=2; x.strokeRect(cx,y-5,Math.max(w,5),10); }
+      if(n<=14){ x.fillStyle='#333'; x.textAlign='center'; x.fillText(NAMES[v],cx+w/2,y-8); }
+    }
+  }
+  function setStep(n){ step=n; document.getElementById('pth').textContent=TXT[n][0]; document.getElementById('ptx').textContent=TXT[n][1];
+    [].forEach.call(document.querySelectorAll('#pst button'),function(b){ b.classList.toggle('on',+b.dataset.s===n); });
+    if(n===1){ grown=0; var t=setInterval(function(){ grown+=1; draw(); if(grown>=N) clearInterval(t); },45); }
+    draw(); }
+  var AC=null;
+  function tone(m,d){ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); var t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(), f=AC.createBiquadFilter();
+    o.type='square'; o.frequency.value=440*Math.pow(2,(m-69)/12); f.type='lowpass'; f.frequency.value=1400;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+.015); g.gain.setValueAtTime(.16,t+Math.max(.03,d-.04)); g.gain.linearRampToValueAtTime(0,t+d);
+    o.connect(f); f.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+d+.02); }
+  function stop(){ if(playing){ clearTimeout(playing); playing=null; } hi=-1; draw(); }
+  function playRow(n,done){ row=n; var P=pitches(n), D=durs(n), i=0;
+    (function next(){ if(i>=P.length){ hi=-1; draw(); playing=done?setTimeout(done,60000/TEMPO*4):null; return; }
+      var d=D[i]*60/TEMPO; hi=i; draw(); tone(P[i],d*.96); i++; playing=setTimeout(next,d*1000); })(); }
+  function playAll(){ if(step<5) setStep(5); seq=-1; (function nx(){ seq++; if(seq>=ORDER.length){ seq=-1; stop(); return; } playRow(ORDER[seq],nx); })(); }
+  [].forEach.call(document.querySelectorAll('#pst button'),function(b){ b.addEventListener('click',function(){ stop(); setStep(+b.dataset.s); }); });
+  document.getElementById('pprev').addEventListener('click',function(){ stop(); seq=-1; row=Math.max(1,row-1); draw(); });
+  document.getElementById('pnext').addEventListener('click',function(){ stop(); seq=-1; row=Math.min(N,row+1); draw(); });
+  document.getElementById('pplay').addEventListener('click',function(){ stop(); seq=-1; if(step<3) setStep(4); playRow(row); });
+  document.getElementById('pall').addEventListener('click',function(){ stop(); playAll(); });
+  document.getElementById('pstop').addEventListener('click',function(){ seq=-1; stop(); });
+  cv.addEventListener('click',function(e){ var r=cv.getBoundingClientRect(); stop(); seq=-1; row=Math.max(1,Math.min(N,Math.floor((e.clientY-r.top)/(r.height/N))+1)); if(step<3) setStep(3); else draw(); });
+  window.addEventListener('resize',draw);
+  var sec=document.getElementById('pascal');
+  new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) draw(); else { seq=-1; stop(); } }); },{threshold:.5}).observe(sec);
+  setStep(1);
+})();
+</script>
+</body>
+</html>

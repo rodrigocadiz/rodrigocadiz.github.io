@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cómo funciona la inteligencia artificial · Rodrigo F. Cádiz</title>
+<meta name="description" content="Clase de Rodrigo F. Cádiz: historia y funcionamiento de la inteligencia artificial.">
+<style>
+/* Base (misma plantilla que talks/interdisciplina.html; estilos incluidos aquí para que el archivo funcione solo y sin conexión) */
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Lucida Grande",Verdana,sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+:root{--c1:#9a2b25;--c2:#1d4e6f;--c3:#8a5320;--c4:#2f5d4a;--dk:#1c1c1c}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{background:#fff;overflow-x:hidden}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:13px;padding:9px 22px;background:rgba(255,255,255,.94);border-bottom:1px solid #e4e4e4;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.bar a{text-decoration:none;color:#555;white-space:nowrap}
+.bar a.home{font-weight:700;color:#111;letter-spacing:0;text-transform:none;font-size:15px;margin-right:auto}
+.bar a.on{color:#111;border-bottom:2px solid var(--blk,#111)}
+.bar .cnt{color:#999;font-variant-numeric:tabular-nums}
+.prog{position:fixed;top:0;left:0;height:3px;background:#111;z-index:60;width:0;transition:width .25s}
+section.s{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:70px clamp(22px,5vw,80px) 34px;position:relative}
+section.s.dark{background:var(--dk);color:#fff}
+.k{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--blk,#111);margin:0 0 12px}
+.dark .k{color:rgba(255,255,255,.75)}
+h1{font-size:clamp(36px,6vw,84px);line-height:1.02;font-weight:700;letter-spacing:-.02em;margin:0;max-width:18ch}
+h2{font-size:clamp(28px,3.8vw,54px);line-height:1.06;font-weight:700;letter-spacing:-.015em;margin:0 0 6px}
+.sub{font-size:clamp(16px,1.5vw,21px);color:#555;margin:0 0 18px;max-width:85ch}
+.dark .sub{color:rgba(255,255,255,.8)}
+.g{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:10px}
+.g.half{grid-template-columns:1fr 1fr}
+.txt p{font-size:clamp(16px,1.35vw,20px);line-height:1.5;margin:0 0 14px}
+.txt ul{margin:0;padding:0;list-style:none}
+.txt li{font-size:clamp(15px,1.25vw,19px);line-height:1.45;padding:9px 0;border-top:1px solid rgba(0,0,0,.14)}
+.txt li b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blk,#111);margin-bottom:2px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;padding:8px 13px;color:inherit}
+.links a:hover{background:#111;color:#fff;border-color:#111}
+.yt{position:relative;aspect-ratio:16/9;background:#111 center/cover no-repeat;cursor:pointer;overflow:hidden}
+.yt::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);transition:background .2s}
+.yt:hover::before{background:rgba(0,0,0,.12)}
+.yt .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(255,255,255,.94)}
+.yt .pl::after{content:"";position:absolute;left:33px;top:25px;border-style:solid;border-width:17px 0 17px 27px;border-color:transparent transparent transparent #111}
+.yt .cap{position:absolute;left:16px;bottom:13px;color:#fff;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.yt iframe,.yt video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.yt.live::before,.yt.live .pl,.yt.live .cap{display:none}
+.yt .loc{position:absolute;right:10px;top:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#111;padding:3px 7px;display:none}
+.yt.haslocal .loc{display:block}.yt.live .loc{display:none}
+.la{margin-top:12px}.la audio{width:100%;height:36px}
+.la.missing{border:2px dashed #b5b5b5;background:#f3f3f3;padding:14px;text-align:center;font-size:13px;color:#777}
+.la.missing code{font-size:12px;background:#fff;padding:2px 6px;border:1px solid #ddd}
+.mv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.mv span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#777;margin-right:6px}
+.mv button{font:inherit;font-size:14px;min-width:44px;white-space:nowrap;padding:7px 10px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer}
+.mv button.on,.mv button:active{background:var(--blk,#111);border-color:var(--blk,#111);color:#fff}
+.pendbox{border:2px dashed #b5b5b5;background:#f3f3f3;padding:18px 22px;margin-top:14px}
+.pendbox .w{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#888;margin-bottom:6px}
+.pendbox .t{font-size:clamp(15px,1.3vw,19px);line-height:1.4;color:#333}
+.ic{width:54px;height:54px;display:block;margin-bottom:10px;fill:none;stroke:var(--blk,#111);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.flow{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;align-items:center;margin-top:8px}
+.flow>div{border:1px solid #dcdcdc;padding:16px 18px 18px;height:100%}
+.flow>i{height:2px;background:var(--blk,#111);position:relative;margin:0 6px}
+.flow>i::after{content:"";position:absolute;right:-2px;top:-5px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--blk,#111)}
+.flow b,.tiles4 b{display:block;font-size:clamp(17px,1.5vw,21px);margin-bottom:4px}
+.flow span,.tiles4 span{display:block;font-size:15px;line-height:1.4;color:#444}
+.flow>div.res{background:var(--blk,#111);border-color:var(--blk,#111)}
+.flow>div.res b,.flow>div.res span{color:#fff}
+.flow>div.res .ic{stroke:#fff}
+.tiles4{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tiles4.five{grid-template-columns:repeat(5,1fr)}
+.tiles4>div{padding:14px 18px 0 0}
+.tiles4 .ic{width:44px;height:44px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px}
+.tiles div{padding:18px 20px 22px;color:#fff;min-height:150px}
+.tiles b{display:block;font-size:clamp(18px,1.7vw,25px);margin-bottom:6px}
+.tiles span{font-size:15px;line-height:1.4;opacity:.93}
+.tiles .ic{stroke:#fff;width:40px;height:40px;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.cards.five{grid-template-columns:repeat(5,1fr)}
+.cards > div{padding:16px 18px 18px;border:1px solid #dcdcdc;margin:-1px 0 0 -1px}
+.cards b{display:block;font-size:clamp(17px,1.5vw,22px);margin-bottom:5px}
+.cards b i{font-style:normal;color:var(--blk,#111);margin-right:8px}
+.cards span{display:block;font-size:15px;line-height:1.42;color:#444}
+.cards .ic{width:40px;height:40px;margin-bottom:8px}
+.big{font-size:clamp(19px,2vw,30px);line-height:1.32;max-width:36ch;margin:0 0 18px}
+ol.les{margin:22px 0 0;padding:0;list-style:none;counter-reset:l;max-width:1100px}
+ol.les li{counter-increment:l;display:grid;grid-template-columns:70px 1fr;padding:15px 0;border-top:1px solid rgba(255,255,255,.28);font-size:clamp(18px,1.9vw,28px);line-height:1.3}
+ol.les li::before{content:counter(l);font-weight:700;opacity:.6}
+.tm{position:absolute;right:clamp(22px,5vw,80px);top:62px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#999}
+.dark .tm{color:rgba(255,255,255,.6)}
+.b0{--blk:#111}.b1{--blk:var(--c2)}.b2{--blk:var(--c1)}.b3{--blk:var(--c4)}.b4{--blk:var(--c3)}
+.pbar{display:block;height:8px;background:#e6e6e6;margin:6px 0 8px}
+.pbar>i{display:block;height:100%;background:var(--blk,#111);transition:width .2s}
+/* componentes de esta clase */
+.cv{width:100%;height:min(54vh,480px);display:block;border:1px solid #ddd;background:#fff;touch-action:none}
+.cv.sq{height:auto;aspect-ratio:1/1;max-height:56vh;max-width:56vh}
+.cv.low{height:min(40vh,340px)}
+.tline{width:100%;display:block;margin:6px 0 4px}
+.note{font-size:13px;color:#777;margin:8px 0 0}
+.out{font-size:clamp(16px,1.4vw,20px);line-height:1.4;margin:12px 0 0;min-height:2.8em}
+.out b{color:var(--blk,#111)}
+.row{display:grid;grid-template-columns:26px minmax(0,1fr) 150px 54px;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(0,0,0,.14);font-size:clamp(15px,1.25vw,18px)}
+.row.two{grid-template-columns:minmax(0,1fr) 190px 60px}
+.row output{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--blk,#111)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blk,#111)}
+.qa{border-left:3px solid var(--blk,#111);padding:2px 0 2px 16px;margin:12px 0}
+.qa b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blk,#111);margin-bottom:3px}
+.qa span{font-size:clamp(16px,1.4vw,21px);line-height:1.4}
+blockquote.q{margin:0 0 14px;font-size:clamp(22px,2.4vw,34px);line-height:1.25;font-weight:700}
+blockquote.q small{display:block;font-size:clamp(15px,1.3vw,19px);font-weight:400;color:#555;margin-top:6px}
+table.t{border-collapse:collapse;width:100%;margin-top:6px}
+table.t td,table.t th{text-align:left;padding:9px 12px 9px 0;border-top:1px solid rgba(0,0,0,.14);font-size:clamp(15px,1.3vw,19px)}
+table.t th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blk,#111);border-top:0}
+table.t td:last-child{font-weight:700;white-space:nowrap}
+.chat{border:1px solid #ddd;height:min(30vh,260px);overflow:auto;padding:12px;background:#fafafa;font-size:16px;line-height:1.4}
+.chat p{margin:0 0 9px;max-width:85%;padding:8px 11px;background:#fff;border:1px solid #ddd}
+.chat p.u{margin-left:auto;background:var(--blk,#111);border-color:var(--blk,#111);color:#fff}
+.chat p small{display:block;font-size:11.5px;color:#888;margin-top:4px}
+.inp{display:flex;gap:6px;margin-top:8px}
+.inp input{flex:1;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #bbb;min-width:0}
+.inp button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--blk,#111);background:var(--blk,#111);color:#fff;cursor:pointer}
+.mx{display:grid;grid-template-columns:auto 30px auto 30px auto;align-items:center;gap:10px;justify-content:start;margin-top:10px}
+.mx .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#777;margin-bottom:6px}
+.mx .op{font-size:28px;text-align:center;color:#777}
+.mgrid{display:grid;gap:4px}
+.mgrid span{display:flex;align-items:center;justify-content:center;width:clamp(48px,5vw,68px);height:clamp(44px,4.6vw,60px);border:1px solid #ccc;font-size:clamp(18px,1.9vw,26px);font-weight:700;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.mgrid span.h{background:var(--blk,#111);border-color:var(--blk,#111);color:#fff}
+.mgrid span.v{background:#f0e3d3}
+.mgrid span.r{background:#fff;color:transparent}
+.mgrid span.r.done{color:#111;background:#eef3ee}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:74px}
+.toks span{display:inline-flex;flex-direction:column;align-items:center;padding:6px 9px 4px;color:#fff;font-size:clamp(17px,1.6vw,22px);font-weight:700}
+.toks span small{font-size:11px;font-weight:400;opacity:.85;font-variant-numeric:tabular-nums}
+.gen{font-size:clamp(22px,2.6vw,38px);line-height:1.3;font-weight:700;min-height:2.7em;margin:6px 0 10px}
+.gen i{font-style:normal;color:#777;font-weight:400}
+.gen u{text-decoration:none;background:#e3ece6;padding:0 4px}
+.cand{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:10px;padding:5px 0;font-size:clamp(16px,1.4vw,20px)}
+.cand .pbar{height:18px;margin:0}
+.cand .pbar>i{background:#bbb}
+.cand.pick b{color:var(--blk,#111)}
+.cand.pick .pbar>i{background:var(--blk,#111)}
+.cand output{text-align:right;font-variant-numeric:tabular-nums}
+.att{position:relative;padding:150px 0 10px;margin-top:6px}
+.att svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.att .w{display:inline-block;font-size:clamp(20px,2.5vw,36px);font-weight:700;padding:4px 9px;margin:0 3px;cursor:pointer;position:relative}
+.att .w.sel{background:var(--blk,#111);color:#fff}
+.cam{position:relative;aspect-ratio:4/3;background:#111;overflow:hidden;max-width:80vh}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#ccc;padding:24px;font-size:16px;line-height:1.4}
+.cam .res{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(0,0,0,.6);color:#fff;font-size:clamp(20px,2.4vw,34px);font-weight:700;display:none}
+.cls{border:1px solid #dcdcdc;padding:12px 14px;margin-top:-1px}
+.cls input[type=text]{font:inherit;font-size:19px;font-weight:700;border:0;border-bottom:1px solid #bbb;width:100%;padding:2px 0;background:transparent}
+.cls .mv{margin-top:8px}
+.cls .n{font-size:13px;color:#777;margin-left:6px;letter-spacing:0;text-transform:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,36px)}
+.pr{border:1px solid #dcdcdc;padding:16px 18px}
+.pr b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blk,#111);margin-bottom:8px}
+.pr p{font-size:clamp(15px,1.3vw,19px);line-height:1.45;margin:0;font-family:Menlo,Consolas,monospace}
+.pr.bad b{color:#888}
+@media (max-width:900px){
+  html{scroll-snap-type:none}
+  .bar a:not(.home){display:none}
+  .g,.g.half,.cards,.cards.three,.cards.four,.cards.five,.two{grid-template-columns:1fr}
+  .tiles,.tiles4,.tiles4.five{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}.flow>i{display:none}
+  .tm{position:static;margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav class="bar" id="bar">
+  <a class="home" href="#inicio">Rodrigo F. Cádiz</a>
+  <a href="#inicio" data-b="0">Inicio</a>
+  <a href="#historia" data-b="1" style="--blk:var(--c2)">Historia</a>
+  <a href="#aprender" data-b="2" style="--blk:var(--c1)">Aprender</a>
+  <a href="#generar" data-b="3" style="--blk:var(--c4)">Generar</a>
+  <a href="#usar" data-b="4" style="--blk:var(--c3)">Usar</a>
+  <span class="cnt" id="cnt"></span>
+</nav>
+
+<!-- ===== BLOQUE 0 : apertura ===== -->
+<section class="s dark b0" id="inicio" data-b="0">
+  <p class="k">Clase · Duoc UC</p>
+  <h1>¿Cómo funciona realmente la inteligencia artificial?</h1>
+  <p class="sub" style="margin-top:22px">Rodrigo F. Cádiz<br>Profesor Titular, Instituto de Música y Departamento de Ingeniería Eléctrica<br>Pontificia Universidad Católica de Chile</p>
+</section>
+
+<section class="s b0" data-b="0">
+  <p class="k">Quién habla</p>
+  <h2>Rodrigo F. Cádiz</h2>
+  <p class="sub">Profesor Titular de la Pontificia Universidad Católica de Chile, con nombramiento en el Instituto de Música y en el Departamento de Ingeniería Eléctrica. En la UC desde 2006. Doctor en Tecnología Musical, Northwestern University.</p>
+  <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+    <div style="background:var(--c1)"><svg class="ic" data-i="wave"></svg><b>Compositor</b><span>72 obras desde 1996: orquesta, cámara, electroacústica, audiovisual, instalación.</span></div>
+    <div style="background:var(--c2)"><svg class="ic" data-i="net"></svg><b>Investigador</b><span>Inteligencia artificial y creatividad, síntesis de sonido, sonificación, sonido en medicina. Fondecyt Regular sobre modelos generativos.</span></div>
+    <div style="background:var(--c4)"><svg class="ic" data-i="book"></svg><b>Profesor</b><span>Cursos de ingeniería y de música. Entre ellos, Modelos Generativos, en la Escuela de Ingeniería UC.</span></div>
+    <div style="background:var(--c3)"><svg class="ic" data-i="people"></svg><b>Director</b><span>Núcleo Milenio Animupa, Orquesta de Laptops UC y Festival de Música Electroacústica UC.</span></div>
+  </div>
+  <p class="sub" style="margin:16px 0 0;font-size:16px">Charla TEDxPUCdeChile: <a href="https://www.youtube.com/watch?v=hzD3RtPBaNA" target="_blank" rel="noopener">¿Es la inteligencia artificial creativa?</a> (2024).</p>
+</section>
+
+<section class="s b0" data-b="0">
+  <span class="tm">Apertura · 5 min</span>
+  <p class="k">Punto de partida</p>
+  <h2>La IA que ya usamos</h2>
+  <p class="sub">¿Quién usó un chatbot esta semana? ¿Y quién usó alguna de estas otras?</p>
+  <div class="tiles4 five" style="margin-top:14px">
+    <div><svg class="ic" data-i="chat"></svg><b>Chat</b><span>Asistentes que responden preguntas y redactan textos.</span></div>
+    <div><svg class="ic" data-i="star"></svg><b>Recomendaciones</b><span>La próxima serie, canción o producto sugerido.</span></div>
+    <div><svg class="ic" data-i="pin"></svg><b>Mapas</b><span>La ruta más rápida según el tráfico previsto.</span></div>
+    <div><svg class="ic" data-i="mail"></svg><b>Filtro de spam</b><span>El correo decide qué mensajes no mostrar.</span></div>
+    <div><svg class="ic" data-i="face"></svg><b>Desbloqueo facial</b><span>El teléfono reconoce una cara.</span></div>
+  </div>
+  <p class="big" style="margin-top:34px;max-width:none">La IA no empezó con ChatGPT.</p>
+</section>
+
+<section class="s b0" data-b="0">
+  <p class="k">La idea central de la clase</p>
+  <h2>Programar es escribir reglas. Aprender es mostrar ejemplos.</h2>
+  <p class="k" style="margin-top:22px;color:#777">Programación clásica</p>
+  <div class="flow">
+    <div><svg class="ic" data-i="doc"></svg><b>Reglas + datos</b><span>Una persona escribe: si el correo dice "ganaste un premio", es spam.</span></div>
+    <i></i>
+    <div><svg class="ic" data-i="gear"></svg><b>Computador</b><span>Aplica las reglas tal como fueron escritas.</span></div>
+    <i></i>
+    <div class="res"><svg class="ic" data-i="check"></svg><b>Respuestas</b><span>Spam o no spam.</span></div>
+  </div>
+  <p class="k" style="margin-top:22px">Aprendizaje automático</p>
+  <div class="flow">
+    <div><svg class="ic" data-i="db"></svg><b>Datos + respuestas</b><span>Miles de correos ya marcados como spam o no spam.</span></div>
+    <i></i>
+    <div><svg class="ic" data-i="net"></svg><b>Entrenamiento</b><span>El computador busca qué distingue a unos de otros.</span></div>
+    <i></i>
+    <div class="res"><svg class="ic" data-i="doc"></svg><b>Reglas</b><span>Un modelo: reglas que nadie escribió a mano.</span></div>
+  </div>
+</section>
+
+<!-- ===== BLOQUE 1 : historia ===== -->
+<section class="s b1" id="historia" data-b="1">
+  <span class="tm">Historia · 15 min</span>
+  <p class="k">Línea de tiempo · 1943 a 1958</p>
+  <h2>Los orígenes</h2>
+  <svg class="tline" data-p="1"></svg>
+  <div class="cards four">
+    <div><b><i>1943</i>Neurona artificial</b><span>McCulloch y Pitts describen una neurona con matemática: suma señales y se enciende o no.</span></div>
+    <div><b><i>1950</i>Turing</b><span>Alan Turing plantea la pregunta: ¿pueden pensar las máquinas?</span></div>
+    <div><b><i>1956</i>Dartmouth</b><span>Un taller de verano en Estados Unidos da nombre al campo: inteligencia artificial.</span></div>
+    <div><b><i>1958</i>Perceptrón</b><span>Frank Rosenblatt construye una máquina que aprende de ejemplos a reconocer figuras simples.</span></div>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">1968 · 2001: Odisea del espacio</p>
+  <div class="g half" style="align-items:center">
+    <div class="yt" data-thumb="yt" data-id="Wy4EfdnMZ5g"><span class="pl"></span><span class="cap">2001: Odisea del espacio · escena</span></div>
+    <div class="txt">
+      <h2 style="font-size:clamp(26px,3vw,44px)">Una película con un computador que conversa</h2>
+      <p>Stanley Kubrick y Arthur C. Clarke, 1968. Una nave viaja a Júpiter controlada por HAL 9000, un computador que habla con la tripulación como una persona más. Cuando los astronautas deciden desconectarlo, HAL se niega a obedecer.</p>
+      <blockquote class="q">"I'm sorry, Dave. I'm afraid I can't do that."<small>"Lo siento, Dave. Me temo que no puedo hacer eso."</small></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">1968 · 2001: Odisea del espacio</p>
+  <h2>¿Cómo lo sabía una película de 1968?</h2>
+  <div class="g half" style="margin-top:16px">
+    <div class="txt">
+      <div class="qa"><b>Pregunta</b><span>Si casi nadie hablaba de inteligencia artificial, ¿de dónde salió HAL?</span></div>
+      <div class="qa"><b>Respuesta</b><span>La IA era un campo de investigación con nombre propio desde 1956, doce años antes del estreno. El asesor de la película fue Marvin Minsky, uno de los fundadores del laboratorio de IA del MIT.</span></div>
+      <p style="margin-top:16px">HAL era lo que los investigadores de la época creían posible en pocas décadas. La IA es un campo de estudio antiguo, que existía mucho antes de que el público general la conociera.</p>
+    </div>
+    <div>
+      <table class="t">
+        <tr><th>Lo que hacía HAL en la película</th><th>Cuándo se logró</th></tr>
+        <tr><td>Jugar ajedrez mejor que una persona</td><td>1997</td></tr>
+        <tr><td>Reconocer caras</td><td>Década de 2010</td></tr>
+        <tr><td>Leer los labios</td><td>2016</td></tr>
+        <tr><td>Conversar con fluidez</td><td>2022</td></tr>
+      </table>
+      <p class="note">Ajedrez: Deep Blue. Lectura de labios: sistemas de laboratorio de Oxford y DeepMind. Conversación: ChatGPT.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">Línea de tiempo · 1966 a 1980</p>
+  <h2>Optimismo y primer invierno</h2>
+  <svg class="tline" data-p="2"></svg>
+  <div class="g half" style="margin-top:6px">
+    <div class="txt">
+      <ul>
+        <li><b>1966</b>ELIZA, el primer chatbot: imita a un terapeuta con reglas de texto.</li>
+        <li><b>1969</b>Minsky y Papert demuestran los límites del perceptrón de una sola capa.</li>
+        <li><b>Años 70</b>Las promesas no se cumplen y se corta el financiamiento: el primer invierno de la IA.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="chat" id="elz"></div>
+      <div class="inp"><input id="elzi" type="text" placeholder="Escribir a ELIZA..." autocomplete="off"><button id="elzb">Enviar</button></div>
+      <p class="note">Versión mínima de ELIZA incluida en esta página: solo busca palabras y devuelve frases armadas. Bajo cada respuesta aparece la regla usada.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">Línea de tiempo · 1980 a 1995</p>
+  <h2>Sistemas expertos y segundo invierno</h2>
+  <svg class="tline" data-p="3"></svg>
+  <div class="g half" style="margin-top:6px">
+    <div class="txt">
+      <ul>
+        <li><b>1980</b>Sistemas expertos: especialistas escriben a mano miles de reglas "si... entonces".</li>
+        <li><b>1986</b>Retropropagación (Rumelhart, Hinton y Williams): la técnica con la que hoy se entrenan las redes neuronales.</li>
+        <li><b>1989</b>Yann LeCun entrena una red que lee dígitos escritos a mano.</li>
+        <li><b>Fines de los 80</b>Mantener las reglas se vuelve inmanejable: segundo invierno.</li>
+      </ul>
+    </div>
+    <div>
+      <canvas class="cv low" id="rtc"></canvas>
+      <div class="mv"><button id="rtadd">Agregar un caso más</button><button id="rtres">Reiniciar</button><span id="rtn" style="margin-left:10px"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">Línea de tiempo · 1997 a 2012</p>
+  <h2>Llegan los datos y el cómputo</h2>
+  <svg class="tline" data-p="4"></svg>
+  <div class="g half" style="margin-top:6px">
+    <div class="txt">
+      <ul>
+        <li><b>1997</b>Deep Blue, de IBM, vence al campeón mundial de ajedrez Garri Kaspárov.</li>
+        <li><b>2009</b>ImageNet: millones de imágenes etiquetadas a mano, disponibles para entrenar.</li>
+        <li><b>2012</b>AlexNet gana el concurso ImageNet con una red neuronal entrenada en tarjetas gráficas (GPU). Comienza el aprendizaje profundo.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="k" style="margin-bottom:4px">Error en el concurso ImageNet (%)</p>
+      <svg id="inet" viewBox="0 0 560 300" style="width:100%;display:block"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">Línea de tiempo · 2013 a 2017</p>
+  <h2>La explosión</h2>
+  <svg class="tline" data-p="5"></svg>
+  <div class="cards four">
+    <div><b><i>2013</i>word2vec</b><span>Las palabras se representan como puntos en un espacio: las parecidas quedan cerca.</span></div>
+    <div><b><i>2014</i>GAN</b><span>Dos redes compiten, una genera imágenes y la otra las juzga. Aparecen las primeras caras sintéticas.</span></div>
+    <div><b><i>2016</i>AlphaGo</b><span>Vence a Lee Sedol en go, un juego con más posiciones que átomos en el universo.</span></div>
+    <div><b><i>2017</i>Transformer</b><span>El artículo "Attention Is All You Need" presenta la arquitectura de los modelos de lenguaje actuales.</span></div>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">Línea de tiempo · 2018 a hoy</p>
+  <h2>La era generativa</h2>
+  <svg class="tline" data-p="6"></svg>
+  <div class="cards five">
+    <div><b><i>2018</i>BERT y GPT</b><span>Modelos de lenguaje preentrenados con enormes cantidades de texto.</span></div>
+    <div><b><i>2020</i>GPT-3 y difusión</b><span>Texto fluido a gran escala y una nueva forma de generar imágenes.</span></div>
+    <div><b><i>2021</i>AlphaFold 2</b><span>Predice la estructura de las proteínas, un problema abierto por cincuenta años.</span></div>
+    <div><b><i>2022</i>Stable Diffusion y ChatGPT</b><span>La IA generativa llega al público general.</span></div>
+    <div><b><i>2024</i>Premios Nobel</b><span>Física para John Hopfield y Geoffrey Hinton, pioneros de las redes neuronales: Hopfield creó en 1982 una red con memoria y Hinton es coautor de la retropropagación (1986). Química para Demis Hassabis, director de DeepMind (el laboratorio de AlphaGo), y John Jumper, creadores de AlphaFold, junto a David Baker, que diseña proteínas nuevas por computador.</span></div>
+  </div>
+  <p class="note">Desde 2023: modelos multimodales (texto, imagen, audio y video) y agentes que ejecutan tareas.</p>
+</section>
+
+<section class="s b1" data-b="1" style="--blk:var(--c1)">
+  <p class="k">Línea de tiempo · recorrido propio</p>
+  <h2>Recorrido propio</h2>
+  <svg class="tline" data-p="7"></svg>
+  <div class="cards four">
+    <div><b><i>1995</i>Primer acercamiento</b><span>Redes neuronales y lógica difusa.</span></div>
+    <div><b><i>2006</i>Doctorado</b><span>Tesis sobre lógica difusa aplicada a la música, Northwestern University.</span></div>
+    <div><b><i>2018</i>Stanford y CreativAI UC</b><span>Sabático en la Universidad de Stanford y primer contacto con los modelos generativos. Fundación de CreativAI UC, grupo dedicado al diseño y estudio de modelos generativos para música, codirigido con Denis Parra.</span></div>
+    <div><b><i>2021</i>Primera obra con IA en Chile</b><span>Primera obra artística y musical creada con inteligencia artificial en Chile, hecha en CreativAI UC junto a Denis Parra, Manuel Cartagena y Agustín Macaya.</span></div>
+  </div>
+  <div class="links">
+    <a href="https://www.elmostrador.cl/cultura/2021/06/24/presentan-la-primera-creacion-artistica-elaborada-con-sistemas-de-inteligencia-artificial-en-chile/" target="_blank" rel="noopener">El Mostrador, 24 de junio de 2021</a>
+    <a href="https://www.uc.cl/noticias/academicos-uc-crean-la-primera-obra-artistica-y-musical-con-inteligencia-artificial/" target="_blank" rel="noopener">Noticias UC</a>
+    <a href="https://creativai-uc.github.io/" target="_blank" rel="noopener">CreativAI UC</a>
+  </div>
+</section>
+
+<section class="s b1" data-b="1">
+  <p class="k">Balance</p>
+  <h2>¿Por qué ahora?</h2>
+  <p class="sub">Las ideas son antiguas. Lo nuevo es la escala.</p>
+  <div class="tiles">
+    <div style="background:var(--c2)"><svg class="ic" data-i="db"></svg><b>Datos</b><span>Internet reunió textos, imágenes, audio y video en cantidades que antes no existían.</span></div>
+    <div style="background:#16405b"><svg class="ic" data-i="chip"></svg><b>Cómputo</b><span>Las tarjetas gráficas (GPU), creadas para videojuegos, hacen millones de multiplicaciones en paralelo.</span></div>
+    <div style="background:#0f3247"><svg class="ic" data-i="net"></svg><b>Algoritmos</b><span>Retropropagación (1986), redes profundas (2012) y Transformer (2017).</span></div>
+  </div>
+</section>
+
+<!-- ===== BLOQUE 2 : aprender ===== -->
+<section class="s b2" id="aprender" data-b="2">
+  <span class="tm">Cómo aprende una máquina · 20 min</span>
+  <p class="k">Aprender</p>
+  <h2>Aprender es ajustar perillas</h2>
+  <p class="sub">Como una mesa de mezcla con millones de perillas: entrenar es moverlas hasta que el resultado se parezca a los ejemplos.</p>
+  <div class="g" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    <canvas class="cv" id="lfc"></canvas>
+    <div class="txt">
+      <div class="row two"><span>Perilla 1: inclinación</span><input id="lfa" type="range" min="-1" max="2" step="0.01" value="-0.4"><output id="lfao"></output></div>
+      <div class="row two"><span>Perilla 2: altura</span><input id="lfb" type="range" min="-0.2" max="1.2" step="0.01" value="0.9"><output id="lfbo"></output></div>
+      <p class="out">Error: <b id="lfe"></b><span class="pbar"><i id="lfp"></i></span></p>
+      <div class="mv"><button id="lfauto">Ajustar automáticamente</button><button id="lfres">Reiniciar</button></div>
+      <p class="note">Cada punto es un ejemplo. Las líneas grises muestran cuánto se equivoca la recta en cada uno.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Concepto previo</p>
+  <h2>Vectores y matrices</h2>
+  <div class="g half" style="margin-top:12px;align-items:center">
+    <div class="txt">
+      <ul>
+        <li><b>Vector</b>Una lista de números que describe algo. Una casa: 80 metros cuadrados, 3 piezas, 20 años.</li>
+        <li><b>Matriz</b>Una tabla de números, como una planilla.</li>
+        <li><b>Multiplicar matriz por vector</b>Combinar ingredientes según una receta: cada fila de la planilla dice cuánto pesa cada número de la lista, y el resultado es una suma ponderada.</li>
+      </ul>
+      <p style="margin-top:16px">Una red neuronal hace esto millones de veces. Nada más misterioso que eso.</p>
+    </div>
+    <div>
+      <div class="mx">
+        <div><div class="lab">Planilla de pesos</div><div class="mgrid" id="mxm" style="grid-template-columns:repeat(3,auto)"></div></div>
+        <div class="op">×</div>
+        <div><div class="lab">Lista</div><div class="mgrid" id="mxv"></div></div>
+        <div class="op">=</div>
+        <div><div class="lab">Resultado</div><div class="mgrid" id="mxr"></div></div>
+      </div>
+      <p class="out" id="mxt"></p>
+      <div class="mv"><button id="mxn">Siguiente fila</button><button id="mxres">Reiniciar</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">La pieza básica</p>
+  <h2>La neurona artificial</h2>
+  <p class="sub">Suma sus entradas, cada una con un peso, y se activa solo si la suma supera un umbral. Ejemplo: ¿voy al asado?</p>
+  <div class="g half">
+    <canvas class="cv" id="nec"></canvas>
+    <div class="txt">
+      <div class="row"><input type="checkbox" id="nx0" checked><label for="nx0">Hace buen tiempo</label><input id="nw0" type="range" min="-3" max="3" step="0.5" value="2"><output id="no0"></output></div>
+      <div class="row"><input type="checkbox" id="nx1" checked><label for="nx1">Van mis amigos</label><input id="nw1" type="range" min="-3" max="3" step="0.5" value="3"><output id="no1"></output></div>
+      <div class="row"><input type="checkbox" id="nx2"><label for="nx2">Trabajo temprano mañana</label><input id="nw2" type="range" min="-3" max="3" step="0.5" value="-2"><output id="no2"></output></div>
+      <div class="row"><span></span><span>Umbral</span><input id="nth" type="range" min="0" max="6" step="0.5" value="2.5"><output id="noth"></output></div>
+      <p class="out" id="nout"></p>
+      <p class="note">Casilla marcada: la entrada vale 1. Sin marcar: vale 0. La perilla es el peso: cuánto importa esa entrada, a favor o en contra.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Redes neuronales</p>
+  <h2>Cómo es una red neuronal</h2>
+  <p class="sub">Cada círculo es una neurona como la anterior. Cada línea es un peso: una perilla. Las neuronas se ordenan en capas y cada capa entrega sus resultados a la siguiente.</p>
+  <div class="g" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+    <svg id="ndg" viewBox="0 0 720 400" style="width:100%;display:block;border:1px solid #ddd;max-height:54vh"></svg>
+    <div class="txt">
+      <ul>
+        <li><b>Capa de entrada</b>Recibe los datos. Aquí, dos números: la posición horizontal y la vertical de un punto.</li>
+        <li><b>Capas intermedias</b>Neuronas que quedan entre la entrada y la salida. Cada una combina los resultados de la capa anterior. También se llaman capas ocultas.</li>
+        <li><b>Capa de salida</b>Entrega la respuesta. Aquí, una neurona: clase roja o clase azul.</li>
+      </ul>
+      <div class="mv" id="ndh"><span>Neuronas intermedias</span><button data-h="1">1</button><button data-h="2">2</button><button data-h="4" class="on">4</button><button data-h="8">8</button></div>
+      <div class="mv" id="ndl"><span>Capas intermedias</span><button data-l="1" class="on">1</button><button data-l="2">2</button><button data-l="3">3</button></div>
+      <p class="out" id="ndo"></p>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Redes neuronales</p>
+  <h2>Muchas neuronas en capas</h2>
+  <p class="sub">La red del diagrama anterior, entrenada en vivo. Una neurona sola traza una línea recta. Varias neuronas en la capa intermedia combinan sus líneas y separan formas más complejas.</p>
+  <div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+    <canvas class="cv sq" id="nnc"></canvas>
+    <div class="txt">
+      <div class="mv" id="nnd"><span>Datos</span><button data-d="lineal">Dos grupos</button><button data-d="circulo" class="on">Círculo</button><button data-d="xor">Cuadrantes</button></div>
+      <div class="mv" id="nnh"><span>Neuronas intermedias</span><button data-h="1">1</button><button data-h="2">2</button><button data-h="4" class="on">4</button><button data-h="8">8</button></div>
+      <div class="mv"><button id="nngo">Entrenar</button><button id="nnres">Reiniciar</button></div>
+      <p class="out" id="nnout"></p>
+      <p class="note">El fondo muestra lo que la red responde en cada lugar del plano. En imágenes ocurre lo mismo por etapas: las primeras capas detectan bordes, las siguientes formas, las últimas objetos.</p>
+      <div class="links"><a href="https://playground.tensorflow.org" target="_blank" rel="noopener">TensorFlow Playground (con conexión)</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Concepto previo</p>
+  <h2>La pendiente</h2>
+  <p class="sub">La pendiente dice hacia dónde sube o baja algo y qué tan rápido, como la inclinación de un camino. En matemática se llama derivada.</p>
+  <div class="g" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    <canvas class="cv" id="slc"></canvas>
+    <div class="txt">
+      <p class="out" id="slout"></p>
+      <ul style="margin-top:14px">
+        <li><b>La curva</b>El error del modelo según la posición de una perilla.</li>
+        <li><b>La pendiente</b>Indica en qué dirección mover la perilla para equivocarse menos.</li>
+        <li><b>El fondo</b>Donde la pendiente es cero, el error es el menor posible.</li>
+      </ul>
+      <p class="note">Arrastrar el punto sobre la curva.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Entrenamiento</p>
+  <h2>Cómo se entrena</h2>
+  <p class="sub">Predecir, medir el error, corregir un poco hacia donde indica la pendiente, repetir. Aquí la neurona tiene una sola perilla: el ángulo de su línea.</p>
+  <div class="two">
+    <div><p class="k" style="margin-bottom:6px">El modelo: una línea que separa dos clases</p><canvas class="cv" id="tlc" style="height:min(34vh,300px)"></canvas></div>
+    <div><p class="k" style="margin-bottom:6px">El error para cada posición de la perilla</p><canvas class="cv" id="tec" style="height:min(34vh,300px)"></canvas></div>
+  </div>
+  <div class="two" style="align-items:center;margin-top:6px">
+    <div class="row two" style="border-top:0"><span>Perilla: ángulo de la línea</span><input id="tls" type="range" min="0" max="360" step="1" value="100"><output id="tlo"></output></div>
+    <div class="mv" style="margin-top:0"><button id="tl1">Un paso</button><button id="tla">Entrenar</button><button id="tlr">Reiniciar</button></div>
+  </div>
+  <p class="out" id="tlt" style="min-height:2.8em"></p>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Demo · entrenar un modelo en dos minutos</p>
+  <div class="g" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)">
+    <div>
+      <div class="cam" id="cam"><video id="camv" playsinline muted></video><div class="msg" id="camm">Cámara apagada</div><div class="res" id="camr"></div></div>
+      <div class="mv"><button id="camon">Activar cámara</button><button id="camoff">Apagar</button><button id="camclr">Borrar ejemplos</button></div>
+    </div>
+    <div class="txt">
+      <h2 style="font-size:clamp(24px,2.8vw,40px)">Nadie escribió reglas, solo ejemplos</h2>
+      <div class="cls" style="margin-top:12px"><input type="text" id="cn0" value="Objeto A"><div class="mv"><button id="cr0">Grabar ejemplos (mantener presionado)</button><span class="n" id="cc0">0 ejemplos</span></div><span class="pbar"><i id="cp0" style="width:0"></i></span></div>
+      <div class="cls"><input type="text" id="cn1" value="Objeto B"><div class="mv"><button id="cr1">Grabar ejemplos (mantener presionado)</button><span class="n" id="cc1">0 ejemplos</span></div><span class="pbar"><i id="cp1" style="width:0"></i></span></div>
+      <p class="note">Todo ocurre en este computador, sin conexión. El modelo compara cada imagen nueva con los ejemplos grabados y responde con la clase de los más parecidos. Probar con un objeto que nunca vio: igual elige una de las dos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b2" data-b="2">
+  <p class="k">Límites</p>
+  <h2>Cuando aprende mal</h2>
+  <div class="g" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    <div>
+      <canvas class="cv" id="ofc"></canvas>
+      <div class="row two" style="border-top:0"><span>Complejidad del modelo</span><input id="ofd" type="range" min="1" max="9" step="1" value="1"><output id="ofdo"></output></div>
+      <div class="mv"><button id="oft">Mostrar ejemplos nuevos</button></div>
+    </div>
+    <div class="txt">
+      <p class="out" id="ofo" style="margin-top:0"></p>
+      <ul style="margin-top:14px">
+        <li><b>Sobreajuste</b>El modelo memoriza los ejemplos en vez de captar la tendencia. Acierta en lo que ya vio y falla en lo nuevo.</li>
+        <li><b>Sesgo en los datos</b>El modelo repite lo que hay en sus ejemplos. En 2018 se supo que Amazon descartó un sistema de selección de personal que, entrenado con contrataciones pasadas, penalizaba los currículums de mujeres.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOQUE 3 : generar ===== -->
+<section class="s b3" id="generar" data-b="3">
+  <span class="tm">Modelos generativos · 20 min</span>
+  <p class="k">Concepto previo</p>
+  <h2>Distribución y probabilidad</h2>
+  <p class="sub">Una distribución dice qué es frecuente y qué es raro. Las estaturas de esta sala: casi todas cerca del promedio, pocas muy bajas o muy altas.</p>
+  <div class="g" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    <canvas class="cv" id="gbc"></canvas>
+    <div class="txt">
+      <div class="mv"><button id="gb1">Soltar 20 bolitas</button><button id="gb2">Soltar 300</button><button id="gbg">Generar ejemplos nuevos</button><button id="gbr">Reiniciar</button></div>
+      <p class="out" id="gbo"></p>
+      <ul style="margin-top:10px">
+        <li><b>Aprender</b>Un modelo generativo observa muchos datos y aprende esa forma.</li>
+        <li><b>Generar</b>Luego saca ejemplos nuevos de la misma forma: se parecen a los reales, pero no son copias.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Texto</p>
+  <h2>Las palabras como números</h2>
+  <div class="g half" style="margin-top:10px">
+    <div class="txt">
+      <p><strong>Tokens.</strong> El texto se corta en piezas y cada pieza recibe un número.</p>
+      <div class="inp"><input id="tki" type="text" value="La inteligencia artificial aprende de ejemplos" autocomplete="off"></div>
+      <div class="toks" id="tko"></div>
+      <p class="note">Tokenizador simplificado. Los reales usan piezas aprendidas de los datos, pero la idea es la misma.</p>
+    </div>
+    <div class="txt">
+      <p><strong>Embeddings.</strong> Cada token se convierte en un vector. Palabras parecidas quedan cerca en el mapa, y las direcciones tienen significado.</p>
+      <svg id="emb" viewBox="0 0 520 330" style="width:100%;display:block;border:1px solid #ddd"></svg>
+      <p class="note">Rey menos hombre más mujer queda cerca de reina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Modelos de lenguaje</p>
+  <h2>Predecir la siguiente palabra</h2>
+  <p class="sub">Un modelo de lenguaje es un autocompletado gigantesco. Después de la instrucción calcula qué palabra es más probable, la agrega y repite.</p>
+  <div class="g half">
+    <div>
+      <p class="gen" id="nwt"></p>
+      <div class="mv"><button id="nwn">Siguiente palabra</button><button id="nwa">Completar</button><button id="nwr">Reiniciar</button></div>
+    </div>
+    <div>
+      <p class="k" style="margin-bottom:6px">Palabras candidatas</p>
+      <div id="nwc"></div>
+      <p class="note">Probabilidades ilustrativas. Un modelo real evalúa decenas de miles de candidatas en cada paso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Transformer · 2017</p>
+  <h2>Atención</h2>
+  <p class="sub">Cada palabra mira a las demás para entender su contexto. La misma palabra significa cosas distintas según con quién esté.</p>
+  <div class="mv" id="ats"><span>Frase</span><button data-s="0" class="on">1</button><button data-s="1">2</button></div>
+  <div class="att" id="att"><svg id="atsvg"></svg><div id="atw"></div></div>
+  <p class="out" id="ato"></p>
+  <p class="note">Pesos ilustrativos. Pasar el cursor o hacer clic sobre una palabra: el grosor de cada línea indica cuánta atención le presta a las demás.</p>
+  <div class="links"><a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Transformer Explainer (con conexión)</a></div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Modelos de lenguaje</p>
+  <h2>De predecir palabras a conversar</h2>
+  <div class="flow" style="margin-top:20px">
+    <div><svg class="ic" data-i="book"></svg><b>1. Preentrenamiento</b><span>El modelo lee enormes cantidades de texto y aprende a predecir la siguiente palabra. Aquí adquiere lenguaje y conocimiento general.</span></div>
+    <i></i>
+    <div><svg class="ic" data-i="chat"></svg><b>2. Ajuste</b><span>Se entrena con ejemplos de diálogos e instrucciones bien respondidas, evaluadas por personas.</span></div>
+    <i></i>
+    <div class="res"><svg class="ic" data-i="people"></svg><b>3. Uso</b><span>Responde a lo que se le pide. Sigue siendo el mismo mecanismo: predecir la siguiente palabra.</span></div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Límites</p>
+  <h2>Por qué se equivoca</h2>
+  <p class="sub">El modelo genera lo plausible, no lo verificado. No consulta una base de datos: continúa el texto con lo más probable.</p>
+  <div class="cards three">
+    <div><svg class="ic" data-i="search"></svg><b>Alucinación</b><span>Una respuesta bien escrita, segura y falsa: una cita, una fecha o una persona que no existe.</span></div>
+    <div><svg class="ic" data-i="clock"></svg><b>Fecha de corte</b><span>El modelo conoce el mundo hasta el día en que terminó su entrenamiento, salvo que pueda buscar en la web.</span></div>
+    <div><svg class="ic" data-i="check"></svg><b>Verificar</b><span>Lo que importa se comprueba en una fuente independiente.</span></div>
+  </div>
+  <div class="pendbox"><span class="w">Demo en vivo</span><span class="t">Pedir a un chatbot un dato muy específico y difícil de comprobar, como la biografía de una persona poco conocida, y revisar la respuesta con la sala.</span></div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Concepto clave</p>
+  <h2>El espacio latente</h2>
+  <p class="sub">Latente significa oculto: es el mapa interno que el modelo construye para ordenar lo que aprendió.</p>
+  <div class="g" style="grid-template-columns:auto auto minmax(0,1fr);align-items:start">
+    <div><p class="k" style="margin-bottom:6px">Mapa latente</p><canvas class="cv sq" id="ltm" style="width:min(44vh,400px)"></canvas></div>
+    <div><p class="k" style="margin-bottom:6px">Decodificador</p><canvas class="cv sq" id="ltd" style="width:min(44vh,400px)"></canvas></div>
+    <div class="txt">
+      <ul>
+        <li><b>Comprimir</b>Describir una cara con pocas perillas (edad, sonrisa, largo del pelo) en vez de millones de pixeles. Un codificador lleva cada dato a un punto del mapa.</li>
+        <li><b>Reconstruir</b>Un decodificador convierte cualquier punto del mapa en un dato.</li>
+        <li><b>Generar</b>Elegir un punto del mapa y decodificarlo. Los puntos intermedios también son posibles.</li>
+      </ul>
+      <p class="out" id="lto"></p>
+      <p class="note">Arrastrar el punto por el mapa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Imágenes</p>
+  <h2>De ruido a imagen</h2>
+  <p class="sub">Difusión: el modelo aprende a quitar ruido paso a paso. Para generar, parte de ruido puro y lo limpia hasta que aparece una imagen.</p>
+  <div class="g half">
+    <canvas class="cv" id="dfc" style="height:auto;aspect-ratio:4/3;max-width:69vh"></canvas>
+    <div class="txt">
+      <div class="row two" style="border-top:0"><span>Paso</span><input id="dfs" type="range" min="0" max="40" step="1" value="0"><output id="dfo"></output></div>
+      <div class="mv"><button id="dfg">Generar: quitar ruido</button><button id="dft">Entrenar: agregar ruido</button></div>
+      <ul style="margin-top:14px">
+        <li><b>Entrenamiento</b>Se toman imágenes reales, se les agrega ruido y el modelo aprende a deshacerlo.</li>
+        <li><b>Generación</b>El texto de la instrucción guía cada paso de limpieza.</li>
+      </ul>
+      <p class="note">Esquema de la idea, no un modelo real.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Sonido</p>
+  <h2>Audio y música</h2>
+  <p class="sub">Los mismos principios se aplican al sonido: el audio se corta en fragmentos, cada fragmento se convierte en vectores y el modelo predice lo que sigue o limpia ruido.</p>
+  <div class="cards three">
+    <div><svg class="ic" data-i="wave"></svg><b>Voz sintética</b><span>Lectura de texto con voces naturales y clonación de voz a partir de pocos segundos.</span></div>
+    <div><svg class="ic" data-i="chat"></svg><b>Transcripción</b><span>De la voz al texto, en muchos idiomas.</span></div>
+    <div><svg class="ic" data-i="bars"></svg><b>Generación musical</b><span>Música a partir de una descripción escrita o de otro audio.</span></div>
+  </div>
+  <div class="la" data-src="media/ia-audio-ejemplo.mp3"></div>
+</section>
+
+<section class="s b3" data-b="3">
+  <p class="k">Multimodalidad</p>
+  <h2>Alineamiento</h2>
+  <p class="sub">Para el modelo todo termina siendo vectores. Dos vectores están alineados cuando apuntan en la misma dirección: representan lo mismo, aunque uno venga de un texto y el otro de una imagen o de un sonido.</p>
+  <div class="g" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+    <canvas class="cv sq" id="alc"></canvas>
+    <div class="txt">
+      <div class="mv"><button id="als">Paso de entrenamiento</button><button id="ala">Entrenar</button><button id="alr">Reiniciar</button></div>
+      <p class="out" id="alo"></p>
+      <ul style="margin-top:10px">
+        <li><b>Un traductor por modalidad</b>La imagen se corta en parches, el audio en fragmentos, el texto en tokens. Cada trozo pasa a ser una lista de números.</li>
+        <li><b>Entrenamiento con pares</b>Una foto y su descripción: los pares correctos se acercan, los incorrectos se alejan.</li>
+        <li><b>Espacio compartido</b>La foto de un perro, la palabra "perro" y un ladrido quedan en el mismo barrio. CLIP (2021) popularizó este método.</li>
+      </ul>
+      <p class="note">Después de entrenar, hacer clic en una imagen para ver las palabras más cercanas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOQUE 4 : usar ===== -->
+<section class="s b4" id="usar" data-b="4">
+  <span class="tm">Aplicaciones y cierre · 10 min</span>
+  <p class="k">Aplicaciones</p>
+  <h2>IA en el trabajo</h2>
+  <div class="cards three">
+    <div><svg class="ic" data-i="gear"></svg><b>Mantenimiento predictivo</b><span>Sensores de vibración y temperatura anticipan la falla de una máquina.</span></div>
+    <div><svg class="ic" data-i="eye"></svg><b>Inspección visual</b><span>Cámaras detectan defectos en una línea de producción.</span></div>
+    <div><svg class="ic" data-i="truck"></svg><b>Logística</b><span>Rutas, inventario y demanda estimados a partir de datos históricos.</span></div>
+    <div><svg class="ic" data-i="cross"></svg><b>Salud</b><span>Apoyo a la lectura de radiografías y exámenes. La decisión sigue siendo del profesional.</span></div>
+    <div><svg class="ic" data-i="people"></svg><b>Atención de clientes</b><span>Asistentes que responden consultas frecuentes y derivan los casos difíciles.</span></div>
+    <div><svg class="ic" data-i="code"></svg><b>Programación asistida</b><span>Escribir, explicar y revisar código y planillas.</span></div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">Uso</p>
+  <h2>Cómo usarla bien</h2>
+  <div class="two" style="margin-top:12px">
+    <div class="pr bad"><b>Instrucción pobre</b><p>Escribe un correo para un cliente.</p></div>
+    <div class="pr"><b>Instrucción buena</b><p>Soy técnico de mantención en una empresa de climatización. Escribe un correo breve y formal a un cliente para reagendar la visita del jueves al lunes a las 10:00, porque el repuesto llega con atraso. Ofrece disculpas en una frase.</p></div>
+  </div>
+  <div class="tiles4" style="margin-top:24px">
+    <div><svg class="ic" data-i="doc"></svg><b>Dar contexto</b><span>Quién escribe, para quién y con qué fin.</span></div>
+    <div><svg class="ic" data-i="bars"></svg><b>Pedir pasos</b><span>Dividir la tarea y pedir el formato del resultado.</span></div>
+    <div><svg class="ic" data-i="check"></svg><b>Verificar siempre</b><span>Datos, cifras, citas y código se revisan.</span></div>
+    <div><svg class="ic" data-i="lock"></svg><b>Cuidar los datos</b><span>No entregar información sensible de personas ni de la empresa.</span></div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">Límites y riesgos</p>
+  <h2>Lo que hay que tener presente</h2>
+  <div class="cards five" style="margin-top:20px">
+    <div><svg class="ic" data-i="scale"></svg><b>Sesgos</b><span>El modelo repite los sesgos de sus datos.</span></div>
+    <div><svg class="ic" data-i="lock"></svg><b>Privacidad</b><span>Lo que se escribe en un servicio puede quedar almacenado.</span></div>
+    <div><svg class="ic" data-i="book"></svg><b>Derechos de autor</b><span>Los modelos se entrenan con obras de terceros. Es un debate legal abierto.</span></div>
+    <div><svg class="ic" data-i="bolt"></svg><b>Energía</b><span>Entrenar y operar modelos grandes consume electricidad y agua.</span></div>
+    <div><svg class="ic" data-i="people"></svg><b>Empleo</b><span>Cambian las tareas dentro de cada oficio, más que desaparecer oficios completos de un día para otro.</span></div>
+  </div>
+</section>
+
+<section class="s b4" data-b="4">
+  <p class="k">Tendencias</p>
+  <h2>Qué viene</h2>
+  <div class="cards three" style="margin-top:20px">
+    <div><svg class="ic" data-i="gear"></svg><b>Agentes</b><span>Modelos que no solo responden: ejecutan tareas de varios pasos, usan programas y navegan por la web.</span></div>
+    <div><svg class="ic" data-i="layers"></svg><b>Multimodalidad</b><span>Un mismo modelo que lee, ve, escucha y habla.</span></div>
+    <div><svg class="ic" data-i="phone"></svg><b>Modelos pequeños</b><span>Modelos que corren en el teléfono o en el computador, sin enviar datos a la nube.</span></div>
+  </div>
+</section>
+
+<section class="s dark b0" data-b="4">
+  <p class="k">Cierre</p>
+  <h2>Tres ideas</h2>
+  <ol class="les">
+    <li>La IA aprende de ejemplos, no de reglas escritas a mano.</li>
+    <li>Las ideas tienen ochenta años. Lo nuevo es la escala: datos, cómputo y algoritmos.</li>
+    <li>Es una herramienta potente que genera lo plausible. Lo que importa se verifica.</li>
+  </ol>
+  <svg class="tline" data-p="0" data-dark="1" style="margin-top:26px"></svg>
+</section>
+
+<!-- cierre -->
+<section class="s b0" data-b="4">
+  <span class="tm">Preguntas</span>
+  <p class="k">Rodrigo F. Cádiz</p>
+  <div class="g" style="grid-template-columns:minmax(0,1.6fr) auto;align-items:center">
+    <div>
+      <h1>rodrigocadiz.com</h1>
+      <div class="links" style="margin-top:26px">
+        <a href="https://rodrigocadiz.com/research/" target="_blank" rel="noopener">Investigación</a>
+        <a href="https://rodrigocadiz.com/music/" target="_blank" rel="noopener">Catálogo de obras</a>
+        <a href="https://rodrigocadiz.com/teaching.html" target="_blank" rel="noopener">Docencia</a>
+        <a href="https://rodrigocadiz.com/talks/Creatividad-IA/" target="_blank" rel="noopener">Charla: IA y creatividad</a>
+        <a href="https://rodrigocadiz.com/contact/" target="_blank" rel="noopener">Contacto</a>
+      </div>
+    </div>
+    <svg id="qr" style="width:min(40vh,340px);height:auto;display:block" aria-label="Código QR de rodrigocadiz.com"></svg>
+  </div>
+</section>
+<script>
+/* ===== utilidades ===== */
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var C1='#9a2b25',C2='#1d4e6f',C3='#8a5320',C4='#2f5d4a',FONT='"Trebuchet MS","Lucida Grande",Verdana,sans-serif';
+function nf(v,d){d=d==null?2:d;if(Math.abs(v)<.5*Math.pow(10,-d))v=0;return v.toFixed(d).replace('.',',').replace('-','−')}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fit(c){var d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return [x,w,h]}
+var RD=[];function reg(f){RD.push(f);f()}
+window.addEventListener('resize',function(){RD.forEach(function(f){f()})});
+window.addEventListener('load',function(){RD.forEach(function(f){f()})});
+function on(id,ev,f){document.getElementById(id).addEventListener(ev,f)}
+function drag(c,f){var d=false;function h(e){var r=c.getBoundingClientRect();f(e.clientX-r.left,e.clientY-r.top,r.width,r.height)}
+  c.addEventListener('pointerdown',function(e){d=true;try{c.setPointerCapture(e.pointerId)}catch(_){ }h(e)});
+  c.addEventListener('pointermove',function(e){if(d)h(e)});
+  c.addEventListener('pointerup',function(){d=false});c.addEventListener('pointercancel',function(){d=false})}
+function setOn(sel,b){$$(sel+' button').forEach(function(x){x.classList.toggle('on',x===b)})}
+
+/* ===== iconos ===== */
+(function(){
+  var I={
+    chat:'<path d="M8 12 H56 V44 H30 L18 54 V44 H8 Z"/><path d="M18 24 H46 M18 33 H38"/>',
+    star:'<path d="M32 6 L39.6 23.5 L58.6 25.3 L44.3 38 L48.5 56.7 L32 47 L15.5 56.7 L19.7 38 L5.4 25.3 L24.4 23.5 Z"/>',
+    pin:'<path d="M32 58 C18 40 14 32 14 24 A18 18 0 0 1 50 24 C50 32 46 40 32 58 Z"/><circle cx="32" cy="24" r="6"/>',
+    mail:'<rect x="6" y="14" width="52" height="36"/><path d="M6 14 L32 36 L58 14"/>',
+    face:'<circle cx="32" cy="32" r="24"/><circle cx="24" cy="26" r="2.5"/><circle cx="40" cy="26" r="2.5"/><path d="M22 40 Q32 48 42 40"/>',
+    net:'<circle cx="10" cy="16" r="5"/><circle cx="10" cy="48" r="5"/><circle cx="32" cy="10" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="54" cy="32" r="5"/><path d="M15 16 L27 11 M15 17 L27 30 M15 47 L27 34 M15 49 L27 54 M37 11 L49 30 M37 32 H49 M37 53 L49 34"/>',
+    chip:'<rect x="16" y="16" width="32" height="32"/><rect x="25" y="25" width="14" height="14"/><path d="M24 16 V6 M32 16 V6 M40 16 V6 M24 58 V48 M32 58 V48 M40 58 V48 M16 24 H6 M16 32 H6 M16 40 H6 M58 24 H48 M58 32 H48 M58 40 H48"/>',
+    db:'<ellipse cx="32" cy="14" rx="20" ry="7"/><path d="M12 14 V50 A20 7 0 0 0 52 50 V14 M12 26 A20 7 0 0 0 52 26 M12 38 A20 7 0 0 0 52 38"/>',
+    gear:'<circle cx="32" cy="32" r="9"/><path d="M32 6 V14 M32 50 V58 M6 32 H14 M50 32 H58 M13.6 13.6 L19.3 19.3 M44.7 44.7 L50.4 50.4 M13.6 50.4 L19.3 44.7 M44.7 19.3 L50.4 13.6"/><circle cx="32" cy="32" r="18"/>',
+    doc:'<path d="M14 6 H40 L50 16 V58 H14 Z"/><path d="M40 6 V16 H50 M22 28 H42 M22 37 H42 M22 46 H34"/>',
+    check:'<circle cx="32" cy="32" r="24"/><path d="M20 33 L29 42 L45 23"/>',
+    book:'<path d="M32 16 C24 10 12 10 6 13 V50 C12 47 24 47 32 53 C40 47 52 47 58 50 V13 C52 10 40 10 32 16 Z"/><path d="M32 16 V53"/>',
+    people:'<circle cx="32" cy="14" r="7"/><path d="M19 45 Q19 25 32 25 Q45 25 45 45"/><circle cx="13" cy="27" r="6"/><path d="M1 56 Q1 37 13 37 Q25 37 25 56"/><circle cx="51" cy="27" r="6"/><path d="M39 56 Q39 37 51 37 Q63 37 63 56"/>',
+    search:'<circle cx="27" cy="27" r="17"/><path d="M40 40 L57 57"/>',
+    clock:'<circle cx="32" cy="32" r="24"/><path d="M32 16 V32 L43 39"/>',
+    wave:'<path d="M4 32 C10 6 18 6 24 32 S38 58 44 32 S56 10 60 32"/>',
+    bars:'<path d="M8 54 V34 M18 54 V14 M28 54 V26 M38 54 V40 M48 54 V20 M58 54 V46"/><path d="M4 56 H60"/>',
+    eye:'<path d="M4 32 Q32 6 60 32 Q32 58 4 32 Z"/><circle cx="32" cy="32" r="9"/>',
+    truck:'<path d="M4 16 H38 V44 H4 Z M38 26 H50 L60 36 V44 H38"/><circle cx="16" cy="48" r="6"/><circle cx="48" cy="48" r="6"/>',
+    cross:'<path d="M24 8 H40 V24 H56 V40 H40 V56 H24 V40 H8 V24 H24 Z"/>',
+    code:'<path d="M22 18 L8 32 L22 46 M42 18 L56 32 L42 46 M36 12 L28 52"/>',
+    lock:'<rect x="12" y="28" width="40" height="28"/><path d="M20 28 V20 A12 12 0 0 1 44 20 V28"/><circle cx="32" cy="42" r="3"/>',
+    scale:'<path d="M32 8 V56 M16 56 H48 M10 18 H54"/><path d="M10 18 L3 36 A8 5 0 0 0 17 36 Z M54 18 L47 36 A8 5 0 0 0 61 36 Z"/>',
+    bolt:'<path d="M36 4 L14 36 H30 L26 60 L50 26 H34 Z"/>',
+    layers:'<path d="M32 6 L58 20 L32 34 L6 20 Z"/><path d="M6 32 L32 46 L58 32 M6 44 L32 58 L58 44"/>',
+    phone:'<rect x="18" y="4" width="28" height="56" rx="4"/><path d="M28 52 H36"/>'
+  };
+  $$('svg.ic[data-i]').forEach(function(s){s.setAttribute('viewBox','0 0 64 64');s.setAttribute('aria-hidden','true');s.innerHTML=I[s.dataset.i]||''});
+})();
+
+/* ===== navegación (igual a la charla de Talca) ===== */
+var CUR=0;
+(function(){
+  var S=$$('section.s'),bar=$$('#bar a[data-b]'),prog=$('#prog'),cnt=$('#cnt');
+  function go(i){i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth'})}
+  function clearYt(y){y.classList.remove('live');$$('iframe,video',y).forEach(function(f){y.removeChild(f)})}
+  function stop(sec){$$('.yt.live',sec).forEach(clearYt);$$('audio',sec).forEach(function(v){v.pause()})}
+  function mark(i){if(i!==CUR)stop(S[CUR]);CUR=i;var b=S[i].dataset.b;
+    bar.forEach(function(a){a.classList.toggle('on',a.dataset.b===b)});
+    prog.style.width=((i+1)/S.length*100)+'%';cnt.textContent=(i+1)+' / '+S.length}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(S.indexOf(e.target))})},{threshold:.55});
+  S.forEach(function(s){io.observe(s)});mark(0);
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||(k===' '&&t!=='BUTTON')){e.preventDefault();go(CUR+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(CUR-1)}
+    else if(k==='Home'){e.preventDefault();go(0)}
+    else if(k==='End'){e.preventDefault();go(S.length-1)}
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}
+  });
+  /* YouTube: carga al hacer clic. Sin conexión: si existe media/yt/<ID>.mp4 se usa ese archivo */
+  $$('.yt').forEach(function(y){
+    var id=y.dataset.id,b=document.createElement('span');b.className='loc';b.textContent='Local';y.appendChild(b);
+    var t=document.createElement('video');t.preload='metadata';t.addEventListener('loadedmetadata',function(){y.dataset.local=id;y.classList.add('haslocal')});t.src='media/yt/'+id+'.mp4';
+    var im=new Image();im.onload=function(){if(im.naturalWidth>200)y.style.backgroundImage='url('+im.src+')'};im.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+    y.addEventListener('click',function(){
+      if(y.classList.contains('live'))return;
+      if(y.dataset.local===id){var v=document.createElement('video');v.controls=true;v.autoplay=true;v.playsInline=true;v.src='media/yt/'+id+'.mp4';y.appendChild(v);y.classList.add('live');return}
+      if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank');return}
+      var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;y.appendChild(f);y.classList.add('live')});
+  });
+  /* al soltar un deslizador o una casilla, el teclado vuelve a mover las láminas */
+  document.addEventListener('change',function(e){var t=e.target;if(t&&t.tagName==='INPUT'&&(t.type==='range'||t.type==='checkbox'))t.blur()});
+  /* audio local opcional */
+  $$('.la[data-src]').forEach(function(d){var a=document.createElement('audio');a.controls=true;a.preload='metadata';
+    a.addEventListener('loadedmetadata',function(){d.classList.remove('missing');d.innerHTML='';d.appendChild(a)});
+    d.classList.add('missing');d.innerHTML='Espacio para un ejemplo de audio propio. Archivo esperado: <code>'+d.dataset.src+'</code>';a.src=d.dataset.src});
+})();
+
+/* ===== línea de tiempo ===== */
+(function(){
+  var MS=[[1943,'Neurona artificial',1],[1950,'Turing',1],[1956,'Dartmouth',1],[1958,'Perceptrón',1],
+    [1966,'ELIZA',2],[1968,'2001: Odisea del espacio',2],[1969,'Límites del perceptrón',2],
+    [1980,'Sistemas expertos',3],[1986,'Retropropagación',3],[1989,'Dígitos manuscritos',3],
+    [1997,'Deep Blue',4],[2009,'ImageNet',4],[2012,'AlexNet',4],
+    [2013,'word2vec',5],[2014,'GAN',5],[2016,'AlphaGo',5],[2017,'Transformer',5],
+    [2018,'BERT y GPT',6],[2020,'GPT-3 y difusión',6],[2021,'AlphaFold 2',6],[2022,'ChatGPT',6],[2024,'Premios Nobel',6]];
+  var PM=[[1995,'Redes neuronales y lógica difusa',3],[2006,'Doctorado: lógica difusa y música',4],[2018,'Stanford y CreativAI UC',6],[2021,'Primera obra con IA en Chile',6]];
+  function X(y){return 40+(y-1940)/(2027-1940)*1040}
+  $$('svg.tline').forEach(function(el){
+    var p=+el.dataset.p,dk=!!el.dataset.dark,W=1120,cnt=MS.filter(function(m){return m[2]===p}).length,pm=PM.filter(function(m){return p===7||m[2]===p}),ay=p?60+Math.max(cnt-1,0)*24:46,H=p?ay+34+(pm.length?pm.length*22+8:0):92,pc=dk?'#f0a8a2':C1,s='';
+    var fg=dk?'#fff':'#111',dim=dk?'rgba(255,255,255,.45)':'#bdbdbd',acc=dk?'#fff':C2,soft=dk?'rgba(255,255,255,.7)':'#888';
+    el.setAttribute('viewBox','0 0 '+W+' '+H);el.setAttribute('font-family','Trebuchet MS,sans-serif');
+    [[1974,1980],[1987,1993]].forEach(function(w){var a=X(w[0]),b=X(w[1]);
+      s+='<rect x="'+a+'" y="'+(ay-26)+'" width="'+(b-a)+'" height="26" fill="'+(dk?'rgba(120,170,210,.4)':'rgba(29,78,111,.18)')+'"/>';
+      s+='<text x="'+((a+b)/2)+'" y="'+(ay-9)+'" text-anchor="middle" font-size="12" fill="'+(dk?'#d6e8f5':C2)+'">Invierno</text>'});
+    s+='<line x1="30" y1="'+ay+'" x2="1090" y2="'+ay+'" stroke="'+fg+'" stroke-width="2"/>';
+    for(var y=1940;y<=2020;y+=10){s+='<line x1="'+X(y)+'" y1="'+ay+'" x2="'+X(y)+'" y2="'+(ay+7)+'" stroke="'+fg+'" stroke-width="1.5"/><text x="'+X(y)+'" y="'+(ay+24)+'" text-anchor="middle" font-size="13" fill="'+soft+'">'+y+'</text>'}
+    var idx=0;
+    MS.forEach(function(m){var x=X(m[0]);
+      if(!p){s+='<circle cx="'+x+'" cy="'+ay+'" r="5.5" fill="'+acc+'"/>';return}
+      if(m[2]!==p){s+='<circle cx="'+x+'" cy="'+ay+'" r="4" fill="'+dim+'"/>';return}
+      var ty=ay-42-idx*24,an=x>860?'end':(x<170?'start':'middle'),tx=an==='end'?x+4:(an==='start'?x-4:x);idx++;
+      s+='<line x1="'+x+'" y1="'+(ay-8)+'" x2="'+x+'" y2="'+(ty+6)+'" stroke="'+acc+'" stroke-width="1.5"/>';
+      s+='<circle cx="'+x+'" cy="'+ay+'" r="7.5" fill="'+acc+'"/>';
+      s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+an+'" font-size="16" font-weight="700" fill="'+fg+'">'+m[0]+' <tspan font-weight="400">'+m[1]+'</tspan></text>'});
+    if(!p)PM.forEach(function(m){var x=X(m[0]);s+='<rect x="'+(x-5)+'" y="'+(ay-20)+'" width="10" height="10" transform="rotate(45 '+x+' '+(ay-15)+')" fill="'+pc+'"/>'});
+    else pm.forEach(function(m,j){var x=X(m[0]),cy=ay+42+j*22,en=x>700;
+      s+='<line x1="'+x+'" y1="'+(ay+30)+'" x2="'+x+'" y2="'+cy+'" stroke="'+pc+'" stroke-width="1.5" opacity=".5"/>';
+      s+='<rect x="'+(x-6)+'" y="'+(cy-6)+'" width="12" height="12" transform="rotate(45 '+x+' '+cy+')" fill="'+pc+'"/>';
+      s+='<text x="'+(en?x-13:x+13)+'" y="'+(cy+5)+'" text-anchor="'+(en?'end':'start')+'" font-size="16" font-weight="700" fill="'+pc+'">'+m[0]+' <tspan font-weight="400">'+m[1]+'</tspan></text>'});
+    el.innerHTML=s});
+})();
+
+/* ===== ELIZA mínima ===== */
+(function(){
+  var box=$('#elz'),inp=$('#elzi');if(!box)return;
+  var REF={mi:'tu',mis:'tus',me:'te',yo:'tú',estoy:'estás',soy:'eres',tengo:'tienes',puedo:'puedes',quiero:'quieres'};
+  function refl(t){return t.replace(/[.!?¡¿,;]+$/,'').split(/\s+/).map(function(w){return REF[w]||w}).join(' ')}
+  var R=[
+    [/\b(hola|buenas|buenos d[ií]as)\b/,function(){return 'Hola. ¿Qué te trae por aquí?'},'si hay un saludo, saludar y preguntar'],
+    [/\bme siento (.+)/,function(m){return '¿Por qué te sientes '+refl(m[1])+'?'},'"me siento X" produce "¿Por qué te sientes X?"'],
+    [/\b(?:estoy|ando) (.+)/,function(m){return '¿Desde cuándo estás '+refl(m[1])+'?'},'"estoy X" produce "¿Desde cuándo estás X?"'],
+    [/\bmis? (mam[aá]|pap[aá]|madre|padre|familia|jefe|jefa|trabajo|pareja|hijos?|hijas?|amigos?)/,function(m){return 'Cuéntame más sobre tu '+m[1]+'.'},'si se menciona a alguien cercano, pedir más detalles'],
+    [/\bno puedo (.+)/,function(m){return '¿Qué te impide '+refl(m[1])+'?'},'"no puedo X" produce "¿Qué te impide X?"'],
+    [/\bquiero (.+)/,function(m){return '¿Para qué quieres '+refl(m[1])+'?'},'"quiero X" produce "¿Para qué quieres X?"'],
+    [/\bporque\b/,function(){return '¿Es esa la verdadera razón?'},'si aparece "porque", dudar de la razón'],
+    [/\b(siempre|nunca|todos|nadie)\b/,function(){return '¿Puedes dar un ejemplo concreto?'},'si aparece "siempre" o "nunca", pedir un ejemplo'],
+    [/\b(computador|computadora|m[aá]quinas?|robots?|inteligencia artificial)\b/,function(){return '¿Te preocupan las máquinas?'},'si se mencionan máquinas, preguntar por ellas'],
+    [/\?\s*$/,function(){return '¿Por qué lo preguntas?'},'si el texto es una pregunta, devolver otra pregunta']];
+  var DEF=['Continúa, por favor.','¿Qué te hace decir eso?','Cuéntame más.','¿Cómo te hace sentir eso?'],di=0;
+  function add(t,u,rule){var p=document.createElement('p');if(u)p.className='u';p.textContent=t;if(rule){var s=document.createElement('small');s.textContent='Regla: '+rule;p.appendChild(s)}box.appendChild(p);box.scrollTop=box.scrollHeight}
+  function send(){var t=inp.value.trim();if(!t)return;inp.value='';add(t,true);var l=t.toLowerCase();
+    for(var i=0;i<R.length;i++){var m=l.match(R[i][0]);if(m){add(R[i][1](m),false,R[i][2]);return}}
+    add(DEF[di++%DEF.length],false,'ninguna palabra conocida: frase comodín')}
+  add('Hola, soy ELIZA. ¿Cuál es tu problema?',false);
+  on('elzb','click',send);inp.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+})();
+
+/* ===== árbol de reglas ===== */
+(function(){
+  var c=$('#rtc');if(!c)return;var d=2;
+  function draw(){var f=fit(c),x=f[0],W=f[1],H=f[2],lv=d,dy=(H-36)/Math.max(lv-1,1);
+    x.strokeStyle='#999';x.lineWidth=1;
+    function node(cx,cy,l,span){if(l<lv){var ny=cy+dy,a=cx-span/2,b=cx+span/2;x.beginPath();x.moveTo(cx,cy);x.lineTo(a,ny);x.moveTo(cx,cy);x.lineTo(b,ny);x.stroke();node(a,ny,l+1,span/2);node(b,ny,l+1,span/2)}
+      var s=Math.max(3,Math.min(16,W/Math.pow(2,l)/1.6));x.fillStyle=l===lv?C2:'#111';x.fillRect(cx-s/2,cy-s/2,s,s)}
+    node(W/2,18,1,W/2-10);
+    var n=Math.pow(2,d)-1;$('#rtn').textContent='Reglas escritas a mano: '+n+(d>=8?'. Inmanejable.':'')}
+  on('rtadd','click',function(){if(d<8)d++;draw()});on('rtres','click',function(){d=2;draw()});reg(draw);
+})();
+
+/* ===== ImageNet ===== */
+(function(){
+  var el=$('#inet');if(!el)return;var D=[[2010,28.2],[2011,25.8],[2012,16.4],[2013,11.7],[2014,6.7],[2015,3.6],[2016,3.0],[2017,2.3]],s='',B=250,K=220/30;
+  D.forEach(function(d,i){var x=30+i*64,h=d[1]*K,col=d[0]<2012?'#a8a8a8':(d[0]===2012?C1:C2);
+    s+='<rect x="'+x+'" y="'+(B-h)+'" width="44" height="'+h+'" fill="'+col+'"/>';
+    s+='<text x="'+(x+22)+'" y="'+(B-h-7)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#111">'+nf(d[1],1)+'</text>';
+    s+='<text x="'+(x+22)+'" y="'+(B+20)+'" text-anchor="middle" font-size="14" fill="#555">'+d[0]+'</text>'});
+  var hy=B-5.1*K;
+  s+='<line x1="20" y1="'+hy+'" x2="545" y2="'+hy+'" stroke="#111" stroke-width="1.5" stroke-dasharray="6 5"/>';
+  s+='<text x="545" y="'+(hy-8)+'" text-anchor="end" font-size="14" fill="#111">Persona: 5,1</text>';
+  s+='<text x="180" y="'+(B-16.4*K-28)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+C1+'">AlexNet</text>';
+  s+='<line x1="20" y1="'+B+'" x2="545" y2="'+B+'" stroke="#111" stroke-width="2"/>';
+  el.setAttribute('font-family','Trebuchet MS,sans-serif');el.innerHTML=s;
+})();
+
+/* ===== recta que se ajusta ===== */
+(function(){
+  var c=$('#lfc');if(!c)return;var r=rng(11),P=[],A=$('#lfa'),Bq=$('#lfb'),tm=null;
+  for(var i=0;i<16;i++){var px=.05+r()*.9;P.push([px,.2+.55*px+(r()-.5)*.16])}
+  function err(m,b){var e=0;P.forEach(function(p){var d=m*p[0]+b-p[1];e+=d*d});return e/P.length}
+  function draw(){var m=+A.value,b=+Bq.value,f=fit(c),x=f[0],W=f[1],H=f[2],pad=26;
+    function mx(v){return pad+v*(W-2*pad)}function my(v){return H-pad-v*(H-2*pad)}
+    x.strokeStyle='#111';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,pad/2);x.lineTo(pad,H-pad);x.lineTo(W-pad/2,H-pad);x.stroke();
+    x.save();x.beginPath();x.rect(pad,6,W-2*pad,H-pad-6);x.clip();
+    x.strokeStyle='#bbb';x.lineWidth=1.5;P.forEach(function(p){x.beginPath();x.moveTo(mx(p[0]),my(p[1]));x.lineTo(mx(p[0]),my(m*p[0]+b));x.stroke()});
+    x.strokeStyle=C1;x.lineWidth=3.5;x.beginPath();x.moveTo(mx(-.1),my(-.1*m+b));x.lineTo(mx(1.1),my(1.1*m+b));x.stroke();x.restore();
+    x.fillStyle='#111';P.forEach(function(p){x.beginPath();x.arc(mx(p[0]),my(p[1]),5.5,0,7);x.fill()});
+    var e=err(m,b);$('#lfe').textContent=nf(e,3);$('#lfp').style.width=Math.min(100,e/.35*100)+'%';$('#lfao').textContent=nf(m,2);$('#lfbo').textContent=nf(b,2)}
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  var m0=-.4,b0=.9;
+  A.addEventListener('input',function(){stop();draw()});Bq.addEventListener('input',function(){stop();draw()});
+  on('lfauto','click',function(){stop();var n=0;m0=+A.value;b0=+Bq.value;tm=setInterval(function(){var gm=0,gb=0;
+    P.forEach(function(p){var d=m0*p[0]+b0-p[1];gm+=2*d*p[0];gb+=2*d});gm/=P.length;gb/=P.length;
+    m0-=.45*gm;b0-=.45*gb;A.value=m0;Bq.value=b0;draw();if(++n>220)stop()},40)});
+  on('lfres','click',function(){stop();A.value=-.4;Bq.value=.9;draw()});reg(draw);
+})();
+
+/* ===== matriz por vector ===== */
+(function(){
+  var M=[[1,0,2],[3,1,0],[0,2,1]],V=[2,1,3],mm=$('#mxm');if(!mm)return;var mv=$('#mxv'),mr=$('#mxr'),r=-1;
+  M.forEach(function(row){row.forEach(function(v){var s=document.createElement('span');s.textContent=v;mm.appendChild(s)})});
+  V.forEach(function(v){var s=document.createElement('span');s.textContent=v;mv.appendChild(s)});
+  M.forEach(function(row){var s=document.createElement('span');s.className='r';s.textContent=row.reduce(function(a,w,i){return a+w*V[i]},0);mr.appendChild(s)});
+  function show(){$$('span',mm).forEach(function(s,i){s.classList.toggle('h',Math.floor(i/3)===r)});
+    $$('span',mv).forEach(function(s){s.classList.toggle('v',r>=0&&r<3)});
+    $$('span',mr).forEach(function(s,i){s.classList.toggle('done',i<=r)});
+    var t=$('#mxt');
+    if(r<0)t.textContent='Cada fila de la planilla es una receta distinta para combinar la lista.';
+    else if(r<3){var row=M[r];t.innerHTML='Fila '+(r+1)+': '+row.map(function(w,i){return w+'×'+V[i]}).join(' + ')+' = <b>'+row.reduce(function(a,w,i){return a+w*V[i]},0)+'</b>'}
+    else t.textContent='Tres sumas ponderadas: eso es multiplicar una matriz por un vector.'}
+  on('mxn','click',function(){r=r>=3?0:r+1;show()});on('mxres','click',function(){r=-1;show()});show();
+})();
+
+/* ===== neurona ===== */
+(function(){
+  var c=$('#nec');if(!c)return;
+  function draw(){var f=fit(c),x=f[0],W=f[1],H=f[2],X=[],Wt=[],sum=0,th=+$('#nth').value;
+    for(var i=0;i<3;i++){X[i]=$('#nx'+i).checked?1:0;Wt[i]=+$('#nw'+i).value;sum+=X[i]*Wt[i];$('#no'+i).textContent=nf(Wt[i],1)}
+    $('#noth').textContent=nf(th,1);var act=sum>=th,nx=W*.6,ny=H*.5,nr=Math.min(H*.17,62),ix=W*.12;
+    for(i=0;i<3;i++){var iy=H*(.2+.3*i);x.globalAlpha=X[i]?1:.25;x.strokeStyle=Wt[i]>=0?C2:C1;x.lineWidth=1+Math.abs(Wt[i])*3;x.beginPath();x.moveTo(ix,iy);x.lineTo(nx,ny);x.stroke();x.globalAlpha=1;
+      x.fillStyle=X[i]?'#111':'#fff';x.strokeStyle='#111';x.lineWidth=2;x.beginPath();x.arc(ix,iy,20,0,7);x.fill();x.stroke();
+      x.fillStyle=X[i]?'#fff':'#111';x.font='700 18px '+FONT;x.textAlign='center';x.textBaseline='middle';x.fillText(X[i],ix,iy+1);
+      var lx=ix+(nx-ix)*.42,ly=iy+(ny-iy)*.42;x.fillStyle='#fff';x.fillRect(lx-28,ly-13,56,26);x.fillStyle=Wt[i]>=0?C2:C1;x.font='700 16px '+FONT;x.fillText('×'+nf(Wt[i],1),lx,ly+1)}
+    x.strokeStyle='#111';x.lineWidth=3;x.beginPath();x.moveTo(nx+nr,ny);x.lineTo(W*.92,ny);x.stroke();x.beginPath();x.moveTo(W*.92,ny);x.lineTo(W*.92-12,ny-7);x.lineTo(W*.92-12,ny+7);x.closePath();x.fillStyle='#111';x.fill();
+    x.fillStyle=act?C4:'#fff';x.strokeStyle=act?C4:'#111';x.lineWidth=3;x.beginPath();x.arc(nx,ny,nr,0,7);x.fill();x.stroke();
+    x.fillStyle=act?'#fff':'#111';x.font='14px '+FONT;x.fillText('Suma',nx,ny-nr*.42);x.font='700 '+Math.round(nr*.55)+'px '+FONT;x.fillText(nf(sum,1),nx,ny+nr*.14);
+    x.fillStyle='#555';x.font='14px '+FONT;x.fillText('Umbral '+nf(th,1),nx,ny+nr+18);
+    x.fillStyle=act?C4:'#777';x.font='700 15px '+FONT;x.fillText(act?'Se activa: 1':'No se activa: 0',(nx+nr+W*.92)/2,ny-18);
+    $('#nout').innerHTML='Suma: <b>'+nf(sum,1)+'</b>. Umbral: '+nf(th,1)+'. '+(act?'La neurona se activa: voy al asado.':'La neurona no se activa: me quedo en casa.')}
+  ['nx0','nx1','nx2','nw0','nw1','nw2','nth'].forEach(function(id){on(id,'input',draw);on(id,'change',draw)});reg(draw);
+})();
+
+/* ===== red neuronal pequeña ===== */
+(function(){
+  var c=$('#nnc');if(!c)return;var kind='circulo',Hn=4,D=[],W1,b1,W2,b2,ep=0,run=null,seed=3,off=document.createElement('canvas');off.width=off.height=60;
+  function data(){var r=rng(5),out=[];while(out.length<150){var a=r()*2-1,b=r()*2-1,y;
+      if(kind==='lineal'){var v=a+.8*b;if(Math.abs(v)<.12)continue;y=v>0?1:0}
+      else if(kind==='circulo'){var q=Math.sqrt(a*a+b*b);if(Math.abs(q-.58)<.07)continue;y=q<.58?1:0}
+      else{if(Math.abs(a)<.08||Math.abs(b)<.08)continue;y=a*b>0?1:0}
+      out.push([a,b,y])}D=out}
+  function init(){var r=rng(seed++);W1=[];b1=[];W2=[];for(var j=0;j<Hn;j++){W1.push([(r()*2-1)*1.5,(r()*2-1)*1.5]);b1.push((r()*2-1)*.5);W2.push((r()*2-1))}b2=0;ep=0}
+  function fw(a,b,h){var s=b2;for(var j=0;j<Hn;j++){var t=Math.tanh(W1[j][0]*a+W1[j][1]*b+b1[j]);if(h)h[j]=t;s+=W2[j]*t}return 1/(1+Math.exp(-s))}
+  function epoch(){var lr=.08,h=[];for(var n=0;n<D.length;n++){var d=D[(n*37+ep*11)%D.length],o=fw(d[0],d[1],h),g=o-d[2];
+      for(var j=0;j<Hn;j++){var gh=g*W2[j]*(1-h[j]*h[j]);W2[j]-=lr*g*h[j];W1[j][0]-=lr*gh*d[0];W1[j][1]-=lr*gh*d[1];b1[j]-=lr*gh}b2-=lr*g}ep++}
+  function acc(){var k=0;D.forEach(function(d){if((fw(d[0],d[1])>.5?1:0)===d[2])k++});return k/D.length}
+  function draw(){var f=fit(c),x=f[0],W=f[1],H=f[2],o=off.getContext('2d'),im=o.createImageData(60,60);
+    for(var j=0;j<60;j++)for(var i=0;i<60;i++){var p=fw((i+.5)/30*1.1-1.1,1.1-(j+.5)/30*1.1),k=(j*60+i)*4;
+      im.data[k]=255*.5+(154*p+29*(1-p))*.5;im.data[k+1]=255*.5+(43*p+78*(1-p))*.5;im.data[k+2]=255*.5+(37*p+111*(1-p))*.5;im.data[k+3]=255}
+    o.putImageData(im,0,0);x.imageSmoothingEnabled=true;x.drawImage(off,0,0,W,H);
+    D.forEach(function(d){x.beginPath();x.arc((d[0]+1.1)/2.2*W,(1.1-d[1])/2.2*H,4.5,0,7);x.fillStyle=d[2]?C1:C2;x.fill();x.strokeStyle='#fff';x.lineWidth=1.2;x.stroke()});
+    $('#nnout').innerHTML='Vueltas de entrenamiento: '+ep+'. Aciertos: <b>'+Math.round(acc()*100)+' %</b>'}
+  function stop(){if(run){cancelAnimationFrame(run);run=null}$('#nngo').textContent='Entrenar'}
+  function loop(){for(var i=0;i<6;i++)epoch();draw();if(ep>=900){stop();return}run=requestAnimationFrame(loop)}
+  on('nngo','click',function(){if(run){stop();return}$('#nngo').textContent='Detener';run=requestAnimationFrame(loop)});
+  on('nnres','click',function(){stop();init();draw()});
+  $$('#nnd button').forEach(function(b){b.addEventListener('click',function(){stop();kind=b.dataset.d;setOn('#nnd',b);data();init();draw()})});
+  $$('#nnh button').forEach(function(b){b.addEventListener('click',function(){stop();Hn=+b.dataset.h;setOn('#nnh',b);init();draw()})});
+  data();init();reg(draw);
+})();
+
+/* ===== pendiente ===== */
+var EF=function(v){return .06*(v-1.5)*(v-1.5)+.15},EG=function(v){return .12*(v-1.5)};
+function curveAxes(x,W,H){var pad=24,mx=function(v){return pad+(v+4)/10*(W-2*pad)},my=function(v){return H-pad-v/2.2*(H-2*pad)};
+  x.strokeStyle='#111';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,8);x.lineTo(pad,H-pad);x.lineTo(W-8,H-pad);x.stroke();
+  x.fillStyle='#777';x.font='13px '+FONT;x.textAlign='left';x.textBaseline='alphabetic';x.fillText('Error',pad+8,20);x.textAlign='right';x.fillText('Posición de la perilla',W-10,H-6);
+  x.strokeStyle='#111';x.lineWidth=3;x.beginPath();for(var i=0;i<=100;i++){var v=-4+i/10;if(i)x.lineTo(mx(v),my(EF(v)));else x.moveTo(mx(v),my(EF(v)))}x.stroke();
+  return [mx,my,pad]}
+(function(){
+  var c=$('#slc');if(!c)return;var x0=-2.5;
+  function draw(){var f=fit(c),x=f[0],W=f[1],H=f[2],a=curveAxes(x,W,H),mx=a[0],my=a[1],s=EG(x0),y0=EF(x0);
+    x.strokeStyle=C1;x.lineWidth=3;x.beginPath();x.moveTo(mx(x0-1.6),my(y0-1.6*s));x.lineTo(mx(x0+1.6),my(y0+1.6*s));x.stroke();
+    x.fillStyle=C1;x.beginPath();x.arc(mx(x0),my(y0),10,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+    var t;if(Math.abs(s)<.02)t='Pendiente: <b>0</b>. Es el fondo: el error no puede bajar más.';
+    else if(s>0)t='Pendiente: <b>'+nf(s,2)+'</b>, positiva. Hacia la derecha el error sube: conviene mover la perilla a la izquierda.';
+    else t='Pendiente: <b>'+nf(s,2)+'</b>, negativa. Hacia la derecha el error baja: conviene mover la perilla a la derecha.';
+    $('#slout').innerHTML=t}
+  drag(c,function(px,py,W){x0=Math.max(-3.8,Math.min(5.8,-4+(px-24)/(W-48)*10));draw()});reg(draw);
+})();
+
+/* ===== clasificador con cámara, sin conexión ===== */
+(function(){
+  var v=$('#camv');if(!v)return;var st=null,S=[[],[]],rec=-1,tm=null,cv=document.createElement('canvas');cv.width=16;cv.height=12;var cx=cv.getContext('2d',{willReadFrequently:true});
+  function name(i){return $('#cn'+i).value||('Clase '+(i+1))}
+  function counts(){for(var i=0;i<2;i++)$('#cc'+i).textContent=S[i].length+' ejemplos'}
+  function feat(){cx.drawImage(v,0,0,16,12);var d=cx.getImageData(0,0,16,12).data,f=new Float32Array(576),j=0;for(var i=0;i<d.length;i+=4){f[j++]=d[i]/255;f[j++]=d[i+1]/255;f[j++]=d[i+2]/255}return f}
+  function tick(){if(!st||v.readyState<2)return;var f=feat();
+    if(rec>=0&&S[rec].length<200){S[rec].push(f);counts()}
+    var res=$('#camr');
+    if(!S[0].length&&!S[1].length){res.style.display='none';return}
+    res.style.display='block';
+    if(!S[0].length||!S[1].length){res.textContent='Faltan ejemplos de la otra clase';$('#cp0').style.width=$('#cp1').style.width='0';return}
+    var all=[];for(var c=0;c<2;c++)S[c].forEach(function(s){var d=0;for(var i=0;i<576;i++){var q=s[i]-f[i];d+=q*q}all.push([d,c])});
+    all.sort(function(a,b){return a[0]-b[0]});var K=Math.min(5,all.length),p=[0,0];for(var i=0;i<K;i++)p[all[i][1]]+=1/(all[i][0]+1e-6);
+    var t=p[0]+p[1];p[0]/=t;p[1]/=t;var win=p[0]>=p[1]?0:1;
+    $('#cp0').style.width=(p[0]*100)+'%';$('#cp1').style.width=(p[1]*100)+'%';res.textContent=name(win)+' · '+Math.round(p[win]*100)+' %'}
+  function start(){var m=$('#camm');
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.style.display='flex';m.textContent='Este navegador no permite usar la cámara desde esta dirección. Abrir la página desde un servidor local (http://localhost) o en Chrome.';return}
+    m.textContent='Abriendo la cámara...';
+    navigator.mediaDevices.getUserMedia({video:{width:640,height:480},audio:false}).then(function(s){st=s;v.srcObject=s;v.play();m.style.display='none';if(!tm)tm=setInterval(tick,110)})
+      .catch(function(){m.style.display='flex';m.textContent='No se pudo abrir la cámara. Revisar el permiso del navegador, o abrir la página desde un servidor local (http://localhost).'})}
+  function stopCam(){if(st){st.getTracks().forEach(function(t){t.stop()});st=null}v.srcObject=null;if(tm){clearInterval(tm);tm=null}$('#camm').style.display='flex';$('#camm').textContent='Cámara apagada';$('#camr').style.display='none'}
+  on('camon','click',function(){if(!st)start()});on('camoff','click',stopCam);
+  on('camclr','click',function(){S=[[],[]];counts();$('#cp0').style.width=$('#cp1').style.width='0';$('#camr').style.display='none'});
+  [0,1].forEach(function(i){var b=$('#cr'+i);
+    b.addEventListener('pointerdown',function(e){e.preventDefault();rec=i;b.classList.add('on')});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){if(rec===i)rec=-1;b.classList.remove('on')})})});
+})();
+
+/* ===== sobreajuste ===== */
+(function(){
+  var c=$('#ofc');if(!c)return;var r=rng(16),TR=[],TE=[],show=false,i;
+  function g(v){return .55*Math.sin(2.4*v)}
+  for(i=0;i<10;i++){var a=-.9+i*.2+(r()-.5)*.08;TR.push([a,g(a)+(r()-.5)*.7])}
+  for(i=0;i<10;i++){var b=-.95+r()*1.9;TE.push([b,g(b)+(r()-.5)*.7])}
+  function basis(v,d){var t=[1,v];for(var k=2;k<=d;k++)t.push(2*v*t[k-1]-t[k-2]);return t.slice(0,d+1)}
+  function fitp(d){var n=d+1,A=[],k,j,m;for(k=0;k<n;k++){A.push([]);for(j=0;j<=n;j++)A[k].push(0)}
+    TR.forEach(function(p){var t=basis(p[0],d);for(k=0;k<n;k++){for(j=0;j<n;j++)A[k][j]+=t[k]*t[j];A[k][n]+=t[k]*p[1]}});
+    for(k=0;k<n;k++)A[k][k]+=1e-9;
+    for(k=0;k<n;k++){var mx=k;for(j=k+1;j<n;j++)if(Math.abs(A[j][k])>Math.abs(A[mx][k]))mx=j;var tmp=A[k];A[k]=A[mx];A[mx]=tmp;
+      for(j=k+1;j<n;j++){var q=A[j][k]/A[k][k];for(m=k;m<=n;m++)A[j][m]-=q*A[k][m]}}
+    var co=[];for(k=n-1;k>=0;k--){var s=A[k][n];for(j=k+1;j<n;j++)s-=A[k][j]*co[j];co[k]=s/A[k][k]}return co}
+  function ev(co,v){var t=basis(v,co.length-1),s=0;for(var k=0;k<co.length;k++)s+=co[k]*t[k];return s}
+  function rms(co,P){var e=0;P.forEach(function(p){var d=ev(co,p[0])-p[1];e+=d*d});return Math.sqrt(e/P.length)}
+  function draw(){var d=+$('#ofd').value,co=fitp(d),f=fit(c),x=f[0],W=f[1],H=f[2],mx=function(v){return (v+1.08)/2.16*W},my=function(v){return (1.3-v)/2.6*H};
+    x.strokeStyle='#ddd';x.lineWidth=1;x.beginPath();x.moveTo(0,my(0));x.lineTo(W,my(0));x.stroke();
+    x.strokeStyle=C1;x.lineWidth=3.5;x.beginPath();for(var i=0;i<=240;i++){var v=-1.05+i/240*2.1,y=Math.max(-3,Math.min(3,ev(co,v)));if(i)x.lineTo(mx(v),my(y));else x.moveTo(mx(v),my(y))}x.stroke();
+    x.fillStyle='#111';TR.forEach(function(p){x.beginPath();x.arc(mx(p[0]),my(p[1]),6.5,0,7);x.fill()});
+    if(show){x.strokeStyle=C2;x.lineWidth=3;TE.forEach(function(p){x.strokeRect(mx(p[0])-6,my(p[1])-6,12,12)})}
+    $('#ofdo').textContent=d;var a=rms(co,TR),b=rms(co,TE);
+    $('#ofo').innerHTML='Error en los ejemplos vistos: <b>'+nf(a,2)+'</b><br>Error en ejemplos nuevos: <b style="color:'+C2+'">'+nf(b,2)+'</b>'+(d>=9?'<br>Pasa por todos los puntos, pero no generaliza.':'')}
+  on('ofd','input',draw);on('oft','click',function(){show=!show;$('#oft').textContent=show?'Ocultar ejemplos nuevos':'Mostrar ejemplos nuevos';$('#oft').classList.toggle('on',show);draw()});reg(draw);
+})();
+
+/* ===== distribución: tablero de bolitas ===== */
+(function(){
+  var c=$('#gbc');if(!c)return;var N=10,cnt=[],balls=[],queue=0,gen=[],raf=null,fr=0,r=rng(99),i;
+  function reset(){cnt=[];for(i=0;i<=N;i++)cnt.push(0);balls=[];queue=0;gen=[];$('#gbo').textContent='Cada bolita rebota al azar a la izquierda o a la derecha en cada clavo.'}
+  function total(){return cnt.reduce(function(a,b){return a+b},0)}
+  function draw(){var f=fit(c),x=f[0],W=f[1],H=f[2],dx=W/(N+2.5),top=12,ph=H*.4,dy=(ph-top)/N,b0=H-58,bh=b0-ph-14,mxc=Math.max(8,Math.max.apply(null,cnt));
+    x.fillStyle='#bbb';for(var rw=0;rw<N;rw++)for(var k=0;k<=rw;k++){x.beginPath();x.arc(W/2+(k-rw/2)*dx,top+rw*dy+dy*.55,3,0,7);x.fill()}
+    for(i=0;i<=N;i++){var h=cnt[i]/mxc*bh;x.fillStyle='#111';x.fillRect(W/2+(i-5)*dx-dx*.4,b0-h,dx*.8,h);
+      if(cnt[i]){x.fillStyle='#555';x.font='12px '+FONT;x.textAlign='center';x.fillText(cnt[i],W/2+(i-5)*dx,b0-h-5)}}
+    x.strokeStyle='#111';x.lineWidth=2;x.beginPath();x.moveTo(W/2-6*dx,b0);x.lineTo(W/2+6*dx,b0);x.stroke();
+    x.fillStyle=C4;balls.forEach(function(b){var s=Math.min(N,Math.floor(b.t)),fq=Math.min(1,b.t-s),R=0;for(var k=0;k<s;k++)R+=b.p[k];var xa=W/2+(R-s/2)*dx,xb=s<N?W/2+(R+b.p[s]-(s+1)/2)*dx:xa;
+      x.beginPath();x.arc(xa+(xb-xa)*fq,top+b.t*dy,5,0,7);x.fill()});
+    x.fillStyle=C1;gen.forEach(function(g){x.beginPath();x.arc(W/2+(g[0]-5)*dx+g[1]*dx*.32,b0+17,5,0,7);x.fill()});
+    x.fillStyle='#777';x.font='13px '+FONT;x.textAlign='center';x.fillText('bajas',W/2-5*dx,H-10);x.fillText('promedio',W/2,H-10);x.fillText('altas',W/2+5*dx,H-10);
+    x.textAlign='left';x.fillText('Estaturas',6,H-10)}
+  function loop(){fr++;var n=queue>40?4:(fr%2?1:0);while(n-->0&&queue>0){var p=[];for(i=0;i<N;i++)p.push(r()<.5?0:1);balls.push({p:p,t:0});queue--}
+    balls.forEach(function(b){b.t+=queue>40?.9:.45});
+    balls=balls.filter(function(b){if(b.t>=N){cnt[b.p.reduce(function(a,q){return a+q},0)]++;return false}return true});
+    draw();if(balls.length||queue){raf=requestAnimationFrame(loop)}else{raf=null;$('#gbo').innerHTML='Bolitas: <b>'+total()+'</b>. Lo frecuente queda al centro, lo raro en los extremos.'}}
+  function drop(n){queue+=n;if(!raf)raf=requestAnimationFrame(loop)}
+  on('gb1','click',function(){drop(20)});on('gb2','click',function(){drop(300)});
+  on('gbg','click',function(){var t=total();if(!t){$('#gbo').textContent='Primero hay que soltar bolitas: sin datos no hay nada que aprender.';return}
+    gen=[];for(var n=0;n<16;n++){var u=r()*t,a=0;for(i=0;i<=N;i++){a+=cnt[i];if(u<a)break}gen.push([Math.min(i,N),r()*2-1])}
+    draw();$('#gbo').innerHTML='En rojo: <b>16 ejemplos nuevos</b>, sacados de la forma aprendida. La mayoría cae cerca del promedio.'});
+  on('gbr','click',function(){if(raf){cancelAnimationFrame(raf);raf=null}reset();draw()});reset();reg(draw);
+})();
+
+/* ===== tokens ===== */
+(function(){
+  var inp=$('#tki');if(!inp)return;var COL=[C2,C4,C3,C1,'#444'];
+  function run(){var out=$('#tko');out.innerHTML='';var n=0;
+    inp.value.trim().slice(0,90).split(/\s+/).forEach(function(w){if(!w)return;var ps=[];while(w.length>6){ps.push(w.slice(0,4));w=w.slice(4)}ps.push(w);
+      ps.forEach(function(p){var h=7;for(var i=0;i<p.length;i++)h=(h*31+p.charCodeAt(i))%50257;var s=document.createElement('span');s.style.background=COL[n++%COL.length];s.textContent=p;var m=document.createElement('small');m.textContent=h;s.appendChild(m);out.appendChild(s)})})}
+  inp.addEventListener('input',run);run();
+})();
+
+/* ===== mapa de embeddings ===== */
+(function(){
+  var el=$('#emb');if(!el)return;var s='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="'+C1+'"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#999"/></marker></defs>';
+  function pt(x,y,t,col,an){s+='<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+col+'"/><text x="'+(an==='end'?x-11:x+11)+'" y="'+(y+5)+'" font-size="17" text-anchor="'+(an||'start')+'" fill="#111">'+t+'</text>'}
+  function ar(a,b,c,d,m,col,dash){var L=Math.sqrt((c-a)*(c-a)+(d-b)*(d-b)),ux=(c-a)/L,uy=(d-b)/L;s+='<line x1="'+(a+ux*9)+'" y1="'+(b+uy*9)+'" x2="'+(c-ux*10)+'" y2="'+(d-uy*10)+'" stroke="'+col+'" stroke-width="2.5" '+(dash?'stroke-dasharray="5 5" ':'')+'marker-end="url(#'+m+')"/>'}
+  s+='<text x="20" y="28" font-size="12" letter-spacing="2" fill="'+C4+'">ANIMALES</text><text x="380" y="28" font-size="12" letter-spacing="2" fill="'+C3+'">COMIDA</text>';
+  pt(70,62,'perro',C4);pt(125,92,'gato',C4);pt(60,122,'caballo',C4);
+  pt(395,60,'pan',C3);pt(440,92,'empanada',C3,'end');pt(385,124,'sopaipilla',C3);
+  ar(110,280,210,225,'ah',C1);ar(280,305,380,250,'ah',C1);ar(110,280,280,305,'ag','#999',1);ar(210,225,380,250,'ag','#999',1);
+  pt(110,280,'hombre','#111','end');pt(210,225,'mujer','#111','end');pt(280,305,'rey','#111');pt(380,250,'reina','#111');
+  el.setAttribute('font-family','Trebuchet MS,sans-serif');el.innerHTML=s;
+})();
+
+/* ===== siguiente palabra ===== */
+(function(){
+  var out=$('#nwt');if(!out)return;var PR='La capital de Chile es',i=0,tm=null;
+  var ST=[['Santiago',[['Santiago',92],['la',4],['una',2],['Valparaíso',1]]],[',',[[',',48],['.',37],['y',8],['de',4]]],['una',[['una',44],['la',21],['ubicada',17],['que',9]]],
+    ['ciudad',[['ciudad',81],['metrópolis',9],['urbe',5],['capital',3]]],['rodeada',[['rodeada',34],['de',27],['ubicada',19],['que',12]]],['de',[['de',88],['por',11],['y',1]]],
+    ['montañas',[['montañas',63],['cerros',22],['la',9],['edificios',3]]],['.',[['.',71],[',',16],['y',9],['nevadas',4]]]];
+  function show(){var t='<i>'+PR+'</i>';for(var k=0;k<i;k++){var w=ST[k][0],sp=(w===','||w==='.')?'':' ';t+=sp+(k===i-1?'<u>'+w+'</u>':w)}out.innerHTML=t;
+    var c=$('#nwc');c.innerHTML='';
+    if(i>=ST.length){c.innerHTML='<p class="out">Fin: la palabra más probable fue el punto final.</p>';return}
+    ST[i][1].forEach(function(q,n){var d=document.createElement('div');d.className='cand'+(n===0?' pick':'');var lab=q[0]===','?'coma ( , )':(q[0]==='.'?'punto ( . )':q[0]);
+      d.innerHTML='<b>'+lab+'</b><span class="pbar"><i style="width:'+q[1]+'%"></i></span><output>'+q[1]+' %</output>';c.appendChild(d)})}
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  on('nwn','click',function(){stop();if(i<ST.length)i++;show()});
+  on('nwa','click',function(){stop();tm=setInterval(function(){if(i<ST.length){i++;show()}else stop()},650)});
+  on('nwr','click',function(){stop();i=0;show()});show();
+})();
+
+/* ===== atención ===== */
+(function(){
+  var box=$('#atw');if(!box)return;var svg=$('#atsvg'),wrap=$('#att'),si=0,sel=4;
+  var SN=[{w:['Me','senté','en','el','banco','de','la','plaza','a','descansar'],a:{4:{1:.3,7:.45,9:.15,3:.05},1:{0:.3,4:.4,9:.2},7:{4:.45,6:.2,5:.15},9:{1:.4,8:.15,4:.25}},d:4,m:'un asiento'},
+          {w:['Fui','al','banco','a','depositar','el','dinero'],a:{2:{4:.4,6:.45,0:.1},4:{6:.5,2:.3,3:.1},6:{4:.5,2:.35,5:.1},0:{2:.5,1:.2}},d:2,m:'una institución financiera'}];
+  function wts(){var S=SN[si],o={};if(S.a[sel])return S.a[sel];for(var j=0;j<S.w.length;j++){if(j!==sel){var d=Math.abs(j-sel);o[j]=d===1?.3:(d===2?.12:.03)}}return o}
+  function lines(){var S=SN[si],sp=$$('.w',box),r0=wrap.getBoundingClientRect(),W=wts(),s='';if(!sp[sel])return;
+    svg.setAttribute('viewBox','0 0 '+r0.width+' '+r0.height);
+    function ctr(e){var r=e.getBoundingClientRect();return [r.left-r0.left+r.width/2,r.top-r0.top-2]}
+    var a=ctr(sp[sel]);Object.keys(W).forEach(function(j){if(!sp[+j])return;var b=ctr(sp[+j]),w=W[j],h=Math.min(a[1]-8,34+Math.abs(a[0]-b[0])*.34);
+      s+='<path d="M'+a[0]+' '+a[1]+' Q'+((a[0]+b[0])/2)+' '+(a[1]-h*1.7)+' '+b[0]+' '+b[1]+'" fill="none" stroke="'+C4+'" stroke-linecap="round" stroke-width="'+(1.5+w*18)+'" opacity="'+Math.min(1,.3+w*1.3)+'"/>'});
+    svg.innerHTML=s;
+    var top=Object.keys(W).sort(function(p,q){return W[q]-W[p]}).slice(0,2).map(function(j){return '"'+S.w[+j]+'"'});
+    $('#ato').innerHTML=sel===S.d?'En esta frase, "banco" queda asociado a '+top.join(' y ')+': <b>'+S.m+'</b>.':'"'+S.w[sel]+'" presta más atención a '+top.join(' y ')+'.'}
+  function build(){var S=SN[si];box.innerHTML='';S.w.forEach(function(w,j){var e=document.createElement('span');e.className='w'+(j===sel?' sel':'');e.textContent=w;
+      function pick(){sel=j;$$('.w',box).forEach(function(q,k){q.classList.toggle('sel',k===j)});lines()}
+      e.addEventListener('mouseenter',pick);e.addEventListener('click',pick);box.appendChild(e)});lines()}
+  $$('#ats button').forEach(function(b){b.addEventListener('click',function(){si=+b.dataset.s;sel=SN[si].d;setOn('#ats',b);build()})});
+  build();RD.push(lines);
+})();
+
+/* ===== espacio latente ===== */
+(function(){
+  var cm=$('#ltm');if(!cm)return;var cd=$('#ltd'),NA=180,u=.3,v=.35;
+  function poly(vs){var out=[];for(var k=0;k<NA;k++){var th=k/NA*2*Math.PI,dx=Math.cos(th),dy=Math.sin(th),best=0;
+      for(var i=0;i<vs.length;i++){var a=vs[i],b=vs[(i+1)%vs.length],ex=b[0]-a[0],ey=b[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;
+        var t=(a[0]*ey-a[1]*ex)/den,q=(a[0]*dy-a[1]*dx)/den;if(t>0&&q>=-1e-6&&q<=1+1e-6)best=Math.max(best,t)}out.push(best)}return out}
+  function ring(n,r1,r2,rot){var vs=[];for(var i=0;i<n;i++){var th=rot+i/n*2*Math.PI,r=(r2&&i%2)?r2:r1;vs.push([r*Math.cos(th),r*Math.sin(th)])}return vs}
+  var SH=[poly(ring(60,.8,0,0)),poly(ring(4,1,0,Math.PI/4)),poly(ring(3,1.05,0,-Math.PI/2)),poly(ring(10,1.05,.44,-Math.PI/2))],NM=['Círculo','Cuadrado','Triángulo','Estrella'];
+  function rad(a,b){var w=[(1-a)*(1-b),a*(1-b),(1-a)*b,a*b],o=[];for(var k=0;k<NA;k++)o.push(w[0]*SH[0][k]+w[1]*SH[1][k]+w[2]*SH[2][k]+w[3]*SH[3][k]);return o}
+  function shape(x,cx,cy,sc,R){x.beginPath();for(var k=0;k<NA;k++){var th=k/NA*2*Math.PI,px=cx+sc*R[k]*Math.cos(th),py=cy+sc*R[k]*Math.sin(th);if(k)x.lineTo(px,py);else x.moveTo(px,py)}x.closePath()}
+  function draw(){var f=fit(cm),x=f[0],W=f[1],H=f[2],m=.17,i;
+    x.strokeStyle='#e2e2e2';x.lineWidth=1;for(i=0;i<=4;i++){var g=W*(m+(1-2*m)*i/4);x.beginPath();x.moveTo(g,H*m);x.lineTo(g,H*(1-m));x.moveTo(W*m,g);x.lineTo(W*(1-m),g);x.stroke()}
+    [[0,0],[1,0],[0,1],[1,1]].forEach(function(q,n){var cx=W*(m+(1-2*m)*q[0]),cy=H*(m+(1-2*m)*q[1]);x.fillStyle='#c9c9c9';shape(x,cx,cy,W*.055,SH[n]);x.fill();
+      x.fillStyle='#555';x.font='13px '+FONT;x.textAlign='center';x.fillText(NM[n],cx,q[1]?cy+W*.1:cy-W*.075)});
+    var px=W*(m+(1-2*m)*u),py=H*(m+(1-2*m)*v);x.fillStyle=C4;x.beginPath();x.arc(px,py,11,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2.5;x.stroke();
+    f=fit(cd);x=f[0];W=f[1];H=f[2];x.fillStyle=C4;shape(x,W/2,H/2,W*.36,rad(u,v));x.fill();
+    $('#lto').innerHTML='Punto elegido: <b>('+nf(u,2)+'; '+nf(v,2)+')</b>. Nadie dibujó esta figura: sale de su posición en el mapa.'}
+  drag(cm,function(px,py,W,H){var m=.17;u=Math.max(0,Math.min(1,(px/W-m)/(1-2*m)));v=Math.max(0,Math.min(1,(py/H-m)/(1-2*m)));draw()});reg(draw);
+})();
+
+/* ===== difusión (esquema) ===== */
+(function(){
+  var c=$('#dfc');if(!c)return;var w=120,h=90,off=document.createElement('canvas');off.width=w;off.height=h;var o=off.getContext('2d'),sl=$('#dfs'),tm=null,r=rng(8);
+  var g=o.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5d9fd6');g.addColorStop(.7,'#dcebf5');o.fillStyle=g;o.fillRect(0,0,w,h);
+  o.fillStyle='#f4c542';o.beginPath();o.arc(92,20,10,0,7);o.fill();
+  o.fillStyle='#4c6f8f';o.beginPath();o.moveTo(0,66);o.lineTo(28,26);o.lineTo(48,52);o.lineTo(70,20);o.lineTo(98,58);o.lineTo(120,40);o.lineTo(120,70);o.lineTo(0,70);o.fill();
+  o.fillStyle='#fff';o.beginPath();o.moveTo(28,26);o.lineTo(21,36);o.lineTo(27,34);o.lineTo(31,38);o.lineTo(35,35);o.fill();o.beginPath();o.moveTo(70,20);o.lineTo(62,32);o.lineTo(68,30);o.lineTo(73,35);o.lineTo(78,31);o.fill();
+  o.fillStyle='#3d7a4e';o.fillRect(0,66,w,24);o.fillStyle='#2c5e3a';o.beginPath();o.arc(22,66,7,0,7);o.arc(34,67,5,0,7);o.fill();o.fillStyle='#8a5320';o.fillRect(84,60,14,10);o.fillStyle='#9a2b25';o.beginPath();o.moveTo(81,60);o.lineTo(91,52);o.lineTo(101,60);o.fill();
+  var IM=o.getImageData(0,0,w,h).data,NZ=new Uint8ClampedArray(IM.length),i;for(i=0;i<NZ.length;i++)NZ[i]=r()*255;
+  function draw(){var t=+sl.value,a=Math.pow(t/40,1.6),d=o.createImageData(w,h);for(i=0;i<IM.length;i+=4){d.data[i]=a*IM[i]+(1-a)*NZ[i];d.data[i+1]=a*IM[i+1]+(1-a)*NZ[i+1];d.data[i+2]=a*IM[i+2]+(1-a)*NZ[i+2];d.data[i+3]=255}
+    o.putImageData(d,0,0);var f=fit(c),x=f[0];x.imageSmoothingEnabled=false;x.drawImage(off,0,0,f[1],f[2]);$('#dfo').textContent=t+' / 40'}
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  function anim(dir){stop();sl.value=dir>0?0:40;draw();tm=setInterval(function(){var t=+sl.value+dir;sl.value=t;draw();if(t<=0||t>=40)stop()},110)}
+  sl.addEventListener('input',function(){stop();draw()});on('dfg','click',function(){anim(1)});on('dft','click',function(){anim(-1)});reg(draw);
+})();
+
+/* ===== alineamiento multimodal ===== */
+(function(){
+  var c=$('#alc');if(!c)return;var COL=[C1,C2,C3,C4,'#555'],n=0,sel=-1,tm=null,IT=[];
+  var CN=[['perro','🐶','ladrido'],['gato','🐱',null],['auto','🚗',null],['guitarra','🎸','acorde'],['cerro','⛰️',null]];
+  function init(){var r=rng(31);IT=[];n=0;sel=-1;CN.forEach(function(q,ci){[['t',q[0]],['i',q[1]],['a',q[2]]].forEach(function(k,ki){if(!k[1])return;
+      var th=r()*2*Math.PI,rd=.35+r()*.5,ta=-Math.PI/2+ci*2*Math.PI/5+(ki-1)*.16,tr=.62+ki*.11;
+      IT.push({c:ci,k:k[0],l:k[1],x:rd*Math.cos(th),y:rd*Math.sin(th),tx:tr*Math.cos(ta),ty:tr*Math.sin(ta)})})})}
+  function cos(a,b){return (a.x*b.x+a.y*b.y)/(Math.sqrt(a.x*a.x+a.y*a.y)*Math.sqrt(b.x*b.x+b.y*b.y)+1e-9)}
+  function P(W,H,it){return [W/2+it.x*W*.46,H/2+it.y*H*.46]}
+  function draw(){var f=fit(c),x=f[0],W=f[1],H=f[2];
+    x.strokeStyle='#e6e6e6';x.lineWidth=1;x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();
+    IT.forEach(function(it){var p=P(W,H,it);x.strokeStyle=COL[it.c];x.globalAlpha=.75;x.lineWidth=it.k==='t'?2.5:1.5;if(it.k==='a')x.setLineDash([4,4]);x.beginPath();x.moveTo(W/2,H/2);x.lineTo(p[0],p[1]);x.stroke();x.setLineDash([]);x.globalAlpha=1});
+    x.textAlign='center';x.textBaseline='middle';
+    IT.forEach(function(it,i){var p=P(W,H,it);
+      if(it.k==='i'){x.fillStyle='#fff';x.strokeStyle=i===sel?'#111':COL[it.c];x.lineWidth=i===sel?4:2;x.beginPath();x.arc(p[0],p[1],19,0,7);x.fill();x.stroke();x.font='22px sans-serif';x.fillStyle='#111';x.fillText(it.l,p[0],p[1]+1)}
+      else{x.font=(it.k==='a'?'italic ':'700 ')+'14px '+FONT;var t=it.k==='a'?'♪ '+it.l:it.l,tw=x.measureText(t).width+14;x.fillStyle=it.k==='a'?'#fff':COL[it.c];x.strokeStyle=COL[it.c];x.lineWidth=1.5;x.fillRect(p[0]-tw/2,p[1]-12,tw,24);x.strokeRect(p[0]-tw/2,p[1]-12,tw,24);x.fillStyle=it.k==='a'?COL[it.c]:'#fff';x.fillText(t,p[0],p[1]+1)}});
+    x.textBaseline='alphabetic';
+    var o=$('#alo');
+    if(sel>=0){var im=IT[sel],rk=IT.filter(function(q){return q.k==='t'}).map(function(q){return [q.l,cos(im,q)]}).sort(function(a,b){return b[1]-a[1]}).slice(0,3);
+      o.innerHTML='Imagen '+im.l+'. Palabras más cercanas: '+rk.map(function(q,j){return (j?'':'<b>')+q[0]+' ('+nf(q[1],2)+')'+(j?'':'</b>')}).join(', ')+'.'}
+    else if(!n)o.textContent='Sin entrenar: los vectores de texto, imagen y sonido apuntan a cualquier lado.';
+    else if(n<8)o.innerHTML='Paso <b>'+n+'</b>: los pares correctos se acercan.';
+    else o.innerHTML='<b>Alineados</b>: texto, imagen y sonido del mismo concepto apuntan en la misma dirección.'}
+  function step(){n++;sel=-1;IT.forEach(function(it){it.x+=(it.tx-it.x)*.34;it.y+=(it.ty-it.y)*.34});draw()}
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  on('als','click',function(){stop();step()});on('ala','click',function(){stop();tm=setInterval(function(){step();if(n>=10)stop()},330)});on('alr','click',function(){stop();init();draw()});
+  c.addEventListener('click',function(e){var r=c.getBoundingClientRect(),best=-1,bd=30;IT.forEach(function(it,i){if(it.k!=='i')return;var p=P(r.width,r.height,it),d=Math.sqrt(Math.pow(e.clientX-r.left-p[0],2)+Math.pow(e.clientY-r.top-p[1],2));if(d<bd){bd=d;best=i}});if(best>=0){sel=best;draw()}});
+  init();reg(draw);
+})();
+
+/* ===== diagrama de una red neuronal ===== */
+(function(){
+  var el=$('#ndg');if(!el)return;var Hn=4,L=1;
+  function draw(){var ly=[2],i,j,k,s='',n=0;for(i=0;i<L;i++)ly.push(Hn);ly.push(1);
+    var X=function(a){return 90+a*(540/(ly.length-1))},Y=function(a,b){return 215+(b-(ly[a]-1)/2)*Math.min(64,300/Math.max(ly[a],1))};
+    for(i=0;i<ly.length-1;i++){for(j=0;j<ly[i];j++)for(k=0;k<ly[i+1];k++){s+='<line x1="'+X(i)+'" y1="'+Y(i,j)+'" x2="'+X(i+1)+'" y2="'+Y(i+1,k)+'" stroke="#999" stroke-width="1.6"/>';n++}n+=ly[i+1]}
+    for(i=0;i<ly.length;i++){var first=i===0,last=i===ly.length-1,r=ly[i]>4?15:20;
+      for(j=0;j<ly[i];j++)s+='<circle cx="'+X(i)+'" cy="'+Y(i,j)+'" r="'+r+'" fill="'+(first?'#fff':(last?'#111':C1))+'" stroke="'+(first?'#111':(last?'#111':C1))+'" stroke-width="2.5"/>';
+      if(first||last||i===1)s+='<text x="'+(first||last?X(i):(X(1)+X(ly.length-2))/2)+'" y="34" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="1.5" fill="'+(first||last?'#111':C1)+'">'+(first?'ENTRADA':(last?'SALIDA':(L>1?'CAPAS INTERMEDIAS':'CAPA INTERMEDIA')))+'</text>'}
+    s+='<text x="'+(X(0)-34)+'" y="'+(Y(0,0)+5)+'" text-anchor="end" font-size="14" fill="#555">x</text><text x="'+(X(0)-34)+'" y="'+(Y(0,1)+5)+'" text-anchor="end" font-size="14" fill="#555">y</text>';
+    s+='<text x="'+(X(ly.length-1)+32)+'" y="'+(Y(ly.length-1,0)+5)+'" font-size="14" fill="#555">clase</text>';
+    el.setAttribute('font-family','Trebuchet MS,sans-serif');el.innerHTML=s;
+    $('#ndo').innerHTML='Perillas que hay que ajustar: <b>'+n+'</b> (un peso por línea y un umbral por neurona).'+(L>1?' Con varias capas intermedias se habla de una red profunda.':'')}
+  $$('#ndh button').forEach(function(b){b.addEventListener('click',function(){Hn=+b.dataset.h;setOn('#ndh',b);draw()})});
+  $$('#ndl button').forEach(function(b){b.addEventListener('click',function(){L=+b.dataset.l;setOn('#ndl',b);draw()})});
+  draw();
+})();
+
+/* ===== entrenamiento: modelo y curva de error vinculados ===== */
+(function(){
+  var cl=$('#tlc');if(!cl)return;var ce=$('#tec'),sl=$('#tls'),r=rng(21),P=[],F=250*Math.PI/180,th,trail,k,tm=null,done;
+  while(P.length<26){var a=r()*2-1,b=r()*2-1,v=a*Math.cos(F)+b*Math.sin(F);if(Math.abs(v)<.15)continue;P.push([a,b,v>0?1:-1])}
+  function proj(p,t){return p[0]*Math.cos(t)+p[1]*Math.sin(t)}
+  function E(t){var e=0;P.forEach(function(p){var q=p[2]*proj(p,t);if(q<0)e-=q});return e/P.length}
+  function bad(t){return P.filter(function(p){return p[2]*proj(p,t)<0}).length}
+  function G(t){return (E(t+.01)-E(t-.01))/.02}
+  var EM=0,i;for(i=0;i<360;i+=2)EM=Math.max(EM,E(i*Math.PI/180));
+  function deg(){return ((th*180/Math.PI)%360+360)%360}
+  function draw(){var f=fit(cl),x=f[0],W=f[1],H=f[2],sc=Math.min(W,H)/2.5,mx=function(v){return W/2+v*sc},my=function(v){return H/2-v*sc},n=[Math.cos(th),Math.sin(th)],d=[-n[1],n[0]],
+      A=[d[0]*4,d[1]*4],B=[-d[0]*4,-d[1]*4];
+    x.save();x.beginPath();x.rect(0,0,W,H);x.clip();
+    [[1,C1],[-1,C2]].forEach(function(q){x.fillStyle=q[1];x.globalAlpha=.09;x.beginPath();x.moveTo(mx(A[0]),my(A[1]));x.lineTo(mx(B[0]),my(B[1]));x.lineTo(mx(B[0]+q[0]*n[0]*5),my(B[1]+q[0]*n[1]*5));x.lineTo(mx(A[0]+q[0]*n[0]*5),my(A[1]+q[0]*n[1]*5));x.closePath();x.fill()});
+    x.globalAlpha=1;x.strokeStyle='#111';x.lineWidth=3;x.beginPath();x.moveTo(mx(A[0]),my(A[1]));x.lineTo(mx(B[0]),my(B[1]));x.stroke();
+    P.forEach(function(p){var pr=proj(p,th),w=p[2]*pr<0;
+      if(w){x.strokeStyle='#777';x.lineWidth=1.5;x.beginPath();x.moveTo(mx(p[0]),my(p[1]));x.lineTo(mx(p[0]-pr*n[0]),my(p[1]-pr*n[1]));x.stroke()}
+      x.beginPath();x.arc(mx(p[0]),my(p[1]),6.5,0,7);x.fillStyle=p[2]>0?C1:C2;x.fill();x.strokeStyle='#fff';x.lineWidth=1.2;x.stroke();
+      if(w){x.strokeStyle='#111';x.lineWidth=1.5;x.setLineDash([3,3]);x.beginPath();x.arc(mx(p[0]),my(p[1]),11,0,7);x.stroke();x.setLineDash([])}});
+    x.restore();
+    f=fit(ce);x=f[0];W=f[1];H=f[2];var pad=26,ex=function(g){return pad+g/360*(W-2*pad)},ey=function(e){return H-pad-e/(EM*1.12)*(H-2*pad)};
+    x.strokeStyle='#111';x.lineWidth=1.5;x.beginPath();x.moveTo(pad,8);x.lineTo(pad,H-pad);x.lineTo(W-8,H-pad);x.stroke();
+    x.fillStyle='#777';x.font='13px '+FONT;x.textAlign='left';x.fillText('Error',pad+8,20);x.textAlign='right';x.fillText('Ángulo de la línea',W-10,H-7);
+    x.strokeStyle='#111';x.lineWidth=3;x.beginPath();for(i=0;i<=360;i+=2){var yy=ey(E(i*Math.PI/180));if(i)x.lineTo(ex(i),yy);else x.moveTo(ex(i),yy)}x.stroke();
+    trail.forEach(function(t){x.fillStyle='rgba(154,43,37,.3)';x.beginPath();x.arc(ex(t),ey(E(t*Math.PI/180)),5,0,7);x.fill()});
+    var g=deg(),e=E(th),s=G(th)*Math.PI/180,bx=ex(g),by=ey(e),dxp=40,dyp=-s*dxp*360/(W-2*pad)*(H-2*pad)/(EM*1.12),m=Math.sqrt(dxp*dxp+dyp*dyp)/46;
+    x.strokeStyle=C1;x.lineWidth=2.5;x.beginPath();x.moveTo(bx-dxp/m,by-11-dyp/m);x.lineTo(bx+dxp/m,by-11+dyp/m);x.stroke();
+    x.fillStyle=C1;x.beginPath();x.arc(bx,by-11,11,0,7);x.fill();
+    $('#tlo').textContent=Math.round(g)+'°';
+    var nb=bad(th),t='';
+    if(done)t='<b>Error 0</b> después de '+k+' pasos: la línea separa las dos clases y la bolita llegó al fondo.';
+    else{var gr=G(th);t=(k?'Paso '+k+'. ':'')+'Error: <b>'+nf(e,2)+'</b> (promedio de las distancias grises). Puntos mal clasificados: <b>'+nb+' de '+P.length+'</b>. '+(Math.abs(gr)<1e-6?(nb?'Pendiente cero en la cima: cualquier empujón sirve.':'Pendiente cero: es el fondo.'):'Pendiente '+(gr>0?'positiva: la perilla se mueve a la izquierda.':'negativa: la perilla se mueve a la derecha.'))}
+    $('#tlt').innerHTML=t}
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  function step(){if(done)return;var gr=G(th);if(Math.abs(gr)<1e-6&&bad(th))gr=-.05;if(!bad(th)){done=true;draw();return}
+    trail.push(deg());th-=1.0*gr;k++;sl.value=Math.round(deg());if(!bad(th))done=true;draw()}
+  function init(){th=100*Math.PI/180;trail=[];k=0;done=false;sl.value=100}
+  sl.addEventListener('input',function(){stop();th=+sl.value*Math.PI/180;trail=[];k=0;done=false;draw()});
+  on('tl1','click',function(){stop();step()});
+  on('tla','click',function(){stop();tm=setInterval(function(){step();if(done||k>80)stop()},420)});
+  on('tlr','click',function(){stop();init();draw()});init();reg(draw);
+})();
+
+/* ===== código QR de https://rodrigocadiz.com ===== */
+(function(){
+  var el=$('#qr');if(!el)return;
+  var M='1111111010110110001111111/1000001001100010101000001/1011101011101111101011101/1011101001011110001011101/1011101001000010001011101/1000001011001000101000001/1111111010101010101111111/0000000001011011000000000/1010001100100001100100101/0110100101100111101101011/0000001111111011000101101/0010110010111001111001000/0011001110000010101000001/0011000011100101101100011/1110111010010001001001101/0001100011100001100111000/1110011110011001111110010/0000000011001000100010001/1111111011001010101010001/1000001001111011100010000/1011101001001001111110010/1011101000100101010010110/1011101011110001000111011/1000001000101010100110000/1111111010101000110001001'.split('/');
+  var n=M.length,q=4,s='<rect width="'+(n+2*q)+'" height="'+(n+2*q)+'" fill="#fff"/>';
+  M.forEach(function(r,y){for(var x=0;x<n;x++)if(r.charAt(x)==='1')s+='<rect x="'+(x+q)+'" y="'+(y+q)+'" width="1.02" height="1.02" fill="#111"/>'});
+  el.setAttribute('viewBox','0 0 '+(n+2*q)+' '+(n+2*q));el.setAttribute('shape-rendering','crispEdges');el.innerHTML=s;
+})();
+</script>
+</body>
+</html>

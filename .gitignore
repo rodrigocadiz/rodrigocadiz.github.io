@@ -2,3 +2,9 @@
 .DS_Store
 
 .claude/
+
+# videos over 100 MB (GitHub limit)
+talks/media/arcontinuo-1.mp4
+talks/media/arcontinuo-2.mp4
+talks/media/signals-beneath-1.mp4
+talks/media/signals-beneath-2.mp4

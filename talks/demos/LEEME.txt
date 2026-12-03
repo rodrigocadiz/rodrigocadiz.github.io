@@ -1,0 +1,7 @@
+Páginas web locales para mostrar en la charla (demos de software).
+Copiar aquí cada demo en su propia carpeta, con su index.html o demo.html:
+
+demos/nombre-de-la-demo/index.html
+
+Quedan disponibles en http://localhost:8765/talks/demos/nombre-de-la-demo/ al abrir ver-charla.command.
+Después de copiar: cd Website && node build.mjs

@@ -818,3 +818,29 @@ footer.ft{padding:26px 0 30px;font-size:14px}
 .areaf{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:6px 8px 6px 14px;background:#1d4e6f;color:#fff;font-size:15px}
 .areaf[hidden]{display:none}
 .areaf button{background:none;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+
+/* ---------- software page ---------- */
+.sw .swb{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.sw .swb.noimg{grid-template-columns:1fr}
+.sw .swimg img{width:100%;display:block;border:1px solid var(--line)}
+.sw .swd{font-size:15.5px;line-height:1.5;color:var(--ink2);margin:6px 0 8px}
+.sw .swl{margin:0}
+.sw .swl a{margin-right:18px}
+.sw .swr{font-size:14px;line-height:1.5;color:var(--ink3);margin:8px 0 0}
+.sw .swr a{font-size:14px}
+.pub:target{background:#f6f3ea}
+@media(max-width:640px){.sw .swb{grid-template-columns:1fr}}
+
+/* ficha de obra: selector de videos con miniaturas y disco con portada */
+.vthumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.vthumbs .vt{all:unset;cursor:pointer;display:block;position:relative;background:#000;outline:2px solid transparent;outline-offset:-2px}
+.vthumbs .vt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.78;transition:opacity .2s}
+.vthumbs .vt span{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vthumbs .vt:hover img,.vthumbs .vt.on img{opacity:1}
+.vthumbs .vt.on{outline-color:var(--accent,#9a2b25)}
+.vthumbs .vt:focus-visible{outline-color:var(--ink)}
+.walbum{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin:0 0 10px}
+.walbum img{width:84px;height:84px;object-fit:cover;flex:none}
+.walbum span{font-size:13px;line-height:1.4;color:var(--ink3)}
+.walbum b{display:block;color:var(--ink);font-weight:600}
+.sp.alb iframe{height:452px}

@@ -1,0 +1,50 @@
+IMPORTANTE: copiar siempre en Website/static/talks/media/, no en dist/ (dist/ se regenera).
+
+Material de la charla "Investigación y creación interdisciplinaria".
+Copiar aquí los archivos con estos nombres exactos; la página los muestra sola.
+
+sonificacion-mamografia.mp4   bloque Sonificación
+4dflow-1.mp4, 4dflow-2.mp4    bloque Sonificación (ya copiados)
+creativai/                    bloque IA (ya copiado desde la charla Creatividad-IA)
+comdasuar.mp4, comdasuar-software.mp4   bloque Objetos (ya copiados)
+modulador-anillo-render.mp4   bloque Objetos (ya copiado)
+signals-beneath-1.mp4         bloque Espacio (ya copiado: Short v2)
+signals-beneath-2.mp4         bloque Espacio (ya copiado: Performance and Interviews v7)
+sweet.jpg                     bloque Espacio (ya copiado, figura 1 del artículo)
+
+Formato: mp4 (H.264) o mp3.
+Después de copiar: cd Website && node build.mjs
+Para presentar: doble clic en Website/ver-charla.command (servidor local; también sirve la demo de mamografías).
+
+MODO SIN CONEXIÓN
+Copiar en la carpeta yt/ el archivo original de cada video de YouTube, con el ID como nombre.
+Si el archivo existe, la lámina muestra la etiqueta "Local" y reproduce el archivo en vez de YouTube.
+
+yt/wk9afUXM4N0.mp4   Shrouded Triangularities (apertura)
+yt/aSBISlh8XRo.mp4   De Natura Organica 1
+yt/Bdi58XYOTTk.mp4   De Natura Organica 2a
+yt/5ChZGddsMwI.mp4   De Natura Organica 2b
+yt/ZDczSNHf5ko.mp4   De Natura Organica 2c
+yt/EtG7x9CQtoM.mp4   De Natura Organica 3
+yt/GWldLu8mnQk.mp4   De Natura Organica 4a
+yt/oRoG4QtFlyc.mp4   De Natura Organica 4b
+yt/yDvKwfAQVwg.mp4   De Natura Organica 6
+yt/SYPPvL4-Nug.mp4   De Natura Organica 7
+yt/cKTpLz_cdRQ.mp4   Tessellae
+yt/cAZUSBUbWbM.mp4   Chiral
+yt/UodLZ9XQ_S0.mp4   QDTS
+yt/wILsqh9GTIo.mp4   Fourier fraccional: rotación
+yt/Q5bxa2bTDeE.mp4   Fourier fraccional: alfa síntesis
+yt/B0pOn1DQwiY.mp4   Fourier fraccional: ángulo variable
+yt/VmrND7O0xfU.mp4   Fourier fraccional: alfa filtrado
+yt/iF-Jg9fFQ-A.mp4   Fourier fraccional: grabaciones
+yt/hzD3RtPBaNA.mp4   TEDx 2024
+yt/nGpZDjgRGVE.mp4   Contracción I
+yt/iZ6RBUf4CBc.mp4   Incerta
+yt/R7_xgEV_AVI.mp4   TEDx 2015 Arcontinuo
+yt/z0EFvO8kdaE.mp4   Asuar presenta el COMDASUAR (Canal 13)
+yt/PDLXfpWa8cE.mp4   Stridit
+yt/VvmVU6ahTD0.mp4   Ritmos Circadianos
+
+Los archivos de yt/ son solo para presentar; no hace falta subirlos a GitHub.
+arcontinuo-1.mp4, arcontinuo-2.mp4   bloque Objetos (ya copiados: proceso de diseño y demostración)
